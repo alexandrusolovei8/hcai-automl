@@ -47,7 +47,9 @@ export class LibPredictionResults {
     const parts: string[] = [];
     if (low > 0) {
       parts.push(
-        low === 1 ? '1 predicción tiene baja confianza' : `${low} predicciones tienen baja confianza`,
+        low === 1
+          ? '1 predicción tiene baja confianza'
+          : `${low} predicciones tienen baja confianza`,
       );
     }
     if (outside > 0) {

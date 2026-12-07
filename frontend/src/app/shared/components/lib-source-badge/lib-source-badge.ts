@@ -15,8 +15,7 @@ import { SourceKind, sourceBadge } from '../../../core/utils/model-insights';
       tabindex="0"
       [attr.aria-label]="badge.label + '. ' + badge.description"
     >
-      <mat-icon aria-hidden="true">{{ badge.icon }}</mat-icon
-      >{{ badge.label }}
+      <mat-icon aria-hidden="true">{{ badge.icon }}</mat-icon>{{ badge.label }}
     </span>
   `,
   styleUrl: './lib-source-badge.scss',

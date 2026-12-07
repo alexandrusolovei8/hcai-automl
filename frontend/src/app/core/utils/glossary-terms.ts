@@ -109,8 +109,7 @@ export const BUILT_IN_GLOSSARY: GlossaryEntry[] = [
   {
     term: 'Intervalo del 80 %',
     aliases: ['intervalo del 80 %', 'intervalo'],
-    definition:
-      'Rango en el que el modelo espera que caiga el valor real 8 de cada 10 veces.',
+    definition: 'Rango en el que el modelo espera que caiga el valor real 8 de cada 10 veces.',
   },
   {
     term: 'Paridad demográfica',
@@ -139,11 +138,7 @@ export const BUILT_IN_GLOSSARY: GlossaryEntry[] = [
 ];
 
 export const normalizeTerm = (text: string): string =>
-  text
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
-    .toLowerCase()
-    .trim();
+  text.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
 
 /** Built-in definition for a term as the screens write it, or null. */
 export function findBuiltInTerm(text: string): GlossaryEntry | null {

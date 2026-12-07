@@ -8,9 +8,8 @@ describe('LibFileUploader', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [LibFileUploader]
-    })
-    .compileComponents();
+      imports: [LibFileUploader],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(LibFileUploader);
     component = fixture.componentInstance;

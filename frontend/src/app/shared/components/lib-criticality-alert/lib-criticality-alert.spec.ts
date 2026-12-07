@@ -8,9 +8,8 @@ describe('LibCriticalityAlert', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [LibCriticalityAlert]
-    })
-    .compileComponents();
+      imports: [LibCriticalityAlert],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(LibCriticalityAlert);
     component = fixture.componentInstance;

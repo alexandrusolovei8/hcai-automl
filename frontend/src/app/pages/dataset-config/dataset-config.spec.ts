@@ -8,9 +8,8 @@ describe('DatasetConfig', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [DatasetConfig]
-    })
-    .compileComponents();
+      imports: [DatasetConfig],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(DatasetConfig);
     component = fixture.componentInstance;

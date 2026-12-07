@@ -42,37 +42,47 @@ describe('LibTrainingConfig', () => {
     let emitted: TrainingConfig | undefined;
     component.configChange.subscribe((value) => (emitted = value));
     component.toggleFamily('NN_TORCH', false);
-    expect(emitted).toEqual({ ...DEFAULT_TRAINING_CONFIG, seed: 7, excludedModelTypes: ['NN_TORCH'] });
+    expect(emitted).toEqual({
+      ...DEFAULT_TRAINING_CONFIG,
+      seed: 7,
+      excludedModelTypes: ['NN_TORCH'],
+    });
   });
 
   it('only offers columns that are not target, time or id', () => {
-    render({}, {
-      columns: [
-        { columnName: 'edad', userDescription: '', isTarget: false },
-        { columnName: 'riesgo', userDescription: '', isTarget: true },
-        { columnName: 'cliente', userDescription: '', isTarget: false, isIdColumn: true },
-      ],
-    });
+    render(
+      {},
+      {
+        columns: [
+          { columnName: 'edad', userDescription: '', isTarget: false },
+          { columnName: 'riesgo', userDescription: '', isTarget: true },
+          { columnName: 'cliente', userDescription: '', isTarget: false, isIdColumn: true },
+        ],
+      },
+    );
     expect(component.excludableColumns).toEqual(['edad']);
   });
 
   it('offers metrics of both classification types until the type is known', () => {
-    render({}, {
-      problemType: 'classification',
-      options: {
-        defaults: DEFAULT_TRAINING_CONFIG,
-        defaultTimeLimit: { tabular: 120, timeSeries: 200 },
-        presets: ['medium_quality', 'good_quality'],
-        timeSeriesPresets: ['medium_quality'],
-        evalMetrics: {
-          binary: ['accuracy', 'roc_auc'],
-          multiclass: ['accuracy', 'f1_macro'],
-          regression: ['r2'],
-          time_series: ['RMSE'],
+    render(
+      {},
+      {
+        problemType: 'classification',
+        options: {
+          defaults: DEFAULT_TRAINING_CONFIG,
+          defaultTimeLimit: { tabular: 120, timeSeries: 200 },
+          presets: ['medium_quality', 'good_quality'],
+          timeSeriesPresets: ['medium_quality'],
+          evalMetrics: {
+            binary: ['accuracy', 'roc_auc'],
+            multiclass: ['accuracy', 'f1_macro'],
+            regression: ['r2'],
+            time_series: ['RMSE'],
+          },
+          modelFamilies: ['GBM'],
         },
-        modelFamilies: ['GBM'],
       },
-    });
+    );
     expect(component.evalMetrics).toEqual(['accuracy', 'roc_auc', 'f1_macro']);
   });
 

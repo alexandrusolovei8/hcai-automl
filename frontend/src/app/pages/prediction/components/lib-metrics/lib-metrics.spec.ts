@@ -8,9 +8,8 @@ describe('LibMetrics', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [LibMetrics]
-    })
-    .compileComponents();
+      imports: [LibMetrics],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(LibMetrics);
     component = fixture.componentInstance;

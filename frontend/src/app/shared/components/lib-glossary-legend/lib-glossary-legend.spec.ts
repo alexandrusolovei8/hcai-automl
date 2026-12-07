@@ -8,9 +8,8 @@ describe('LibGlossaryLegend', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [LibGlossaryLegend]
-    })
-    .compileComponents();
+      imports: [LibGlossaryLegend],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(LibGlossaryLegend);
     component = fixture.componentInstance;

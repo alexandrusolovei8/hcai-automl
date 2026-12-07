@@ -49,11 +49,20 @@
               <td>{{ duration(experiment) }}</td>
               <td class="actions-cell">
                 @if (experiment.status === 'ready' && !experiment.isActive) {
-                  <button mat-stroked-button color="primary" type="button" (click)="activate(experiment)">
+                  <button
+                    mat-stroked-button
+                    color="primary"
+                    type="button"
+                    (click)="activate(experiment)"
+                  >
                     Usar para predecir
                   </button>
                 }
-                @if (!experiment.isActive && experiment.status !== 'training' && experiment.status !== 'pending') {
+                @if (
+                  !experiment.isActive &&
+                  experiment.status !== 'training' &&
+                  experiment.status !== 'pending'
+                ) {
                   <button
                     mat-icon-button
                     type="button"

@@ -1,0 +1,55 @@
+# One-command setup: `docker compose up --build`, then open http://localhost:8080
+# Needs a .env next to this file with POSTGRES_PASSWORD and JWT_SECRET_KEY (see .env.example).
+name: hcai-automl
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: hcai
+      POSTGRES_DB: hcai_automl
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hcai -d hcai_automl"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  backend:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql://hcai:${POSTGRES_PASSWORD}@db:5432/hcai_automl
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:?Set JWT_SECRET_KEY in .env}
+      # Served over plain http on localhost; set to true behind HTTPS.
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-500}
+    volumes:
+      - models:/app/user_models
+      - datasets:/app/user_datasets
+      - openml-cache:/home/app/.openml
+    # AutoGluon's worker processes share memory through /dev/shm.
+    shm_size: 2gb
+    depends_on:
+      db:
+        condition: service_healthy
+    # Only reachable through the frontend's /api proxy, plus localhost:8000 for the MCP server.
+    ports:
+      - "127.0.0.1:8000:8000"
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  models:
+  datasets:
+  openml-cache:

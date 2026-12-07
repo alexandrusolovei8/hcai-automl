@@ -233,7 +233,9 @@
                 <tr>
                   <th scope="row">Usa «{{ groupColumn }}»</th>
                   @for (experiment of compared; track experiment.id) {
-                    <td>{{ experiment.config.excludedColumns.includes(groupColumn) ? 'No' : 'Sí' }}</td>
+                    <td>
+                      {{ experiment.config.excludedColumns.includes(groupColumn) ? 'No' : 'Sí' }}
+                    </td>
                   }
                 </tr>
                 <tr>

@@ -1,0 +1,12 @@
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+user_models/
+user_datasets/
+uploads/
+.env
+*.csv
+*.xlsx

@@ -1,5 +1,7 @@
 # hcai-automl
 
+[![CI](https://github.com/alexandrusolovei8/hcai-automl/actions/workflows/ci.yml/badge.svg)](https://github.com/alexandrusolovei8/hcai-automl/actions/workflows/ci.yml)
+
 Human-centred AutoML web app: upload a dataset (or pick an OpenML task), describe its columns, train with
 AutoGluon, then predict and inspect metrics and SHAP explanations. The interface adapts to the user's experience
 level and to how critical the project is.
@@ -9,9 +11,24 @@ human-centred AI heuristic matrix. This repository is the improved version; see 
 
 **Stack:** FastAPI · AutoGluon 1.4 · PostgreSQL · SQLAlchemy · Angular 21 · Angular Material · Chart.js
 
-> Work in progress. A one-command Docker setup, screenshots and a demo video are coming (ROADMAP M0 and Portfolio).
+> Work in progress. Screenshots and a demo video are coming (ROADMAP Portfolio).
 
-## Run locally (Windows, PowerShell)
+## Run with Docker (one command)
+
+Requirements: Docker Desktop (or Docker Engine with Compose v2).
+
+```powershell
+Copy-Item .env.example .env
+# Edit .env: set POSTGRES_PASSWORD (letters, digits, - and _) and JWT_SECRET_KEY
+docker compose up --build
+```
+
+Open `http://localhost:8080`. The first build takes a while (AutoGluon and the CPU build of PyTorch, about 3 GB).
+PostgreSQL data, trained models and uploaded datasets live in named Docker volumes (`pgdata`, `models`,
+`datasets`), so they survive `docker compose down`; `docker compose down -v` deletes them. The API is also on
+`http://localhost:8000` (localhost only) for the MCP server.
+
+## Run locally without Docker (Windows, PowerShell)
 
 Requirements: Python 3.10, PostgreSQL, Node.js with npm 11.
 

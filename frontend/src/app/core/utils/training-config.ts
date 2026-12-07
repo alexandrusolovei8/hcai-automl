@@ -157,7 +157,9 @@ export function trainingConfigWarnings(config: TrainingConfig, ctx: ConfigContex
   if (ctx.featureCount > 0 && config.excludedColumns.length > 0) {
     const remaining = ctx.featureCount - config.excludedColumns.length;
     if (remaining <= 0) {
-      warnings.push('Has excluido todas las columnas: el modelo no tendría datos con los que predecir.');
+      warnings.push(
+        'Has excluido todas las columnas: el modelo no tendría datos con los que predecir.',
+      );
     } else if (config.excludedColumns.length >= ctx.featureCount / 2) {
       warnings.push(
         `Excluyes ${config.excludedColumns.length} de ${ctx.featureCount} columnas: el modelo predice con menos información y puede perder precisión.`,

@@ -21,9 +21,8 @@ describe('LibPredictionTable', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [LibPredictionTable]
-    })
-    .compileComponents();
+      imports: [LibPredictionTable],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(LibPredictionTable);
     component = fixture.componentInstance;

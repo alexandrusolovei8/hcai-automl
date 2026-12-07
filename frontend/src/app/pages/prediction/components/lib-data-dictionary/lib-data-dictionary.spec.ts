@@ -8,9 +8,8 @@ describe('LibDataDictionary', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [LibDataDictionary]
-    })
-    .compileComponents();
+      imports: [LibDataDictionary],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(LibDataDictionary);
     component = fixture.componentInstance;

@@ -27,11 +27,11 @@ Frontend (from `frontend/`, Angular 21, npm 11.6.2):
 
 - `npm start` (:4200), `npm test` (Vitest via `ng test`), `npm run lint`, `npm run build`
 
-Not set up yet (ROADMAP M0): Docker Compose, CI, Prettier as a devDependency. Don't assume they exist.
+Docker: `docker compose up --build` from the repo root (needs `POSTGRES_PASSWORD` and `JWT_SECRET_KEY` in `.env`; app at :8080). CI: `.github/workflows/ci.yml` runs ruff, all backend tests (fast + slow), the MCP server tests, frontend lint + Prettier check + Vitest + production build, and `docker compose build`. Keep actions pinned to commit SHAs.
 
 ## Claude Code hooks (`.claude/settings.json`, scripts in `.claude/hooks/`)
 
-- **PostToolUse (Edit|Write):** `ruff format` + `ruff check --fix` on edited `backend/**/*.py`; Prettier (once installed) + `eslint --fix` on edited frontend files. Remaining errors come back as exit 2 and must be fixed.
+- **PostToolUse (Edit|Write):** `ruff format` + `ruff check --fix` on edited `backend/**/*.py`; Prettier + `eslint --fix` on edited frontend files. Remaining errors come back as exit 2 and must be fixed.
 - **Stop:** on uncommitted changes, `ruff check` + `pytest -m "not slow"` (backend) and `tsc --noEmit` for app and spec configs (frontend). Blocks once on failure; on the automatic retry it only warns (`stop_hook_active`). Skips when nothing changed since the last green run (cache in `.claude/cache/`). Missing venv or `node_modules` only warns.
 - Slow AutoGluon tests and `ng test` are not in the hooks (minutes); CI runs them.
 - Hooks are Node scripts run without a shell (Windows/Linux parity); Python runs from `backend/venv`.

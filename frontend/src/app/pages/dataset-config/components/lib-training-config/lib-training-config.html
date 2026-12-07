@@ -31,16 +31,15 @@
   <mat-expansion-panel class="advanced-panel" [expanded]="isExpertUser">
     <mat-expansion-panel-header>
       <mat-panel-title>Opciones avanzadas</mat-panel-title>
-      <mat-panel-description>Métrica, familias de modelos, partición y columnas</mat-panel-description>
+      <mat-panel-description
+        >Métrica, familias de modelos, partición y columnas</mat-panel-description
+      >
     </mat-expansion-panel-header>
 
     <div class="config-row">
       <mat-form-field appearance="fill" class="config-field">
         <mat-label>Métrica que se optimiza</mat-label>
-        <mat-select
-          [value]="config.evalMetric"
-          (valueChange)="update({ evalMetric: $event })"
-        >
+        <mat-select [value]="config.evalMetric" (valueChange)="update({ evalMetric: $event })">
           <mat-option [value]="null">Por defecto de AutoGluon</mat-option>
           @for (metric of evalMetrics; track metric) {
             <mat-option [value]="metric">{{ metricLabel(metric) }}</mat-option>
@@ -99,7 +98,8 @@
       <fieldset class="families">
         <legend>Familias de modelos que se prueban</legend>
         <p class="field-help">
-          Quitar familias acelera el entrenamiento, pero AutoGluon tiene menos modelos para combinar.
+          Quitar familias acelera el entrenamiento, pero AutoGluon tiene menos modelos para
+          combinar.
         </p>
         <div class="family-grid">
           @for (family of modelFamilies; track family) {
@@ -136,7 +136,9 @@
   @if (warnings.length > 0) {
     <ul class="config-warnings" role="status">
       @for (warning of warnings; track warning) {
-        <li><mat-icon aria-hidden="true">warning</mat-icon><span>{{ warning }}</span></li>
+        <li>
+          <mat-icon aria-hidden="true">warning</mat-icon><span>{{ warning }}</span>
+        </li>
       }
     </ul>
   }

@@ -47,15 +47,17 @@ export class AuthService {
   }
 
   me(): Observable<AuthResponse> {
-    return this._http.get<UserResponseDTO>(`${this._baseUrl}/auth/me`, { withCredentials: true }).pipe(
-      map((user) => ({
-        username: user.name,
-        userLastName: user.last_name,
-        age: user.age,
-        email: user.email,
-        experienceLevel: user.experience_level,
-      }))
-    );
+    return this._http
+      .get<UserResponseDTO>(`${this._baseUrl}/auth/me`, { withCredentials: true })
+      .pipe(
+        map((user) => ({
+          username: user.name,
+          userLastName: user.last_name,
+          age: user.age,
+          email: user.email,
+          experienceLevel: user.experience_level,
+        })),
+      );
   }
 
   logout(): void {
@@ -82,7 +84,7 @@ export class AuthService {
         localStorage.removeItem('experienceLevel');
         localStorage.removeItem('selectedProjectId');
         return of(false);
-      })
+      }),
     );
   }
 

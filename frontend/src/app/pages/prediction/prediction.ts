@@ -377,9 +377,7 @@ export class Prediction extends PredictionDirective implements OnInit {
       importance: this._metricsService
         .getFeatureImportance(projectId)
         .pipe(catchError(() => of({} as Record<string, number>))),
-      experiment: this._experimentsService
-        .getActive(projectId)
-        .pipe(catchError(() => of(null))),
+      experiment: this._experimentsService.getActive(projectId).pipe(catchError(() => of(null))),
     }).subscribe({
       next: ({ metrics, importance, experiment }) => {
         if (requestId !== this._metricsRequestId || this.selectedProjectId !== projectId) {

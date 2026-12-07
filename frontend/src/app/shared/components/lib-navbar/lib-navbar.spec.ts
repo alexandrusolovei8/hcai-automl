@@ -23,9 +23,8 @@ describe('LibNavbar', () => {
   });
 
   it('links to the home dashboard and the help page', () => {
-    const hrefs = Array.from(
-      (fixture.nativeElement as HTMLElement).querySelectorAll('a'),
-      (a) => a.getAttribute('href'),
+    const hrefs = Array.from((fixture.nativeElement as HTMLElement).querySelectorAll('a'), (a) =>
+      a.getAttribute('href'),
     );
     expect(hrefs).toContain('/inicio');
     expect(hrefs).toContain('/ayuda');

@@ -8,9 +8,8 @@ describe('LibTable', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [LibTable]
-    })
-    .compileComponents();
+      imports: [LibTable],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(LibTable);
     component = fixture.componentInstance;

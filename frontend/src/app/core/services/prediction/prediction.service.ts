@@ -65,9 +65,9 @@ export class PredictionService {
 
   getDataDictionary(projectId: number): Observable<DataColumnDefinition[]> {
     return this._http
-      .get<
-        DataColumnDefinitionDTO[]
-      >(`${this._baseUrl}/datasets/predict/get-data-dictionary/${projectId}`)
+      .get<DataColumnDefinitionDTO[]>(
+        `${this._baseUrl}/datasets/predict/get-data-dictionary/${projectId}`,
+      )
       .pipe(map((dtoList) => PredictionMapper.toDataColumnDefinitionDomain(dtoList)));
   }
 

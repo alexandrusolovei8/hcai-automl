@@ -23,9 +23,7 @@ export type ThemeColor = keyof typeof FALLBACK;
 
 export function themeColor(token: ThemeColor): string {
   if (typeof document === 'undefined') return FALLBACK[token];
-  const value = getComputedStyle(document.documentElement)
-    .getPropertyValue(`--hc-${token}`)
-    .trim();
+  const value = getComputedStyle(document.documentElement).getPropertyValue(`--hc-${token}`).trim();
   return value || FALLBACK[token];
 }
 

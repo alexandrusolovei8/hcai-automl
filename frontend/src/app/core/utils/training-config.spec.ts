@@ -44,7 +44,10 @@ describe('trainingConfigWarnings', () => {
 
   it('flags excluding every family or all but one', () => {
     expect(
-      trainingConfigWarnings(config({ excludedModelTypes: ['GBM', 'CAT', 'XGB', 'RF'] }), tabular)[0],
+      trainingConfigWarnings(
+        config({ excludedModelTypes: ['GBM', 'CAT', 'XGB', 'RF'] }),
+        tabular,
+      )[0],
     ).toContain('no quedaría nada que entrenar');
     expect(
       trainingConfigWarnings(config({ excludedModelTypes: ['GBM', 'CAT', 'XGB'] }), tabular)[0],

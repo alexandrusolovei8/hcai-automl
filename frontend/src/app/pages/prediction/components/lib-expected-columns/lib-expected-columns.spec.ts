@@ -8,9 +8,8 @@ describe('LibExpectedColumns', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [LibExpectedColumns]
-    })
-    .compileComponents();
+      imports: [LibExpectedColumns],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(LibExpectedColumns);
     component = fixture.componentInstance;

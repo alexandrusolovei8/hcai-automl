@@ -21,10 +21,7 @@ import {
   TrainingOptions,
   TrainingProgress,
 } from '../../core/interfaces/experiment.interface';
-import {
-  trainingProgressPercent,
-  trainingProgressText,
-} from '../../core/utils/training-config';
+import { trainingProgressPercent, trainingProgressText } from '../../core/utils/training-config';
 import {
   catchError,
   filter,
@@ -400,10 +397,7 @@ export class DatasetConfig extends DatasetConfigDirective implements OnInit, OnD
             'Genial',
             3000,
           );
-          return this._datasetConfigService.startTraining(
-            response.projectId,
-            this.trainingConfig,
-          );
+          return this._datasetConfigService.startTraining(response.projectId, this.trainingConfig);
         }),
         finalize(() => {
           this.isSaving = false;
@@ -439,10 +433,9 @@ export class DatasetConfig extends DatasetConfigDirective implements OnInit, OnD
 
     confirmAction(this._dialog, {
       title: '¿Cancelar el entrenamiento?',
-      message:
-        this.isTimeSeries
-          ? 'Las series temporales se detienen al terminar la fase en curso. No se guardará ningún modelo de este intento.'
-          : 'Se detiene antes del siguiente modelo y no se guarda ningún modelo de este intento. Los experimentos anteriores no cambian.',
+      message: this.isTimeSeries
+        ? 'Las series temporales se detienen al terminar la fase en curso. No se guardará ningún modelo de este intento.'
+        : 'Se detiene antes del siguiente modelo y no se guarda ningún modelo de este intento. Los experimentos anteriores no cambian.',
       confirmLabel: 'Cancelar entrenamiento',
       cancelLabel: 'Seguir entrenando',
       destructive: true,
@@ -639,9 +632,7 @@ export class DatasetConfig extends DatasetConfigDirective implements OnInit, OnD
       importance: this._metricsService
         .getFeatureImportance(projectId)
         .pipe(catchError(() => of({} as Record<string, number>))),
-      experiment: this._experimentsService
-        .getActive(projectId)
-        .pipe(catchError(() => of(null))),
+      experiment: this._experimentsService.getActive(projectId).pipe(catchError(() => of(null))),
     })
       .pipe(takeUntil(this._destroy$))
       .subscribe({

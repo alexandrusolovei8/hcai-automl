@@ -206,7 +206,13 @@
       }
 
       @if (!isRetrainFormOpen && trainingProjectId) {
-        <button card-actions mat-stroked-button color="primary" type="button" (click)="openRetrainForm()">
+        <button
+          card-actions
+          mat-stroked-button
+          color="primary"
+          type="button"
+          (click)="openRetrainForm()"
+        >
           <mat-icon>tune</mat-icon>
           Entrenar otra vez con otra configuración
         </button>
