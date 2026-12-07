@@ -1,0 +1,44 @@
+<div class="table-container">
+  <table class="styled-table">
+    <thead>
+      <tr>
+        <th class="col-id">Fila #</th>
+        <th class="col-pred">Prediccion del modelo</th>
+        @if (showExplain) {
+          <th class="col-actions">Explicabilidad</th>
+        }
+      </tr>
+    </thead>
+    <tbody>
+      @for (fila of results; track fila.rowId) {
+        <tr>
+          <td class="col-id">
+            <span class="row-badge">{{ fila.rowId }}</span>
+          </td>
+          <td class="col-pred">
+            <span class="prediction-value">{{ fila.prediction }}</span>
+          </td>
+          @if (showExplain) {
+            <td class="col-actions">
+              <button
+                class="explain-button"
+                mat-stroked-button
+                color="primary"
+                (click)="onExplainClick(fila.rowId)"
+              >
+                <mat-icon>analytics</mat-icon>
+                Ver por qué
+              </button>
+            </td>
+          }
+        </tr>
+      } @empty {
+        <tr>
+          <td [attr.colspan]="showExplain ? 3 : 2" class="empty-state">
+            No hay resultados para mostrar.
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

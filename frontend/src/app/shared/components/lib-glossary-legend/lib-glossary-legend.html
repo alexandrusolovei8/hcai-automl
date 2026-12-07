@@ -1,0 +1,55 @@
+<button mat-raised-button class="btn-open-glossary" (click)="toggleGlossary()">
+  <mat-icon>menu_book</mat-icon>
+  <span>Glosario de Ayuda</span>
+</button>
+
+<mat-drawer-container
+  class="glossary-shell"
+  [hasBackdrop]="isOpen"
+  (backdropClick)="closeGlossary()"
+>
+  <mat-drawer class="glossary-drawer" position="end" mode="over" [opened]="isOpen">
+    <div class="drawer-header">
+      <h3>Glosario de Términos</h3>
+      <button
+        mat-icon-button
+        class="btn-close"
+        (click)="closeGlossary()"
+        aria-label="Cerrar glosario"
+      >
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+
+    <div class="drawer-content">
+      @if (loading) {
+        <div class="loading">Cargando términos...</div>
+      }
+
+      @if (error) {
+        <div class="error">{{ error }}</div>
+      }
+
+      @if (!loading && !error) {
+        <p class="subtitle">
+          Consulta esta leyenda en caso de duda sobre algún término durante el proceso.
+        </p>
+
+        <mat-accordion>
+          @for (term of terms; track $index) {
+            <mat-expansion-panel hideToggle>
+              <mat-expansion-panel-header>
+                <mat-panel-title>
+                  <strong>{{ term.term }}</strong>
+                </mat-panel-title>
+              </mat-expansion-panel-header>
+              <p class="definition">
+                {{ term.definition }}
+              </p>
+            </mat-expansion-panel>
+          }
+        </mat-accordion>
+      }
+    </div>
+  </mat-drawer>
+</mat-drawer-container>

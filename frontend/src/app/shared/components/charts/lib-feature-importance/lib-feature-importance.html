@@ -1,0 +1,7 @@
+<div class="chart-container" style="position: relative; height: 400px; width: 100%">
+  @if (chartData) {
+    <canvas baseChart [data]="chartData" [options]="chartOptions" [type]="'bar'"> </canvas>
+  } @else {
+    <p>Procesando importancia de variables...</p>
+  }
+</div>

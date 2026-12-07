@@ -1,0 +1,97 @@
+@use '../../../../../variables' as *;
+
+.dictionary-container {
+  width: 100%;
+  margin: $spacing-l 0;
+  border-radius: $border-radius-card;
+  border: $border-width-thin solid $border-color;
+  overflow: hidden;
+  background-color: $bg-white;
+  box-shadow: 0 $spacing-px-4 $spacing-px-12 $shadow-card;
+}
+
+.dictionary-toggle {
+  width: 100%;
+  border: none;
+  background-color: $background-soft;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: $spacing-m;
+  padding: $spacing-m $spacing-px-20;
+  font-size: $fs-table;
+  font-weight: $fw-semi-bold;
+  color: $color-table-text;
+}
+
+.dictionary-toggle:hover {
+  background-color: $background-muted;
+}
+
+.toggle-title,
+.toggle-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-s;
+}
+
+.toggle-title {
+  min-width: 0;
+
+  mat-icon {
+    color: $primary-color;
+  }
+}
+
+.toggle-indicator {
+  color: $primary-color;
+  font-size: $fs-table-small;
+}
+
+.dictionary-content {
+  border-top: $border-width-thin solid $border-muted;
+  background-color: $bg-white;
+}
+
+.dictionary-table {
+  width: 100%;
+  background-color: $bg-white;
+}
+
+::ng-deep th.mat-mdc-header-cell {
+  background-color: $background-info-soft;
+  color: $color-black;
+  font-weight: $fw-bold;
+  border-bottom: $border-width-medium solid $border-color;
+  padding: $spacing-m;
+}
+
+::ng-deep td.mat-mdc-cell {
+  color: $text-color-dark;
+  border-bottom: $border-width-thin solid $border-soft;
+  padding: $spacing-m;
+}
+
+.mat-column-columnName {
+  width: 30%;
+  vertical-align: top;
+  color: $primary-color;
+}
+
+.mat-column-description {
+  width: 70%;
+  line-height: 1.6;
+  vertical-align: top;
+}
+
+::ng-deep tr.mat-mdc-row:hover {
+  background-color: $background-light;
+}
+
+.empty-state {
+  padding: $spacing-px-40;
+  text-align: center;
+  color: $text-color-muted;
+  background-color: $background-soft;
+}

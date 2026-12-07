@@ -1,0 +1,32 @@
+<lib-page-card title="Vamos a comenzar con el proceso de prediccion">
+  <div class="form-section-group" [formGroup]="formGroup">
+    <mat-form-field appearance="fill" class="max-width">
+      <mat-label>Seleccione el modelo que desee utilizar</mat-label>
+      <mat-select formControlName="selectedProjectId">
+        @for (model of availableModels; track model.id) {
+          <mat-option [value]="model.id">{{ model.name }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    @if (openmlTaskId) {
+      <p class="openml-helper">Ejemplo oficial de OpenML. Puedes usarlo como dataset de prueba.</p>
+      <button
+        class="openml-download"
+        mat-stroked-button
+        color="primary"
+        type="button"
+        (click)="downloadOpenmlTest.emit()"
+      >
+        Descargar test de OpenML
+      </button>
+    }
+
+    <lib-file-uploader
+      label="Seleccione el dataset"
+      [accept]="'.csv,.json,.xml,.arff'"
+      [currentFile]="selectedFile"
+      (fileSelected)="fileSelected.emit($event)"
+    ></lib-file-uploader>
+  </div>
+</lib-page-card>

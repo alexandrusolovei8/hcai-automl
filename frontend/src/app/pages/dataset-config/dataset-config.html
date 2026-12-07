@@ -1,0 +1,118 @@
+<main class="page-container">
+  <lib-page-header
+    [title]="'Bienvenido/a ' + (userName ?? '')"
+    subtitle="Entrenamiento automatizado de modelos predictivos. En esta pantalla podrá configurar su dataset para utilizarlo posteriormente"
+    [showHelp]="!isExpertUser"
+  >
+    <button header-actions mat-button mat-raised-button (click)="logout()">Cerrar sesión</button>
+  </lib-page-header>
+
+  @if (currentStep === 1) {
+    <lib-dataset-source-card
+      [datasetSource]="datasetSource"
+      [isOpenML]="isOpenML"
+      [userFile]="userFile"
+      [testFile]="testFile"
+      [openmlTaskId]="openmlTaskId"
+      [problemType]="problemType"
+      [showHelp]="!isExpertUser"
+      (datasetSourceChange)="onDatasetSourceChange($event)"
+      (fileSelected)="onFileSelected($event)"
+      (testFileSelected)="onTestFileSelected($event)"
+      (openmlTaskIdChange)="openmlTaskId = $event"
+      (problemTypeChange)="onProblemTypeChange($event)"
+    ></lib-dataset-source-card>
+  }
+
+  @if (currentStep === 2) {
+    <lib-dataset-columns-step
+      [detectedColumns]="detectedColumns"
+      [displayedColumns]="displayedColumns"
+      [isOpenML]="isOpenML"
+      (targetChanged)="onTargetChanged($event)"
+      (timeColumnChanged)="onTimeColumnChanged($event)"
+      (idColumnChanged)="onIdColumnChanged($event)"
+    ></lib-dataset-columns-step>
+  }
+
+  @if (currentStep === 3) {
+    <lib-dataset-metadata-card
+      [datasetName]="datasetName"
+      [datasetScope]="datasetScope"
+      [datasetCriticality]="datasetCriticality"
+      (datasetNameChange)="datasetName = $event"
+      (datasetScopeChange)="datasetScope = $event"
+      (datasetCriticalityChange)="datasetCriticality = $event"
+    ></lib-dataset-metadata-card>
+  }
+
+  @if (currentStep <= 3) {
+    <lib-step-actions
+      [currentStep]="currentStep"
+      [isOpenML]="isOpenML"
+      [datasetSource]="datasetSource"
+      [userFile]="userFile"
+      [testFile]="testFile"
+      [openmlTaskId]="openmlTaskId"
+      [canProceedFromStep2]="canProceedFromStep2"
+      [datasetScope]="datasetScope"
+      [datasetCriticality]="datasetCriticality"
+      [isSaving]="isSaving"
+      (previous)="goToPreviousStep()"
+      (nextFromFile)="getTableColumns()"
+      (nextFromOpenML)="getTableColumnsFromOpenML()"
+      (nextFromColumns)="goToLastStep()"
+      (finalize)="saveConfiguration()"
+    ></lib-step-actions>
+  }
+
+  @if (currentStep === 4) {
+    <lib-page-card
+      [title]="trainingStatusTitle"
+      [showActions]="!isTrainingInProgress && !isLoadingTrainingResults"
+    >
+      <div class="training-status">
+        <p class="training-description">{{ trainingStatusDescription }}</p>
+
+        @if (isTrainingInProgress || isLoadingTrainingResults) {
+          <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+        }
+
+        @if (trainingErrorMessage) {
+          <p class="training-error">{{ trainingErrorMessage }}</p>
+        }
+      </div>
+
+      @if (trainingStatus === 'ready' && metricsData) {
+        <section class="training-results">
+          <div class="training-results-header">
+            <h2>Metricas y graficas del entrenamiento</h2>
+          </div>
+
+          <lib-prediction-metrics
+            [metricsData]="metricsData"
+            [featureImportanceData]="featureImportanceData"
+            [selectedProblemType]="trainingProblemType ?? undefined"
+            [isLoading]="isLoadingTrainingResults"
+            [isExpertUser]="isExpertUser"
+          ></lib-prediction-metrics>
+        </section>
+      }
+
+      <button
+        card-actions
+        mat-raised-button
+        color="primary"
+        type="button"
+        (click)="resetForNewDataset()"
+      >
+        <mat-icon>upload_file</mat-icon>
+        Volver a subir dataset
+      </button>
+    </lib-page-card>
+  }
+
+  @if (!isExpertUser) {
+    <lib-glossary-legend></lib-glossary-legend>
+  }
+</main>

@@ -1,0 +1,21 @@
+@use '../../../../../variables' as *;
+
+.max-width {
+  width: 100%;
+}
+
+.openml-download {
+  margin-top: $spacing-px-12;
+  padding: $spacing-px-4 $spacing-px-10;
+  font-size: $fs-small;
+  min-height: $spacing-px-28;
+  max-width: $spacing-px-250;
+  margin-bottom: $spacing-m;
+}
+
+.openml-helper {
+  margin: $spacing-px-6 0 0;
+  color: $text-overlay-strong;
+  font-size: $fs-small;
+  font-weight: $fw-semi-bold;
+}

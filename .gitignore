@@ -1,0 +1,44 @@
+# Secrets
+.env
+.env.local
+
+# Claude Code (personal settings and hook cache)
+.claude/settings.local.json
+.claude/cache/
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Runtime data: user uploads and trained models never go to git
+backend/user_datasets/
+backend/user_models/
+backend/uploads/
+*.csv
+*.xlsx
+*.pkl
+*.joblib
+
+# Node / Angular
+node_modules/
+dist/
+.angular/
+out-tsc/
+coverage/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+[Dd]esktop.ini
+
+# Logs
+*.log
+logs/

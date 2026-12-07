@@ -1,0 +1,35 @@
+<h2 mat-dialog-title style="color: #333; font-weight: 600">Explicación de la Predicción (SHAP)</h2>
+
+<mat-dialog-content>
+  <p style="color: #666; margin-bottom: 20px">
+    Este gráfico muestra cómo cada característica del registro ha empujado el resultado final desde
+    la media global (Valor Base).
+  </p>
+
+  <div class="shap-summary">
+    @if (data.explainedClass) {
+      <div class="summary-box">
+        <span class="box-title">Clase explicada</span>
+        <span class="box-value">{{ data.explainedClass }}</span>
+      </div>
+    }
+    <div class="summary-box">
+      <span class="box-title">Valor Base (Media)</span>
+      <span class="box-value">{{ data.baseValue | number: '1.2-4' }}</span>
+    </div>
+    <div class="summary-box highlight">
+      <span class="box-title">Predicción Final</span>
+      <span class="box-value">{{ finalPrediction | number: '1.2-4' }}</span>
+    </div>
+  </div>
+
+  <div style="height: 350px; width: 100%; margin-top: 20px">
+    @if (chartData) {
+      <canvas baseChart [data]="chartData" [options]="chartOptions" [type]="'bar'"> </canvas>
+    }
+  </div>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="cerrar()">Cerrar</button>
+</mat-dialog-actions>

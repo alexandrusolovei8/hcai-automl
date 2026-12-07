@@ -1,0 +1,18 @@
+@use '../../../../variables' as *;
+
+:host {
+  display: block;
+}
+
+.app-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-m;
+}
+
+.app-card-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: $spacing-s;
+  padding-top: $spacing-m;
+}

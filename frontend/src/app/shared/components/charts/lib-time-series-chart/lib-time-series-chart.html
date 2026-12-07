@@ -1,0 +1,6 @@
+<div class="chart-container" style="position: relative; height: 350px; width: 100%">
+  <h3>Evolución Temporal: Real vs. Predicho</h3>
+  @if (chartData) {
+    <canvas baseChart [data]="chartData" [options]="chartOptions" [type]="'line'"> </canvas>
+  }
+</div>

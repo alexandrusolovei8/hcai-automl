@@ -1,0 +1,65 @@
+<lib-criticality-alert [level]="criticality ?? ''"></lib-criticality-alert>
+
+<div class="results-tables-section">
+  <section class="results-section">
+    @if (isOpenML) {
+      <p class="section-subtitle">
+        A continuacion tienes la descripcion global del dataset de OpenML.
+      </p>
+      <lib-dataset-summary-card
+        [datasetDescription]="datasetDescription"
+        [datasetAttributes]="datasetAttributes"
+        [taskId]="openmlTaskId"
+      ></lib-dataset-summary-card>
+    }
+
+    @if (hasDataDictionaryContent) {
+      <p class="section-subtitle">
+        A continuación, encontrarás un diccionario de datos con la descripción de cada columna de tu
+        dataset para ayudarte a interpretar los resultados.
+      </p>
+      <lib-data-dictionary [dictionaryData]="dataDictionary"></lib-data-dictionary>
+    }
+  </section>
+
+  <section class="results-section">
+    <p class="section-subtitle">
+      Pulsando el siguiente botón podrás descargar un CSV con los resultados de tus predicciones
+      para analizarlos con más detalle.
+    </p>
+    <lib-prediction-csv-export
+      [results]="predictionResults"
+      [projectId]="projectId"
+    ></lib-prediction-csv-export>
+  </section>
+
+  <section class="results-section">
+    <p class="section-subtitle">
+      Despliega para ver los resultados de tus predicciones en formato tabla.
+    </p>
+    <div class="prediction-table-container">
+      <button
+        type="button"
+        class="prediction-table-toggle"
+        (click)="togglePredictionTable()"
+        [attr.aria-expanded]="isTableExpanded"
+        aria-label="Mostrar u ocultar resultados de prediccion"
+      >
+        <span>Resultados de prediccion</span>
+        <span class="toggle-indicator" [class.open]="isTableExpanded">
+          {{ isTableExpanded ? 'Ocultar' : 'Mostrar' }}
+        </span>
+      </button>
+
+      @if (isTableExpanded) {
+        <div class="prediction-table-content">
+          <lib-prediction-table
+            [results]="predictionResults"
+            [showExplain]="!isTimeSeriesProblem"
+            (explainRow)="explainRow.emit($event)"
+          ></lib-prediction-table>
+        </div>
+      }
+    </div>
+  </section>
+</div>

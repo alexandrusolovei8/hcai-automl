@@ -1,0 +1,60 @@
+@use '../../../../../variables' as *;
+
+.results-tables-section {
+  margin: $spacing-l $spacing-l $spacing-xl;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xl;
+}
+
+.section-subtitle {
+  color: $text-color-dark;
+  font-weight: $fw-semi-bold;
+  font-size: $fs-subtitle;
+  margin: 0 0 $spacing-s;
+}
+
+.results-section {
+  padding: $spacing-m;
+  border-radius: $border-radius-card;
+  background: $bg-white;
+  border: $border-width-thin solid $border-card;
+  box-shadow: 0 $spacing-px-4 $spacing-px-12 $shadow-card;
+}
+
+.prediction-table-container {
+  width: 100%;
+  margin: $spacing-m 0;
+  border-radius: $border-radius-md;
+  border: $border-width-thin solid $border-muted;
+  overflow: hidden;
+  background-color: $bg-white;
+}
+
+.prediction-table-toggle {
+  width: 100%;
+  border: none;
+  padding: $spacing-px-14 $spacing-px-18;
+  font-size: $fs-small;
+  font-weight: $fw-semi-bold;
+  color: $text-color-dark;
+  border-radius: 0;
+  background-color: $background-soft;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.prediction-table-toggle:hover {
+  background-color: $surface-table-hover;
+}
+
+.toggle-indicator {
+  color: $primary-color;
+  font-size: $fs-caption;
+}
+
+.prediction-table-content {
+  border-top: $border-width-thin solid $border-soft;
+}

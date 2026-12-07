@@ -1,0 +1,20 @@
+@use '../../../../../variables' as *;
+
+.results-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: $spacing-s;
+  margin: $spacing-m 0;
+  padding: $spacing-m;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #f7fbff 0%, #ffffff 100%);
+  border: 1px solid #dbe7f3;
+}
+
+.results-actions-text {
+  margin: 0;
+  color: $text-color-dark;
+  font-weight: $fw-semi-bold;
+}

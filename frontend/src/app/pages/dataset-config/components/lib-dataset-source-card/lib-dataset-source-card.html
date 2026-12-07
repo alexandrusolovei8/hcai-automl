@@ -1,0 +1,80 @@
+<lib-page-card title="Adjunte aquí su dataset para comenzar el proceso">
+  <div class="form-section-group">
+    <p class="section-label">¿De dónde quiere cargar el dataset?</p>
+    <mat-radio-group
+      [(ngModel)]="datasetSource"
+      (ngModelChange)="datasetSourceChange.emit($event)"
+      class="problem-type-group"
+    >
+      <mat-radio-button value="file" color="primary"> Archivo </mat-radio-button>
+      <mat-radio-button value="two_files" color="primary"> Dos Archivos </mat-radio-button>
+      <mat-radio-button value="openml" color="primary"> OpenML </mat-radio-button>
+    </mat-radio-group>
+  </div>
+
+  @if (showHelp) {
+    <div class="info-message">
+      <mat-icon color="accent">info</mat-icon>
+      <span
+        >Al subir un solo archivo, guardaremos el 80% de los datos para entrenar el modelo y el 20%
+        para probarlo. Si subes dos archivos, utilizaremos el de "Train" íntegramente para entrenar
+        y el de "Test" solamente para comprobar su eficacia.</span
+      >
+    </div>
+  }
+
+  @if (datasetSource === 'file') {
+    <div class="form-section-group">
+      <lib-file-uploader
+        label="Seleccione el dataset"
+        [accept]="'.csv,.json,.xml,.arff'"
+        [currentFile]="userFile"
+        (fileSelected)="fileSelected.emit($event)"
+      ></lib-file-uploader>
+    </div>
+  }
+
+  @if (datasetSource === 'two_files') {
+    <div class="form-section-group two-files-uploaders">
+      <lib-file-uploader
+        label="Seleccione el dataset de Entrenamiento (Train)"
+        [accept]="'.csv,.json,.xml,.arff'"
+        [currentFile]="userFile"
+        (fileSelected)="fileSelected.emit($event)"
+      ></lib-file-uploader>
+      <lib-file-uploader
+        label="Seleccione el dataset de Prueba (Test)"
+        [accept]="'.csv,.json,.xml,.arff'"
+        [currentFile]="testFile"
+        (fileSelected)="testFileSelected.emit($event)"
+      ></lib-file-uploader>
+    </div>
+  }
+
+  @if (isOpenML) {
+    <div class="form-section-group">
+      <mat-form-field appearance="fill" class="input">
+        <mat-label>OpenML task id</mat-label>
+        <input
+          matInput
+          type="number"
+          [(ngModel)]="openmlTaskId"
+          (ngModelChange)="openmlTaskIdChange.emit($event)"
+        />
+      </mat-form-field>
+    </div>
+  }
+
+  <div class="form-section-group">
+    <p class="section-label">¿Qué tipo de problema quiere resolver?</p>
+    <mat-radio-group
+      [(ngModel)]="problemType"
+      (ngModelChange)="problemTypeChange.emit($event)"
+      class="problem-type-group"
+    >
+      <mat-radio-button value="classification" color="primary"> Clasificación </mat-radio-button>
+      <mat-radio-button value="regression" color="primary"> Regresión </mat-radio-button>
+      <mat-radio-button value="time_series" color="primary"> Serie Temporal </mat-radio-button>
+    </mat-radio-group>
+  </div>
+</lib-page-card>

@@ -1,0 +1,136 @@
+<main class="page-container">
+  <lib-page-header
+    title="Bienvenido/a tus modelos: Predicciones"
+    subtitle="En esta pantalla podrás ver el resultado de tus predicciones y te ayudaremos a comprender el resultado."
+    [showHelp]="!isExpertUser"
+  >
+    <button header-actions mat-button mat-raised-button (click)="logout()">Cerrar sesión</button>
+
+    <div header-extra>
+      @if (selectedModel) {
+        <div class="model-summary">
+          <p class="page-subtitle">
+            Modelo seleccionado:
+            <span class="model-name">{{ selectedModel.name }}</span>
+          </p>
+          <p>
+            Tipo de problema:
+            <span class="type-badge">
+              {{ selectedProblemType ? getProblemTypeLabel(selectedProblemType) : 'No definido' }}
+            </span>
+          </p>
+        </div>
+      }
+      @if (selectedModel && isExpertUser && bestModelName) {
+        <lib-info-card
+          title="Mejor modelo"
+          [message]="bestModelName"
+          icon="star"
+          accentColor="#f1c40f"
+          backgroundColor="#fff8e1"
+          textColor="#3f2d00"
+        ></lib-info-card>
+      }
+    </div>
+  </lib-page-header>
+
+  @if (currentStep === 1) {
+    <lib-expected-columns [dictionaryData]="dataDictionary"></lib-expected-columns>
+    <lib-prediction-setup-card
+      [formGroup]="form"
+      [availableModels]="availableModels"
+      [selectedFile]="selectedFile"
+      [isPredicting]="isPredicting"
+      [openmlTaskId]="selectedOpenmlTaskId"
+      (fileSelected)="onFileSelected($event)"
+      (downloadOpenmlTest)="downloadOpenmlTest()"
+    ></lib-prediction-setup-card>
+
+    <div class="prediction-actions">
+      <span class="nav-placeholder" aria-hidden="true"></span>
+      <button
+        class="nav-button nav-button--next"
+        mat-raised-button
+        color="primary"
+        (click)="makeBatchPrediction()"
+        [disabled]="form.invalid || !selectedFile || isPredicting"
+        type="button"
+      >
+        Siguiente <mat-icon>arrow_forward</mat-icon>
+      </button>
+    </div>
+  }
+
+  @if (currentStep === 2) {
+    <lib-prediction-results
+      [criticality]="selectedModel?.criticality"
+      [dataDictionary]="dataDictionary"
+      [datasetDescription]="selectedDatasetDescription"
+      [datasetAttributes]="selectedDatasetAttributes"
+      [predictionResults]="predictionResults"
+      [projectId]="selectedProjectId"
+      [problemType]="selectedProblemType"
+      [isOpenML]="!!selectedOpenmlTaskId"
+      [openmlTaskId]="selectedOpenmlTaskId"
+      (explainRow)="shapExplanation($event)"
+    ></lib-prediction-results>
+
+    <div class="prediction-actions">
+      <button
+        class="nav-button nav-button--previous"
+        mat-stroked-button
+        color="primary"
+        (click)="goToModelSelection()"
+        type="button"
+      >
+        <mat-icon>arrow_back</mat-icon> Volver a seleccionar modelo
+      </button>
+      <span class="nav-placeholder" aria-hidden="true"></span>
+    </div>
+  }
+
+  @if (currentStep === 1 && selectedModel) {
+    <section class="model-metrics-panel">
+      <button
+        type="button"
+        class="model-metrics-toggle"
+        (click)="toggleMetricsPanel()"
+        [attr.aria-expanded]="isMetricsExpanded"
+      >
+        <span class="model-metrics-title">
+          <mat-icon>analytics</mat-icon>
+          Metricas del modelo
+        </span>
+        <span class="model-metrics-state">
+          {{ isMetricsExpanded ? 'Ocultar' : 'Mostrar' }}
+        </span>
+      </button>
+
+      @if (isMetricsExpanded) {
+        <div class="model-metrics-content">
+          @if (isLoading) {
+            <p class="model-metrics-message">Cargando metricas...</p>
+          }
+
+          @if (errorMessage) {
+            <p class="model-metrics-error">{{ errorMessage }}</p>
+          }
+
+          @if (metricsData || isLoading) {
+            <lib-prediction-metrics
+              [metricsData]="metricsData"
+              [featureImportanceData]="featureImportanceData"
+              [selectedProblemType]="selectedProblemType"
+              [isLoading]="isLoading"
+              [isExpertUser]="isExpertUser"
+            ></lib-prediction-metrics>
+          }
+        </div>
+      }
+    </section>
+  }
+
+  @if (!isExpertUser) {
+    <lib-glossary-legend></lib-glossary-legend>
+  }
+</main>

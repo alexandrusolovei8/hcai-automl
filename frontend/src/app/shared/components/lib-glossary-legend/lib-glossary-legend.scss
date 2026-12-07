@@ -1,0 +1,127 @@
+@use '../../../../variables' as *;
+
+:host {
+  position: fixed;
+  right: $spacing-px-20;
+  bottom: $spacing-px-20;
+  z-index: 1001;
+  pointer-events: none;
+}
+
+.container {
+  padding: $spacing-px-20;
+  max-width: 800px;
+  margin: auto;
+}
+
+.btn-open-glossary {
+  position: relative;
+  z-index: 1001;
+  border: none;
+  border-radius: 999px;
+  padding: $spacing-px-12 $spacing-px-16;
+  background-color: $primary-color;
+  color: $text-color-inverse;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: $spacing-px-8;
+  font-weight: $fw-semi-bold;
+  box-shadow: 0 $spacing-px-8 $spacing-px-18 rgba(0, 0, 0, 0.2);
+  pointer-events: auto;
+}
+
+.btn-open-glossary mat-icon {
+  font-size: $spacing-px-20;
+  width: $spacing-px-20;
+  height: $spacing-px-20;
+}
+
+.btn-open-glossary:hover {
+  background-color: $primary-color-hover;
+}
+
+.glossary-shell {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 1000;
+  background: transparent;
+}
+
+.glossary-shell.mat-drawer-container {
+  pointer-events: none;
+}
+
+.glossary-shell.mat-drawer-container.mat-drawer-container-has-open {
+  pointer-events: auto;
+}
+
+.glossary-drawer {
+  width: min(420px, 92vw);
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+.drawer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.drawer-header h3 {
+  margin: 0;
+}
+
+.btn-close {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.btn-close mat-icon {
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+}
+
+.drawer-content {
+  overflow-y: auto;
+  max-height: calc(100vh - 96px);
+  padding-right: 4px;
+}
+
+.subtitle {
+  color: #555;
+  margin: 0 0 12px;
+}
+
+.loading,
+.error {
+  text-align: center;
+  font-size: 18px;
+  margin-top: 20px;
+}
+
+mat-expansion-panel {
+  margin-bottom: 10px;
+  border-radius: 10px !important;
+  overflow: hidden;
+}
+
+mat-expansion-panel-header {
+  font-weight: 500;
+}
+
+.definition {
+  padding: 10px 5px;
+  line-height: 1.5;
+  color: #444;
+}

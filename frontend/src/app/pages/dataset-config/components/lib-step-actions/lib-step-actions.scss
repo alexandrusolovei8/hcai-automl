@@ -1,0 +1,45 @@
+@use '../../../../../variables' as *;
+
+.nav-buttons {
+  display: flex;
+  gap: $spacing-m;
+  margin: 0 $spacing-l $spacing-l;
+  padding: $spacing-m 0 0;
+  align-items: center;
+  justify-content: space-between;
+  border-top: $border-width-thin solid $border-soft;
+}
+
+.nav-placeholder,
+.nav-button {
+  min-width: $spacing-px-110;
+}
+
+.nav-button {
+  min-height: $spacing-px-40;
+  border-radius: $border-radius-md;
+  font-weight: $fw-semi-bold;
+}
+
+.nav-button--previous {
+  background-color: $bg-white;
+}
+
+.nav-button--next {
+  box-shadow: 0 $spacing-px-2 $spacing-px-6 $shadow-card-hover;
+}
+
+@media (max-width: 640px) {
+  .nav-buttons {
+    align-items: stretch;
+    flex-direction: column-reverse;
+  }
+
+  .nav-placeholder {
+    display: none;
+  }
+
+  .nav-button {
+    width: 100%;
+  }
+}

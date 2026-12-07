@@ -1,0 +1,71 @@
+@use '../../../../../variables' as *;
+
+.dictionary-container {
+  margin: 0;
+}
+
+.dictionary-actions {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0;
+
+  button {
+    min-height: $spacing-px-40;
+    border-radius: $border-radius-md;
+    box-shadow: 0 $spacing-px-2 $spacing-px-6 $shadow-card-hover;
+  }
+}
+
+.dictionary-content {
+  margin-top: $spacing-m;
+  display: flex;
+  flex-direction: column;
+  padding: $spacing-m;
+  background-color: $background-info-soft;
+  border-left: $spacing-px-4 solid $primary-color;
+  border-radius: $border-radius-sm;
+  // Animación suave de entrada
+  animation: fadeIn 0.3s ease-in-out;
+
+  .instruction-text {
+    margin: 0 0 $spacing-s 0;
+    color: $text-color-dark;
+    font-size: $fs-normal;
+    line-height: 1.5;
+
+    strong {
+      color: $primary-color;
+      font-weight: $fw-bold;
+    }
+  }
+}
+
+.badge-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-s;
+  margin-top: $spacing-s;
+}
+
+.column-badge {
+  background-color: $bg-white;
+  color: $primary-color;
+  padding: $spacing-px-4 $spacing-px-12;
+  border-radius: $spacing-px-16;
+  font-family: monospace;
+  font-size: $fs-caption;
+  font-weight: $fw-bold;
+  border: $border-width-thin solid $primary-color;
+  box-shadow: 0 $border-width-thin $border-width-thick $shadow-card-hover;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(calc($button-hover-offset - $border-width-thick));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

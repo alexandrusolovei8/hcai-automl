@@ -1,0 +1,42 @@
+@use '../../../variables' as *;
+
+.training-status {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-m;
+}
+
+.training-description {
+  margin: 0;
+  color: $text-color-dark;
+  line-height: 1.5;
+}
+
+.training-error {
+  margin: 0;
+  padding: $spacing-m;
+  border-radius: $border-radius-md;
+  background: $alert-bg;
+  color: $alert-text;
+  font-weight: $fw-semi-bold;
+}
+
+.training-results {
+  margin-top: $spacing-l;
+}
+
+.training-results-header {
+  margin-bottom: $spacing-m;
+
+  h2 {
+    margin: 0 0 $spacing-s;
+    font-size: $fs-subtitle;
+    font-weight: $fw-semi-bold;
+  }
+
+  p {
+    margin: 0;
+    color: $text-color-muted;
+    line-height: 1.5;
+  }
+}

@@ -1,0 +1,13 @@
+<div class="results-actions">
+  <p class="results-actions-text">Descarga las predicciones en formato CSV.</p>
+  <button
+    mat-stroked-button
+    color="primary"
+    (click)="downloadCsv()"
+    [disabled]="!results.length"
+    type="button"
+  >
+    <mat-icon>download</mat-icon>
+    Descargar CSV
+  </button>
+</div>

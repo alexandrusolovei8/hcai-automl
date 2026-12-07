@@ -1,0 +1,122 @@
+@use '../../../../variables' as *;
+
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+  border: $border-width-thin solid $border-color;
+  border-radius: $border-radius-card;
+  background-color: $bg-white;
+  box-shadow: 0 $spacing-px-4 $spacing-px-12 $shadow-card;
+}
+
+.custom-table {
+  width: 100%;
+  min-width: 980px;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+  background-color: $bg-white;
+}
+
+.mat-column-name {
+  width: 18%;
+  min-width: 140px;
+  padding: $spacing-m;
+}
+
+.mat-column-description,
+.mat-column-valueInput {
+  width: 52%;
+  min-width: 360px;
+  padding: $spacing-m;
+}
+
+.mat-column-target,
+.mat-column-timeColumn,
+.mat-column-idColumn,
+.mat-column-info {
+  width: 10%;
+  min-width: $spacing-px-110;
+  text-align: center;
+  padding: $spacing-m;
+}
+
+.column-name {
+  display: inline-block;
+  background-color: rgba($primary-color, 0.08);
+  color: $primary-color;
+  border: $border-width-thin solid rgba($primary-color, 0.16);
+  padding: $spacing-s $spacing-m;
+  border-radius: 999px;
+  font-size: $fs-small;
+  font-weight: $fw-semi-bold;
+  line-height: 1.2;
+  word-break: break-word;
+}
+
+::ng-deep .mat-mdc-header-row {
+  background-color: $background-info-soft;
+}
+
+::ng-deep .mat-mdc-header-cell {
+  font-weight: $fw-bold;
+  color: $text-color-title;
+  font-size: $fs-normal;
+  border-bottom: $border-width-medium solid $border-color;
+  white-space: nowrap;
+  padding-top: $spacing-m;
+  padding-bottom: $spacing-m;
+}
+
+::ng-deep .mat-mdc-cell {
+  border-bottom: $border-width-thin solid rgba($border-color, 0.8);
+  vertical-align: middle;
+  padding-top: $spacing-s;
+  padding-bottom: $spacing-s;
+}
+
+::ng-deep .mat-mdc-row {
+  transition: background-color 0.2s ease;
+}
+
+::ng-deep .mat-mdc-row:hover {
+  background-color: rgba($primary-color, 0.03);
+}
+
+::ng-deep .mat-column-description .mat-mdc-form-field,
+::ng-deep .mat-column-valueInput .mat-mdc-form-field,
+.definition-field {
+  width: 100%;
+}
+
+::ng-deep .mat-column-description .mat-mdc-text-field-wrapper,
+::ng-deep .mat-column-valueInput .mat-mdc-text-field-wrapper {
+  width: 100%;
+  background-color: $bg-white;
+}
+
+::ng-deep .mat-column-target .mdc-radio,
+::ng-deep .mat-column-timeColumn .mdc-radio,
+::ng-deep .mat-column-idColumn .mdc-checkbox {
+  margin: 0 auto;
+}
+
+::ng-deep .mat-column-info button {
+  background-color: rgba($primary-color, 0.08);
+  border-radius: 50%;
+}
+
+::ng-deep .mat-column-info button:hover {
+  background-color: rgba($primary-color, 0.14);
+}
+
+@media (max-width: 1024px) {
+  .custom-table {
+    min-width: 900px;
+  }
+
+  .mat-column-description,
+  .mat-column-valueInput {
+    min-width: 300px;
+  }
+}

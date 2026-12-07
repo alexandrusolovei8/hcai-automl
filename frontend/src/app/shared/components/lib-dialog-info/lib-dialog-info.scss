@@ -1,0 +1,45 @@
+@use '../../../../variables' as *;
+
+.dialog-title {
+  display: flex;
+  align-items: flex-start;
+  padding: $spacing-l $spacing-l;
+  font-size: $fs-subtitle;
+  font-weight: $fw-normal;
+  border-bottom: $border-width-medium solid $background-light;
+}
+
+.dialog-content {
+  padding: $spacing-px-20 $spacing-px-24 !important;
+  min-width: 350px;
+
+  .info-section {
+    margin-bottom: $spacing-px-16;
+  }
+
+  .info-label {
+    display: block;
+    font-size: $fs-normal;
+    font-weight: $fw-semi-bold;
+    color: $text-color-label;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: $spacing-px-8;
+  }
+
+  .info-text {
+    font-size: $fs-normal;
+    line-height: 1.6;
+    color: $text-color-info;
+    margin: 0;
+    padding: $spacing-px-12;
+    background-color: $bg-info-box;
+    border-radius: $border-radius-sm;
+    border-left: $border-width-thick solid $color-info-accent;
+  }
+}
+
+mat-dialog-actions {
+  padding: $spacing-px-12 $spacing-px-24 !important;
+  border-top: $border-width-thin solid $border-color;
+}

@@ -1,0 +1,34 @@
+<lib-page-card title="Para finalizar rellene los siguientes campos">
+  <div class="form-section-group">
+    <mat-form-field appearance="fill" class="input">
+      <mat-label>De un nombre para su dataset</mat-label>
+      <input
+        matInput
+        type="text"
+        [(ngModel)]="datasetName"
+        (ngModelChange)="datasetNameChange.emit($event)"
+      />
+    </mat-form-field>
+    <mat-form-field appearance="fill" class="input">
+      <mat-label>Indique a continuación el ámbito de su dataset</mat-label>
+      <input
+        matInput
+        type="text"
+        [(ngModel)]="datasetScope"
+        (ngModelChange)="datasetScopeChange.emit($event)"
+        placeholder="Ej: medicina, economía..."
+      />
+    </mat-form-field>
+    <mat-form-field appearance="fill" class="input">
+      <mat-label>Indique a continuación el nivel de criticidad de su dataset</mat-label>
+      <mat-select
+        [(ngModel)]="datasetCriticality"
+        (ngModelChange)="datasetCriticalityChange.emit($event)"
+      >
+        <mat-option value="low">Baja (Sin impacto en personas o recursos)</mat-option>
+        <mat-option value="medium">Media (Impacto económico o funcional)</mat-option>
+        <mat-option value="high">Alta (Impacto en salud, seguridad o legalidad)</mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+</lib-page-card>

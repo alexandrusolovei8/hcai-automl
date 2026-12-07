@@ -1,0 +1,8 @@
+<h4 class="step-title">A continuación explique lo que significa cada columna</h4>
+<lib-table
+  [columns]="detectedColumns"
+  [displayedColumns]="displayedColumns"
+  (targetChanged)="targetChanged.emit($event)"
+  (timeColumnChanged)="timeColumnChanged.emit($event)"
+  (idColumnChanged)="idColumnChanged.emit($event)"
+></lib-table>

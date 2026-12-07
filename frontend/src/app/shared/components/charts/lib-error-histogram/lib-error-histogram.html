@@ -1,0 +1,9 @@
+<div class="chart-container" style="position: relative; height: 350px; width: 100%">
+  <h3>Distribución del Error (Residuos)</h3>
+  <p style="font-size: 0.8rem; color: #666; margin-top: -10px; margin-bottom: 15px">
+    Lo ideal es una campana centrada en 0.
+  </p>
+  @if (chartData) {
+    <canvas baseChart [data]="chartData" [options]="chartOptions" [type]="'bar'"> </canvas>
+  }
+</div>

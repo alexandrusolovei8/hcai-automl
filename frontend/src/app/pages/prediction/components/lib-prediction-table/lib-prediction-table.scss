@@ -1,0 +1,112 @@
+@use '../../../../../variables' as *;
+
+.table-container {
+  overflow-x: auto;
+  background-color: $bg-white;
+  border-radius: 0 0 $border-radius-md $border-radius-md;
+}
+
+.styled-table {
+  width: 100%;
+  min-width: 720px;
+  table-layout: fixed;
+  border-collapse: collapse;
+  text-align: left;
+  font-family: $font-family-base;
+
+  th,
+  td {
+    padding: $spacing-m $spacing-px-32;
+    border-bottom: $border-width-thin solid $border-soft;
+    vertical-align: middle;
+  }
+
+  th {
+    background-color: $background-info-soft;
+    color: $text-color-title;
+    font-weight: $fw-bold;
+    text-transform: uppercase;
+    font-size: $fs-caption;
+    white-space: nowrap;
+  }
+
+  tbody tr {
+    transition: background-color 0.2s ease;
+
+    &:hover {
+      background-color: $surface-table-hover;
+    }
+  }
+
+  .col-id {
+    width: 16%;
+    min-width: $spacing-px-110;
+  }
+
+  .col-pred {
+    width: 58%;
+  }
+
+  .col-actions {
+    width: 26%;
+    min-width: 180px;
+    text-align: right;
+  }
+
+  .prediction-value {
+    display: inline-block;
+    max-width: 100%;
+    padding: $spacing-px-8 $spacing-px-16;
+    border-radius: $border-radius-md;
+    background-color: $surface-accent-soft;
+    color: $text-color-title;
+    font-weight: $fw-semi-bold;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+
+  .row-badge {
+    background-color: $surface-chip;
+    color: $color-chip-text;
+    padding: $spacing-px-4 $spacing-px-10;
+    border-radius: $border-radius-card;
+    font-size: $fs-caption;
+    font-weight: $fw-bold;
+  }
+
+  .explain-button {
+    min-width: 150px;
+    border-radius: $border-radius-md;
+    font-weight: $fw-semi-bold;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: $spacing-px-40;
+    color: $color-muted-light;
+    font-style: italic;
+  }
+}
+
+@media (max-width: 900px) {
+  .styled-table {
+    min-width: 640px;
+  }
+
+  .styled-table th,
+  .styled-table td {
+    padding: $spacing-px-12 $spacing-px-20;
+  }
+
+  .styled-table .col-id {
+    width: 16%;
+  }
+
+  .styled-table .col-pred {
+    width: 56%;
+  }
+
+  .styled-table .col-actions {
+    width: 28%;
+  }
+}

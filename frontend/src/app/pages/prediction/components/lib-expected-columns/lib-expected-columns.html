@@ -1,0 +1,37 @@
+<lib-page-card title="Formato de columnas esperado" [showActions]="true">
+  <div class="dictionary-container">
+    <div class="dictionary-actions">
+      <button
+        mat-raised-button
+        color="primary"
+        type="button"
+        (click)="toggleDictionary()"
+        [attr.aria-expanded]="isExpanded"
+      >
+        <mat-icon>{{ isExpanded ? 'expand_less' : 'expand_more' }}</mat-icon>
+        {{ isExpanded ? 'Ocultar' : 'Ver' }} formato de columnas esperado
+      </button>
+    </div>
+
+    @if (isExpanded) {
+      <div class="dictionary-content">
+        @if (dictionaryData && dictionaryData.length > 0) {
+          <p class="instruction-text">
+            Tu archivo debe contener <strong>exactamente</strong> estas columnas para que el modelo
+            funcione:
+          </p>
+
+          <div class="badge-container">
+            @for (item of dictionaryData; track item.columnName) {
+              <span class="column-badge">{{ item.columnName }}</span>
+            }
+          </div>
+        } @else {
+          <p class="instruction-text">
+            No hay información disponible sobre el formato de las columnas.
+          </p>
+        }
+      </div>
+    }
+  </div>
+</lib-page-card>

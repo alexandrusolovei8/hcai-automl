@@ -1,0 +1,65 @@
+# hcai-automl
+
+Human-centred AutoML web app: upload a dataset (or pick an OpenML task), describe its columns, train with
+AutoGluon, then predict and inspect metrics and SHAP explanations. The interface adapts to the user's experience
+level and to how critical the project is.
+
+Started as my bachelor's thesis (Universidad de Cantabria, 2026) and evaluated by three experts with a
+human-centred AI heuristic matrix. This repository is the improved version; see [ROADMAP.md](ROADMAP.md).
+
+**Stack:** FastAPI · AutoGluon 1.4 · PostgreSQL · SQLAlchemy · Angular 21 · Angular Material · Chart.js
+
+> Work in progress. A one-command Docker setup, screenshots and a demo video are coming (ROADMAP M0 and Portfolio).
+
+## Run locally (Windows, PowerShell)
+
+Requirements: Python 3.10, PostgreSQL, Node.js with npm 11.
+
+### 1. Database
+
+Create a dedicated role and database (not the `postgres` superuser). In `psql -U postgres` (or pgAdmin's Query Tool):
+
+```sql
+CREATE ROLE hcai LOGIN;
+\password hcai
+CREATE DATABASE hcai_automl OWNER hcai;
+```
+
+`\password` asks for the password interactively; use the one in your `.env` (`DATABASE_URL`). In pgAdmin, set it in
+the role's properties instead. Tables are created on the first backend start.
+
+### 2. Configuration
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Fill in `DATABASE_URL` and `JWT_SECRET_KEY`. `.env` is git-ignored; never commit it.
+
+### 3. Backend
+
+```powershell
+py -3.10 -m venv backend\venv
+backend\venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -r backend\requirements-dev.txt
+Set-Location backend
+python -m uvicorn main:app --reload --host 127.0.0.1 --port 8000
+```
+
+API at `http://localhost:8000`, interactive docs at `http://localhost:8000/docs`. Tests: `python -m pytest -m "not slow"`.
+
+### 4. Frontend
+
+```powershell
+Set-Location frontend
+npm ci
+npm start
+```
+
+Open `http://localhost:4200`.
+
+## Working with Claude Code
+
+`CLAUDE.md` gives every session the project context. `.claude/settings.json` blocks reading `.env`, asks before
+`git push`, and runs two hooks: ruff / ESLint on every edited file, and ruff + fast tests + `tsc` before a turn ends.

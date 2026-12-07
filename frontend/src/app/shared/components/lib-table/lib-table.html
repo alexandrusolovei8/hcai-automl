@@ -1,0 +1,73 @@
+<div class="table-container">
+  <table mat-table [dataSource]="columns" class="custom-table">
+    <ng-container matColumnDef="name">
+      <th mat-header-cell *matHeaderCellDef>Columna</th>
+      <td mat-cell *matCellDef="let element">
+        <code class="column-name">{{ element.columnName }}</code>
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="description">
+      <th mat-header-cell *matHeaderCellDef>Definición</th>
+      <td mat-cell *matCellDef="let element">
+        <mat-form-field appearance="outline" class="definition-field">
+          <mat-label>Definición</mat-label>
+          <input
+            matInput
+            [(ngModel)]="element.userDescription"
+            placeholder="Ej: Nivel de glucosa..."
+          />
+        </mat-form-field>
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="target">
+      <th mat-header-cell *matHeaderCellDef>Target</th>
+      <td mat-cell *matCellDef="let element">
+        <mat-radio-button
+          name="target-group"
+          [checked]="element.isTarget"
+          (change)="setTarget(element)"
+          color="primary"
+        >
+        </mat-radio-button>
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="timeColumn">
+      <th mat-header-cell *matHeaderCellDef>Col. de Tiempo</th>
+      <td mat-cell *matCellDef="let element">
+        <mat-radio-button
+          name="timeColumn-group"
+          [checked]="element.isTimeColumn"
+          (change)="setTimeColumn(element)"
+          color="primary"
+        ></mat-radio-button>
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="idColumn">
+      <th mat-header-cell *matHeaderCellDef>Col. ID</th>
+      <td mat-cell *matCellDef="let element">
+        <mat-checkbox
+          [checked]="element.isIdColumn"
+          (change)="setIdColumn(element, $event.checked)"
+          color="primary"
+        ></mat-checkbox>
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="valueInput">
+      <th mat-header-cell *matHeaderCellDef>Datos Usuario</th>
+      <td mat-cell *matCellDef="let element">
+        <mat-form-field appearance="outline" class="definition-field">
+          <mat-label>Datos Usuario</mat-label>
+          <input matInput [(ngModel)]="element.userValue" placeholder="Introduzca sus datos" />
+        </mat-form-field>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+  </table>
+</div>

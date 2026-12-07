@@ -1,0 +1,46 @@
+@use '../../../../../variables' as *;
+
+.input {
+  width: 100%;
+  max-width: $form-card-max-width;
+}
+
+.problem-type-group {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-px-12;
+  margin-top: $spacing-px-8;
+}
+
+.section-label {
+  margin: 0;
+  color: $text-color-dark;
+  font-weight: $fw-semi-bold;
+}
+
+.two-files-uploaders {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-px-24;
+}
+
+.info-message {
+  display: flex;
+  align-items: flex-start;
+  gap: $spacing-px-8;
+  background-color: $background-info-soft;
+  padding: $spacing-px-12;
+  border-left: $spacing-px-4 solid $primary-color;
+  border-radius: $border-radius-sm;
+  margin-top: $spacing-m;
+  margin-bottom: $spacing-m;
+  color: $text-color-main;
+  font-size: $fs-caption;
+
+  mat-icon {
+    color: $primary-color;
+    font-size: $spacing-px-20;
+    width: $spacing-px-20;
+    height: $spacing-px-20;
+  }
+}

@@ -1,0 +1,5 @@
+# Dev tools used by the Claude Code hooks and CI.
+# TODO(M0): pin exact versions (python -m pip index versions <pkg>; pick a release at least 14 days old).
+-r requirements.txt
+pytest
+ruff

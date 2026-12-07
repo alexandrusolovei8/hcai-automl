@@ -1,0 +1,37 @@
+<lib-page-card title="Resumen del dataset (OpenML)">
+  <div class="summary-card">
+    <div class="summary-header">
+      <mat-icon class="summary-icon">description</mat-icon>
+      <div>
+        <p class="summary-title">Descripcion del dataset</p>
+        @if (taskId) {
+          <p class="summary-subtitle">OpenML task id: {{ taskId }}</p>
+        }
+      </div>
+    </div>
+
+    <div class="summary-body">
+      @if (datasetDescription) {
+        @if (datasetAttributes.length > 0) {
+          <div class="attributes-block">
+            <p class="attributes-title">Atributos y significado</p>
+            <ul class="attributes-list">
+              @for (item of datasetAttributes; track item.name) {
+                <li>
+                  <span class="attribute-name">{{ item.name }}</span>
+                  <span class="attribute-desc">{{ item.description }}</span>
+                </li>
+              }
+            </ul>
+          </div>
+        } @else {
+          <p class="summary-placeholder">
+            No se han podido obtener los atributos del dataset desde OpenML.
+          </p>
+        }
+      } @else {
+        <p class="summary-placeholder">Este dataset no incluye una descripcion global en OpenML.</p>
+      }
+    </div>
+  </div>
+</lib-page-card>

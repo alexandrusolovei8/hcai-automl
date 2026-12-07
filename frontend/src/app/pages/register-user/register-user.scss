@@ -1,0 +1,39 @@
+@use '../../../variables' as *;
+
+.full-width {
+  width: 100%;
+}
+
+// Sección del Quiz de IA
+
+.quiz-container {
+  margin-top: $spacing-l;
+  padding-top: $spacing-m;
+  border-top: 1px solid $border-color;
+}
+
+.section-subtitle {
+  font-size: $fs-normal;
+  color: $text-color-dark;
+  margin-bottom: $spacing-m;
+}
+
+.question-block {
+  margin-bottom: $spacing-l;
+
+  p {
+    font-weight: $fw-semi-bold;
+    color: $text-color-dark;
+    margin-bottom: $spacing-s;
+  }
+}
+
+.options-group {
+  display: flex;
+  flex-direction: column;
+  margin-left: $spacing-m;
+}
+
+.option-radio {
+  margin-bottom: $spacing-xs;
+}

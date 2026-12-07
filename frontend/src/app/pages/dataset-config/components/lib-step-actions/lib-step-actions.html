@@ -1,0 +1,78 @@
+<div class="nav-buttons">
+  @if (currentStep > 1) {
+    <button
+      class="nav-button nav-button--previous"
+      mat-stroked-button
+      color="primary"
+      (click)="previous.emit()"
+      type="button"
+    >
+      <mat-icon>arrow_back</mat-icon> Anterior
+    </button>
+  } @else {
+    <span class="nav-placeholder" aria-hidden="true"></span>
+  }
+
+  @if (currentStep === 1) {
+    @if (datasetSource === 'file') {
+      <button
+        class="nav-button nav-button--next"
+        mat-raised-button
+        color="primary"
+        [disabled]="!userFile"
+        (click)="nextFromFile.emit()"
+        type="button"
+      >
+        Siguiente <mat-icon>arrow_forward</mat-icon>
+      </button>
+    }
+    @if (datasetSource === 'two_files') {
+      <button
+        class="nav-button nav-button--next"
+        mat-raised-button
+        color="primary"
+        [disabled]="!userFile || !testFile"
+        (click)="nextFromFile.emit()"
+        type="button"
+      >
+        Siguiente <mat-icon>arrow_forward</mat-icon>
+      </button>
+    }
+    @if (datasetSource === 'openml') {
+      <button
+        class="nav-button nav-button--next"
+        mat-raised-button
+        color="primary"
+        [disabled]="!openmlTaskId"
+        (click)="nextFromOpenML.emit()"
+        type="button"
+      >
+        Siguiente <mat-icon>arrow_forward</mat-icon>
+      </button>
+    }
+  }
+  @if (currentStep === 2) {
+    <button
+      class="nav-button nav-button--next"
+      mat-raised-button
+      color="primary"
+      [disabled]="!canProceedFromStep2"
+      (click)="nextFromColumns.emit()"
+      type="button"
+    >
+      Siguiente <mat-icon>arrow_forward</mat-icon>
+    </button>
+  }
+  @if (currentStep === 3) {
+    <button
+      class="nav-button nav-button--next"
+      mat-raised-button
+      color="primary"
+      [disabled]="!datasetScope || !datasetCriticality || isSaving"
+      (click)="finalize.emit()"
+      type="button"
+    >
+      Finalizar configuración <mat-icon>check</mat-icon>
+    </button>
+  }
+</div>

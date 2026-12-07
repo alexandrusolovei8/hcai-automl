@@ -1,0 +1,25 @@
+<header class="page-header">
+  <div class="page-header-top">
+    <h1 class="page-title">{{ title }}</h1>
+    <div class="page-header-actions">
+      <ng-content select="[header-actions]"></ng-content>
+    </div>
+  </div>
+
+  @if (subtitle) {
+    <p class="page-subtitle">{{ subtitle }}</p>
+  }
+
+  <div class="page-header-extra">
+    <ng-content select="[header-extra]"></ng-content>
+  </div>
+
+  @if (showHelp) {
+    <div class="help-message">
+      <mat-icon>info</mat-icon>
+      <p>
+        {{ helpText }} <strong>{{ helpHighlight }}</strong> {{ helpTextAfter }}
+      </p>
+    </div>
+  }
+</header>

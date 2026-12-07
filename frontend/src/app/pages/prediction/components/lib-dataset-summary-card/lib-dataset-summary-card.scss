@@ -1,0 +1,85 @@
+@use '../../../../../variables' as *;
+
+.summary-card {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-m;
+  margin-top: $spacing-m;
+}
+
+.summary-header {
+  display: flex;
+  align-items: center;
+  gap: $spacing-m;
+}
+
+.summary-icon {
+  font-size: 32px;
+  color: $primary-color;
+  background: rgba($primary-color, 0.12);
+  border-radius: 12px;
+  padding: $spacing-s;
+}
+
+.summary-title {
+  margin: 0;
+  font-weight: $fw-bold;
+  color: $text-color-title;
+}
+
+.summary-subtitle {
+  margin: 2px 0 0;
+  font-size: $fs-small;
+  color: $text-color-dark;
+}
+
+.summary-body {
+  line-height: 1.6;
+  color: $text-color-dark;
+}
+
+.summary-text {
+  margin: 0;
+}
+
+.attributes-block {
+  margin-top: $spacing-m;
+  padding-top: $spacing-s;
+  border-top: 1px solid rgba($text-color-dark, 0.12);
+}
+
+.attributes-title {
+  margin: 0 0 $spacing-s;
+  font-weight: $fw-semi-bold;
+  color: $text-color-title;
+}
+
+.attributes-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-s;
+}
+
+.attributes-list li {
+  display: flex;
+  gap: $spacing-s;
+  align-items: baseline;
+}
+
+.attribute-name {
+  font-weight: $fw-semi-bold;
+  color: $primary-color;
+  min-width: 110px;
+}
+
+.attribute-desc {
+  color: $text-color-dark;
+}
+
+.summary-placeholder {
+  margin: 0;
+  font-style: italic;
+  color: rgba($text-color-dark, 0.7);
+}

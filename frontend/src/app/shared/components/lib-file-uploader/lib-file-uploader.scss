@@ -1,0 +1,76 @@
+@use '../../../../variables' as *;
+
+.file-input-group {
+  width: 100%;
+  max-width: $spacing-px-600;
+  margin-bottom: 0;
+}
+
+.label {
+  display: block;
+  margin-bottom: $spacing-px-4;
+  color: $text-color-label;
+  font-weight: $fw-semi-bold;
+}
+
+.file-input-hidden {
+  position: absolute;
+  width: $spacing-px-2;
+  height: $spacing-px-2;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.upload-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-m;
+  padding: $spacing-m;
+  border: $border-width-thin solid $border-muted;
+  border-radius: $border-radius-md;
+  background-color: $background-soft;
+}
+
+.upload-controls button {
+  flex-shrink: 0;
+  min-width: 190px;
+}
+
+.upload-copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-px-4;
+}
+
+.file-name {
+  color: $text-color-dark;
+  font-family: $font-family-base;
+  font-weight: $fw-semi-bold;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.no-file-text {
+  color: $text-color-muted;
+  font-family: $font-family-base;
+}
+
+@media (max-width: 760px) {
+  .upload-controls {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .upload-controls button {
+    min-width: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .file-input-group {
+    max-width: 100%;
+  }
+}

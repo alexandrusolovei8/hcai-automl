@@ -1,0 +1,105 @@
+<div class="kpi-dashboard" [class.expert-mode]="isExpertUser">
+  @switch (problemType) {
+    @case ('binary') {
+      <div class="kpi-card">
+        <div class="kpi-header">
+          <div class="icon-wrapper bg-green"><mat-icon>check_circle</mat-icon></div>
+          <span class="kpi-title">Exactitud (Accuracy)</span>
+        </div>
+        <div class="kpi-body">
+          <span class="kpi-value">{{ (metricsData.accuracy ?? 0) * 100 | number: '1.1-2' }}%</span>
+        </div>
+        <div class="kpi-footer"><span>Porcentaje total de aciertos del modelo.</span></div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-header">
+          <div class="icon-wrapper bg-purple"><mat-icon>area_chart</mat-icon></div>
+          <span class="kpi-title">ROC AUC</span>
+        </div>
+        <div class="kpi-body">
+          <span class="kpi-value">{{ metricsData.rocAuc ?? 0 | number: '1.2-4' }}</span>
+        </div>
+        <div class="kpi-footer"><span>Capacidad de distinguir entre clases.</span></div>
+      </div>
+    }
+
+    @case ('multiclass') {
+      <div class="kpi-card">
+        <div class="kpi-header">
+          <div class="icon-wrapper bg-green"><mat-icon>check_circle</mat-icon></div>
+          <span class="kpi-title">Exactitud (Accuracy)</span>
+        </div>
+        <div class="kpi-body">
+          <span class="kpi-value">{{ (metricsData.accuracy ?? 0) * 100 | number: '1.1-2' }}%</span>
+        </div>
+        <div class="kpi-footer"><span>Porcentaje total de aciertos del modelo.</span></div>
+      </div>
+    }
+
+    @case ('regression') {
+      <div class="kpi-card">
+        <div class="kpi-header">
+          <div class="icon-wrapper bg-blue"><mat-icon>insights</mat-icon></div>
+          <span class="kpi-title">R² (Coef. Determinación)</span>
+        </div>
+        <div class="kpi-body">
+          <span class="kpi-value">{{ metricsData.r2 | number: '1.2-4' }}</span>
+        </div>
+        <div class="kpi-footer"><span>Explicabilidad del modelo. (Ideal: 1.0)</span></div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-header">
+          <div class="icon-wrapper bg-red"><mat-icon>error_outline</mat-icon></div>
+          <span class="kpi-title">RMSE (Error Cuadrático)</span>
+        </div>
+        <div class="kpi-body">
+          <span class="kpi-value">{{ metricsData.rmse | number: '1.0-2' }}</span>
+        </div>
+        <div class="kpi-footer"><span>Margen de error promedio de las predicciones.</span></div>
+      </div>
+    }
+
+    @case ('time_series') {
+      <div class="kpi-card">
+        <div class="kpi-header">
+          <div class="icon-wrapper bg-orange"><mat-icon>straighten</mat-icon></div>
+          <span class="kpi-title">MAE (Error Absoluto Medio)</span>
+        </div>
+        <div class="kpi-body">
+          <span class="kpi-value">{{ metricsData.mae | number: '1.0-2' }}</span>
+        </div>
+        <div class="kpi-footer"><span>Promedio de la magnitud de los errores.</span></div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-header">
+          <div class="icon-wrapper bg-teal"><mat-icon>percent</mat-icon></div>
+          <span class="kpi-title">MAPE (Error Porcentual)</span>
+        </div>
+        <div class="kpi-body">
+          <span class="kpi-value">{{ (metricsData.mape ?? 0) * 100 | number: '1.1-2' }}%</span>
+        </div>
+        <div class="kpi-footer"><span>Error promedio en formato porcentaje.</span></div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-header">
+          <div class="icon-wrapper bg-red"><mat-icon>error_outline</mat-icon></div>
+          <span class="kpi-title">RMSE</span>
+        </div>
+        <div class="kpi-body">
+          <span class="kpi-value">{{ metricsData.rmse | number: '1.0-2' }}</span>
+        </div>
+        <div class="kpi-footer"><span>Penaliza más los errores grandes.</span></div>
+      </div>
+    }
+
+    @default {
+      <p style="color: #888; font-style: italic">
+        No hay métricas disponibles para este tipo de modelo.
+      </p>
+    }
+  }
+</div>

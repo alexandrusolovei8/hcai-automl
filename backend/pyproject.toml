@@ -1,0 +1,13 @@
+# Tool configuration for the backend (no packaging).
+
+[tool.ruff]
+target-version = "py310"
+extend-exclude = ["venv", "user_models", "user_datasets"]
+
+[tool.ruff.lint]
+# Start small: real errors + import order. Widen (e.g. "B", "UP") in its own commit.
+select = ["E4", "E7", "E9", "F", "I"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: trains real AutoGluon models (minutes); excluded from the Stop hook"]

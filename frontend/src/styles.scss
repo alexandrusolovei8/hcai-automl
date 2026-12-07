@@ -1,0 +1,66 @@
+@use './variables' as *;
+@use '@angular/material' as mat; // Opcional si usas mixins
+@import '@angular/material/prebuilt-themes/indigo-pink.css';
+
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  font-family: $font-family-base;
+}
+
+.page-container {
+  font-family: $font-family-base;
+  color: $text-color-main;
+}
+
+.app-card {
+  margin: $spacing-l;
+  padding: $spacing-l;
+  border-radius: $spacing-px-12;
+  background: $bg-white;
+  border: $border-width-thin solid $border-color;
+  box-shadow: 0 $spacing-px-4 $spacing-px-12 $shadow-card;
+}
+
+.app-card-header {
+  padding-bottom: $spacing-s;
+}
+
+.app-card-title {
+  font-size: $fs-subtitle;
+  font-weight: $fw-semi-bold;
+  color: $primary-color;
+}
+
+.page-subtitle {
+  color: $text-color-dark;
+  font-weight: $fw-semi-bold;
+  font-size: $fs-subtitle;
+}
+
+.card-container {
+  margin: $spacing-l;
+  padding: $spacing-l;
+}
+
+.title {
+  margin-bottom: $spacing-m;
+  font-size: $fs-subtitle;
+  font-weight: $fw-semi-bold;
+  color: $primary-color;
+}
+
+.form-section-group {
+  margin-top: $spacing-l;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+}
+
+input[type='password']::-ms-reveal,
+input[type='password']::-ms-clear {
+  display: none;
+}

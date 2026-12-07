@@ -1,0 +1,98 @@
+@use '../../../variables' as *;
+
+.model-name {
+  font-weight: $fw-semi-bold;
+}
+
+.type-badge {
+  margin-left: $spacing-px-6;
+  padding: $spacing-px-2 $spacing-px-8;
+  border-radius: $border-radius-md;
+  background: $surface-accent-soft;
+  color: $color-type-badge-text;
+  font-weight: $fw-semi-bold;
+  font-size: $fs-caption;
+}
+
+.prediction-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-m;
+  margin: 0 $spacing-l $spacing-l;
+  padding: $spacing-m 0 0;
+  border-top: $border-width-thin solid $border-soft;
+}
+
+.nav-placeholder,
+.nav-button {
+  min-width: $spacing-px-110;
+}
+
+.nav-button {
+  min-height: $spacing-px-40;
+  border-radius: $border-radius-md;
+  font-weight: $fw-semi-bold;
+}
+
+.nav-button--next {
+  box-shadow: 0 $spacing-px-2 $spacing-px-6 $shadow-card-hover;
+}
+
+.model-metrics-panel {
+  margin: 0 $spacing-l $spacing-l;
+}
+
+.model-metrics-toggle {
+  width: 100%;
+  min-height: $spacing-px-40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-m;
+  padding: $spacing-s $spacing-m;
+  border: $border-width-thin solid $border-soft;
+  border-radius: $border-radius-md;
+  background: $bg-white;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  font-weight: $fw-semi-bold;
+  text-align: left;
+}
+
+.model-metrics-title,
+.model-metrics-state {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-px-8;
+}
+
+.model-metrics-title {
+  min-width: 0;
+}
+
+.model-metrics-title mat-icon {
+  flex: 0 0 auto;
+}
+
+.model-metrics-state {
+  flex: 0 0 auto;
+  color: $color-type-badge-text;
+  font-size: $fs-caption;
+}
+
+.model-metrics-content {
+  margin-top: $spacing-m;
+}
+
+.model-metrics-message,
+.model-metrics-error {
+  margin: 0 0 $spacing-s;
+  font-size: $fs-normal;
+}
+
+.model-metrics-error {
+  color: $alert-text;
+  font-weight: $fw-semi-bold;
+}

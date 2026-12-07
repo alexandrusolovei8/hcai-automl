@@ -1,0 +1,34 @@
+@use '../../../../../variables' as *;
+
+.charts-card {
+  margin-top: $spacing-m;
+}
+
+.metrics-header {
+  margin-bottom: $spacing-m;
+}
+
+.charts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax($spacing-px-250, 1fr));
+  gap: $spacing-l;
+  margin-top: $spacing-l;
+  width: 100%;
+
+  > * {
+    background: $bg-white;
+    border-radius: $border-radius-card;
+    padding: $spacing-m;
+    box-shadow: 0 $spacing-px-4 $spacing-px-12 $shadow-card-soft;
+    border: $border-width-thin solid $border-card;
+  }
+}
+
+.chart-unavailable-message {
+  margin: 0;
+  padding: $spacing-m;
+  border-radius: $border-radius-md;
+  background-color: $background-muted;
+  color: $text-color-dark;
+  font-weight: $fw-semi-bold;
+}

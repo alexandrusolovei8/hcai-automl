@@ -1,0 +1,7 @@
+@use '../../../../../variables' as *;
+
+.step-title {
+  margin: $spacing-l $spacing-l $spacing-m;
+  color: $text-color-dark;
+  font-weight: $fw-semi-bold;
+}

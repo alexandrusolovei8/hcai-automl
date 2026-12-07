@@ -1,0 +1,139 @@
+@use '../../../variables' as *;
+
+:host {
+  display: block;
+  min-height: 100vh;
+  font-family: $font-family-base;
+  color: $text-color-dark;
+}
+
+.home-page {
+  width: 1180px;
+  margin: 0 auto;
+  padding: 72px 0 48px;
+}
+
+.hero {
+  display: flex;
+  justify-content: center;
+  min-height: 44vh;
+  text-align: center;
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+h1 {
+  max-width: 760px;
+  margin: 22px 0 18px;
+  color: $text-color-title;
+  font-size: 4.25rem;
+  line-height: 1.02;
+  font-weight: $fw-bold;
+  letter-spacing: 0;
+}
+
+.hero-copy {
+  max-width: 620px;
+  margin: 0;
+  color: $color-slate-dark;
+  font-size: 1.22rem;
+  line-height: 1.62;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 32px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 22px;
+  border: $border-width-thin solid transparent;
+  border-radius: 8px;
+  font: inherit;
+  font-size: $fs-normal;
+  font-weight: $fw-semi-bold;
+  cursor: pointer;
+  transition: all 180ms ease;
+
+  mat-icon {
+    width: 22px;
+    height: 22px;
+    font-size: 22px;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+.button-primary {
+  color: $text-color-inverse;
+  background: $primary-color;
+  box-shadow: 0 16px 32px rgba(63, 81, 181, 0.22);
+
+  &:hover {
+    background: $primary-color-hover;
+  }
+}
+
+.button-secondary {
+  color: $text-color-title;
+  background: $bg-white;
+  border-color: $border-info;
+  box-shadow: 0 12px 28px $shadow-card;
+
+  &:hover {
+    border-color: rgba(63, 81, 181, 0.32);
+    background: $background-soft;
+  }
+}
+
+.feature-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 34px auto 0;
+
+  article {
+    text-align: center;
+    padding: 22px;
+    border: $border-width-thin solid $border-info;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.82);
+    box-shadow: 0 10px 24px $shadow-card-soft;
+  }
+
+  mat-icon {
+    color: $primary-color;
+  }
+
+  h2 {
+    margin: 12px 0 8px;
+    color: $text-color-title;
+    font-size: 1.05rem;
+    line-height: 1.25;
+    font-weight: $fw-bold;
+  }
+
+  p {
+    margin: 0;
+    color: $text-color-muted;
+    font-size: $fs-small;
+    line-height: 1.5;
+  }
+}

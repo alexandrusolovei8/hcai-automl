@@ -1,0 +1,62 @@
+<mat-card class="app-card charts-card">
+  @if (!isLoading && metricsData) {
+    <div class="metrics-header">
+      <h3>Resumen del Modelo</h3>
+      <lib-metrics
+        [problemType]="selectedProblemType"
+        [metricsData]="metricsData"
+        [isExpertUser]="isExpertUser"
+      >
+      </lib-metrics>
+    </div>
+    <div class="charts-grid">
+      @if (
+        selectedProblemType === 'binary' &&
+        metricsData.rocCurve &&
+        metricsData.rocAuc !== undefined &&
+        metricsData.confusionMatrix &&
+        metricsData.classNames
+      ) {
+        <lib-roc-curve [rocData]="metricsData.rocCurve" [auc]="metricsData.rocAuc"> </lib-roc-curve>
+
+        <lib-confusion-matrix
+          [matrix]="metricsData.confusionMatrix"
+          [labels]="metricsData.classNames"
+        >
+        </lib-confusion-matrix>
+      }
+
+      @if (
+        selectedProblemType === 'multiclass' &&
+        metricsData.confusionMatrix &&
+        metricsData.classNames
+      ) {
+        <lib-confusion-matrix
+          [matrix]="metricsData.confusionMatrix"
+          [labels]="metricsData.classNames"
+        >
+        </lib-confusion-matrix>
+      }
+      @if (
+        selectedProblemType === 'regression' &&
+        metricsData.scatterData &&
+        metricsData.errorHistogram
+      ) {
+        <lib-scatter-chart [scatterData]="metricsData.scatterData"></lib-scatter-chart>
+        <lib-error-histogram [errors]="metricsData.errorHistogram"></lib-error-histogram>
+      }
+      @if (isTimeSeriesProblem && metricsData.timeSeriesData) {
+        <div style="grid-column: 1 / -1">
+          <lib-time-series-chart
+            [timeSeriesData]="metricsData.timeSeriesData"
+          ></lib-time-series-chart>
+        </div>
+      }
+    </div>
+    @if (!isTimeSeriesProblem && hasFeatureImportanceData) {
+      <div class="charts-grid">
+        <lib-feature-importance [featureData]="featureImportanceData!"></lib-feature-importance>
+      </div>
+    }
+  }
+</mat-card>

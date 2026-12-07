@@ -1,0 +1,39 @@
+<div class="matrix-wrapper">
+  <h3>Matriz de Confusión</h3>
+
+  @if (matrix && matrix.length > 0) {
+    <div class="table-responsive">
+      <table class="confusion-table">
+        <thead>
+          <tr>
+            <th class="empty-corner"></th>
+            @for (label of classLabels; track $index) {
+              <th class="col-header">Predice:<br />{{ label }}</th>
+            }
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (row of matrix; track rowIndex; let rowIndex = $index) {
+            <tr>
+              <th class="row-header">Real:<br />{{ classLabels[rowIndex] }}</th>
+
+              @for (val of row; track colIndex; let colIndex = $index) {
+                <td
+                  class="cell"
+                  [class.correct]="rowIndex === colIndex"
+                  [class.error]="rowIndex !== colIndex"
+                >
+                  <span class="value">{{ val }}</span>
+                  <span class="label">{{ rowIndex === colIndex ? 'Acierto' : 'Fallo' }}</span>
+                </td>
+              }
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  } @else {
+    <p class="no-data">No hay datos para mostrar la matriz.</p>
+  }
+</div>

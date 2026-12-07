@@ -1,0 +1,28 @@
+<div
+  class="info-card"
+  [class.info-card--lg]="size === 'lg'"
+  [ngStyle]="{
+    'border-left-color': accentColor,
+    background: backgroundColor,
+    color: textColor,
+  }"
+>
+  @if (icon) {
+    <div class="icon">
+      <mat-icon [style.color]="accentColor">{{ icon }}</mat-icon>
+    </div>
+  }
+
+  <div class="content">
+    @if (title) {
+      <span class="title">{{ title }}</span>
+    }
+    @if (lead) {
+      <strong class="lead">{{ lead }}</strong>
+    }
+    @if (message) {
+      <p class="message">{{ message }}</p>
+    }
+    <ng-content></ng-content>
+  </div>
+</div>

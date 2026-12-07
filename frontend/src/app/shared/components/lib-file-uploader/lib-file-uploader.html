@@ -1,0 +1,33 @@
+<div class="file-input-group">
+  <input
+    type="file"
+    [id]="inputId"
+    #fileInput
+    class="file-input-hidden"
+    (change)="onFileChange($event)"
+    [accept]="accept"
+    [disabled]="disabled"
+  />
+
+  <div class="upload-controls">
+    <div class="upload-copy">
+      <span class="label">{{ label }}</span>
+      @if (currentFile) {
+        <span class="file-name">{{ currentFile.name }}</span>
+      } @else {
+        <span class="no-file-text">Ningun archivo seleccionado</span>
+      }
+    </div>
+
+    <button
+      mat-raised-button
+      color="primary"
+      (click)="fileInput.click()"
+      [disabled]="disabled"
+      type="button"
+    >
+      <mat-icon>upload</mat-icon>
+      Seleccionar archivo
+    </button>
+  </div>
+</div>

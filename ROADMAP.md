@@ -1,0 +1,124 @@
+# ROADMAP — hcai-automl
+
+From bachelor's thesis (defended version, old repo `TFG-AutoML`) to portfolio piece in this new repo, started with a
+clean history: a human-centred AutoML web app
+(FastAPI + AutoGluon + PostgreSQL, Angular + Material) with explainability, model comparison and bias analysis.
+
+Execution order: **M0 → M1 → M2 → M3 → M4 → M5 → M6 (AutoML MCP server) → Portfolio**.
+Sources: the improvement proposal ("Propuesta de mejoras: plataforma AutoML") built from the three heuristic
+evaluations (HCAI matrix question ids in brackets, e.g. [13.29]) and a read of this code.
+
+Legend per milestone: **Deliverable** · **Acceptance** (how it's tested) · **Claude Code** feature used ·
+**SE concept** practiced. A milestone only gets a Claude Code feature when the work needs it; features already
+learned in `hanzi-srs` are reused, not repeated for their own sake.
+
+---
+
+## M0 — Freeze, reproducible setup & CI
+
+- [ ] Tag the defended version `v1.0-tfg` in the old repo `TFG-AutoML` (the thesis must stay reproducible)
+- [x] New repo with clean history: source only (no `.env`, models, datasets, venv, old git history with the DB password)
+- [x] `DATABASE_URL` from the environment (was hard-coded with the password); dedicated DB role `hcai` + database `hcai_automl` instead of the `postgres` superuser; new `JWT_SECRET_KEY`
+- [ ] Remaining config from environment: `COOKIE_SECURE`, `CORS_ORIGINS`, frontend `apiUrl`
+- [x] `backend/requirements-dev.txt` (pytest, ruff) + `backend/pyproject.toml` with ruff and pytest config (`slow` marker)
+- [ ] Pin dev tool versions; add Prettier as a frontend devDependency (the hook already uses it once installed)
+- [ ] First run of `ruff format` + `ruff check --fix` over the backend, in its own `style:` commit
+- [ ] `docker-compose.yml`: postgres + backend + frontend, one `docker compose up` from a clean clone; named volumes for models and datasets
+- [ ] GitHub Actions: backend (ruff check, ruff format --check, pytest -m "not slow") and frontend (npm ci, lint, test, build); actions pinned to SHAs; enable GitHub secret scanning + push protection
+
+**Acceptance:** fresh clone → `docker compose up` → register, train on OpenML task 31 (credit-g), predict; CI green on a PR.
+**Claude Code:** CLAUDE.md + `.claude/settings.json` permissions (deny reading `.env`, ask before `git push`) + hooks (moved here from M1 so quality is enforced from the first commit) — PostToolUse: `ruff format` + `ruff check --fix` on edited `.py`, Prettier + ESLint on edited frontend files (exit 2 if errors remain). Stop: `ruff check` + `pytest -m "not slow"` + `tsc --noEmit` on uncommitted changes, block once, then warn (same loop safety as `hanzi-srs`). Training tests and `ng test` stay out of the hooks: they take minutes.
+**SE concept:** 12-factor configuration, least privilege (DB role), reproducible environments (containers), CI as the quality gate.
+
+## M1 — Fixes the experts and the code found (proposal phase 0)
+
+- [ ] ROC curve: replace `fpr[::step]` subsampling with `np.interp` of TPR over 101 fixed FPR points (0–1), keep (0,0) and (1,1); add the random-classifier diagonal and the AUC in the chart [02.04, 08.03]
+- [ ] Ownership: `user_id` on `ProjectContext`; one reusable dependency `get_owned_project(project_id)` used by every `/{project_id}/…` endpoint; `/ready-models` filtered by the current user [12.06]
+- [ ] Alembic introduced for this first schema change (`create_all` stays only for tests)
+- [ ] Uploads: `/get-columns` requires auth; extension allow-list and size limit (413); errors without internal details
+- [ ] Metrics say which set they were computed on ("test set, 20 % of your data, 200 rows") [04.04, 01.07]
+- [ ] Failed training stores a user-facing `error_message` on the project and the UI shows it with what to do
+
+**Acceptance:** pytest: ROC starts at (0,0) and ends at (1,1) for a near-perfect classifier; user B gets 404 on user A's project for every endpoint (parametrized over the routes); oversized upload → 413; migration up/down on an empty DB.
+**Claude Code:** nothing new — the hooks from M0 enforce the failing-test-first fixes.
+**SE concept:** Authorization as a cross-cutting dependency (defense in depth); regression tests written before the fix; versioned schema migrations.
+
+## M2 — Experiments & AutoML configuration (proposal phase 1)
+
+- [ ] `Experiment` entity: project, config (JSON), model path, metrics, leaderboard, seed, durations, status, created_at. A project (dataset + columns) has many experiments
+- [ ] Save AutoGluon's leaderboard (`leaderboard.json`) and the exact config after every run
+- [ ] Configurable parameters in two layers (basic / expert): `presets`, `time_limit`, `eval_metric`, model families (`excluded_model_types`), test split % + seed, excluded columns, `prediction_length` for time series. Each control states its expected effect; risky combinations warn [13.14, 13.15, 13.18, 13.19, 05.04]
+- [ ] Training stages stored on the experiment (preprocessing, fitting models n/m, ensembling, metrics) and polled by the UI instead of an indeterminate bar
+- [ ] Cancel a running training [03.06]; confirm before delete / retrain [05.02]
+
+**Acceptance:** two runs on the same dataset with different configs are both kept and reloadable; same config + same seed reproduces the split and the metric within tolerance (slow test, `time_limit=20` on a small OpenML task); benchmark table regenerated (below).
+**Claude Code:** Skill `benchmark` — runs a fixed suite of small OpenML tasks (binary, multiclass, regression, one time series) with a given config, writes `docs/benchmarks.md` (metric, time, best model) and diffs it against the previous run. Run once **before** M2 as the baseline, then after every change to training. It earns its place because the procedure repeats and the table ends up in the README.
+**SE concept:** Domain modelling (one-to-many experiments), reproducibility (seed + persisted config), long-running jobs with observable progress.
+
+## M3 — Compare models & make the AI visible (proposal phase 2)
+
+- [ ] "Top models" within one run from the leaderboard: top 3 with bars (basic), full table (expert) [13.29–13.32]
+- [ ] "My experiments" screen [06.04]: pick 2–3 runs, side by side metrics, overlaid ROC / confusion matrices, feature-importance diff, and one sentence generated from the numbers ("B is 3 points more accurate but 4× slower to predict")
+- [ ] "AI-generated" badge on everything the model produces; "Your data" / "OpenML" on everything else [01.04, 11.01, 11.02]
+- [ ] Model card for every user level (name, date, winning algorithm, training time, main metric + the set it was computed on) [01.06]
+- [ ] Side navigation (Home, New training, My experiments, Predict) and a `mat-stepper` for the training flow [01.01, 06.02, 13.23]
+
+**Acceptance:** component tests for the comparison sentence and the badge rules; Playwright e2e against a seeded DB with two pre-trained fixture experiments (no training in e2e): compare them and see the sentence.
+**Claude Code:** MCP — Playwright server (reused from `hanzi-srs`): Claude drives the real app to check the new flows and takes the screenshots for the README.
+**SE concept:** Comparing results fairly (same test set, same metric); Angular component composition; e2e tests with seeded fixtures instead of slow real work.
+
+## M4 — Data quality, bias & uncertainty (proposal phase 3)
+
+- [ ] EDA on upload: nulls per column, target imbalance, categories under 5 % of rows, numeric outliers, likely ID columns; each warning says what it means and what to do [12.01, 12.02]
+- [ ] Group analysis: user picks sensitive columns; per group rows, % in train / test, main metric; worst group highlighted [12.03, 12.04]
+- [ ] Fairness metrics for classification: demographic parity difference and equal opportunity difference (pandas, or Fairlearn after vetting it)
+- [ ] High criticality projects get group analysis by default and an explanation of consequences [10.05]
+- [ ] Mitigation: retrain without sensitive columns and compare with M3
+- [ ] Per-prediction confidence from `predict_proba`, low-confidence flag; time-series quantile band
+- [ ] Out-of-range warning at prediction time (store min / max / known categories at training) [05.06]
+- [ ] SHAP cost warning before computing on large datasets or ensembles [02.06]
+
+**Acceptance:** unit tests for each fairness metric against hand-computed values on a tiny dataset; a synthetic dataset with a planted biased group shows that group as worst; EDA fixtures trigger each warning exactly once.
+**Claude Code:** Subagent `ml-reviewer` (read-only, isolated context) — reviews diffs for ML correctness: train/test leakage, metrics computed on the wrong split, target or ID columns used as features, unseeded randomness, fairness metrics computed on train. Run on the M2 diff too. It is worth it here because these bugs pass every test and look plausible in review.
+**SE concept:** Data validation at the boundary; testing statistical code with known answers; responsible-AI requirements as testable features.
+
+## M5 — Visual polish & accessibility (proposal phase 4)
+
+- [ ] Design tokens in `_variables.scss` (primary, AI, user data, warning, error) used by components and Chart.js; remove hard-coded colours (e.g. `#f1c40f`)
+- [ ] Results hierarchy: summary card with 2–3 key numbers and a plain-language sentence on top, charts in tabs below
+- [ ] Glossary as tooltips on technical terms; full glossary as a help page [02.02]
+- [ ] Home dashboard after login (latest experiments, status, metric)
+- [ ] WCAG AA: contrast, criticality warnings not by colour only, visible keyboard focus, text alternatives for charts
+- [ ] Optional dark mode via Material theming
+
+**Acceptance:** axe checks in the Playwright e2e with zero serious violations; keyboard-only run of the training flow.
+**Claude Code:** nothing new — reuses the Playwright MCP for visual checks.
+**SE concept:** Design systems (tokens), accessibility as a requirement with automated checks.
+
+## M6 — AutoML MCP server
+
+- [ ] `mcp/` package (official Python MCP SDK) as a thin client of the REST API, authenticated with a personal API token (new: hashed tokens per user, revocable)
+- [ ] Tools: `list_projects`, `get_experiment` (metrics, leaderboard, config), `compare_experiments`, `start_training` (config validated by the same schema as the UI), `get_training_status`, `explain_prediction`
+- [ ] Read-only by default; `start_training` needs an explicit flag in the server config
+- [ ] Short demo: "train credit-g with the fast preset, compare with my last run and tell me which group the model treats worst"
+
+**Acceptance:** MCP Inspector lists the tools; contract tests run every tool against the API with a seeded DB; a revoked token is rejected.
+**Claude Code:** MCP — building one, not only using one. It makes sense because the app is already an API whose natural client is an agent; the server reuses the API's validation and ownership checks instead of touching the DB.
+**SE concept:** Adapter over a public API (ports & adapters), API tokens for machine clients, least privilege.
+
+## Portfolio
+
+- [ ] README in English: one-paragraph pitch, GIF of the main flow, screenshots, architecture diagram, `docker compose up` quick start, benchmark table, "What the expert evaluation changed" (before / after), "How I used Claude Code" (CLAUDE.md, hooks, `benchmark` skill, `ml-reviewer` subagent, Playwright MCP, AutoML MCP server — and what was left out on purpose)
+- [ ] `docs/decisions/` — short ADRs: AutoGluon vs alternatives, experiments model, ownership dependency, MCP over the API instead of the DB
+- [ ] Link to the thesis (PDF) and the `v1.0-tfg` tag of the old repo; LICENSE
+- [ ] Optional: `anthropics/claude-code-action` PR review, only if it is not already shown in `hanzi-srs`
+
+---
+
+## Left out on purpose
+
+- **Postgres MCP server:** SQLAlchemy models + tests already cover the DB; giving Claude direct DB access adds risk and teaches nothing new.
+- **Custom slash commands:** no repeated checklist yet that a skill or CI does not already cover.
+- **`test-writer` subagent:** already shown in `hanzi-srs`.
+- **Job queue (RQ / Celery + Redis):** only if concurrent training becomes a real problem; until then limit simultaneous trainings to one per user.
+- **UI translation:** UI strings stay in Spanish (users and experts are Spanish speakers); i18n is a later phase.
