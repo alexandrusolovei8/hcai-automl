@@ -24,23 +24,23 @@ for path in (ROOT / "backend", ROOT / "mcp-server"):
 os.environ.setdefault("JWT_SECRET_KEY", "test-secret-key")
 os.environ.setdefault("DATABASE_URL", "sqlite://")
 
-import pandas as pd  # noqa: E402
-from fastapi import FastAPI  # noqa: E402
-from fastapi.testclient import TestClient  # noqa: E402
-from sqlalchemy import create_engine  # noqa: E402
-from sqlalchemy.orm import sessionmaker  # noqa: E402
-from sqlalchemy.pool import StaticPool  # noqa: E402
+import pandas as pd
+from db import models
+from db.database import Base, get_db
+from fastapi import FastAPI
+from fastapi.testclient import TestClient
+from routers.auth import auth_router
+from routers.dataset import project_router
+from routers.prediction import prediction_router
+from schemas import ProjectStatus
+from services import api_tokens
+from services.fairness import snapshot_groups
+from sqlalchemy import create_engine
+from sqlalchemy.orm import sessionmaker
+from sqlalchemy.pool import StaticPool
 
-from db import models  # noqa: E402
-from db.database import Base, get_db  # noqa: E402
-from hcai_mcp import tools  # noqa: E402
-from hcai_mcp.client import ApiError, AutoMLClient  # noqa: E402
-from routers.auth import auth_router  # noqa: E402
-from routers.dataset import project_router  # noqa: E402
-from routers.prediction import prediction_router  # noqa: E402
-from schemas import ProjectStatus  # noqa: E402
-from services import api_tokens  # noqa: E402
-from services.fairness import snapshot_groups  # noqa: E402
+from hcai_mcp import tools
+from hcai_mcp.client import ApiError, AutoMLClient
 
 
 def write_run(folder: Path, accuracy: float, seed_rows: int, importance: dict):

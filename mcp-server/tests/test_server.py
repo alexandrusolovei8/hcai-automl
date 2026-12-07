@@ -15,10 +15,11 @@ import httpx
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from hcai_mcp.client import AutoMLClient  # noqa: E402
-from hcai_mcp.config import ConfigError, Settings  # noqa: E402
-from hcai_mcp.server import build_server  # noqa: E402
-from mcp.server.mcpserver.exceptions import ToolError  # noqa: E402
+from mcp.server.mcpserver.exceptions import ToolError
+
+from hcai_mcp.client import AutoMLClient
+from hcai_mcp.config import ConfigError, Settings
+from hcai_mcp.server import build_server
 
 READ_TOOLS = {
     "list_projects",
@@ -83,9 +84,8 @@ class ServerTests(unittest.TestCase):
     def test_settings_require_a_token_and_never_show_it(self):
         with unittest.mock.patch.dict(
             "os.environ", {"HCAI_API_TOKEN": ""}, clear=False
-        ):
-            with self.assertRaises(ConfigError):
-                Settings.from_env()
+        ), self.assertRaises(ConfigError):
+            Settings.from_env()
         env = {"HCAI_API_TOKEN": "hcai_secreto", "HCAI_ALLOW_TRAINING": "1"}
         with unittest.mock.patch.dict("os.environ", env, clear=False):
             settings = Settings.from_env()

@@ -115,7 +115,9 @@ def explain_tabular_prediction(
 
     return {
         "base_value": float(b_value),
-        "explained_class": str(explained_class) if explained_class is not None else None,
+        "explained_class": str(explained_class)
+        if explained_class is not None
+        else None,
         "explanations": _format_shap_explanations(row_df, shap_values),
     }
 

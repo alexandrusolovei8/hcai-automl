@@ -1,17 +1,17 @@
 import json
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
-
-from pathlib import Path
 from sklearn.metrics import (
     accuracy_score,
+    auc,
     confusion_matrix,
     mean_absolute_error,
     mean_absolute_percentage_error,
-    roc_curve,
-    auc,
     mean_squared_error,
     r2_score,
+    roc_curve,
 )
 
 from services.errors import UserFacingError

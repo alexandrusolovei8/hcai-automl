@@ -1,40 +1,39 @@
 import json
 import logging
-import pandas as pd
 from pathlib import Path
-
-
 from typing import List
+
+import pandas as pd
 from autogluon.tabular import TabularPredictor
 from autogluon.timeseries import TimeSeriesPredictor
-from fastapi import APIRouter, Depends, File, HTTPException, Body, UploadFile
+from fastapi import APIRouter, Body, Depends, File, HTTPException, UploadFile
+from sqlalchemy.orm import Session
 
-from services.prediction import (
-    _format_tabular_predictions,
-    _build_batch_response,
-    _drop_target,
-    _format_timeseries_predictions,
-    _project_ready,
-    _is_time_series_problem,
-    _get_target_entry,
-    _load_upload_dataframe,
-)
-from services.input_checks import load_feature_ranges, out_of_range
-from services.model_cache import load_cached_predictor
-from services.shap_service import explain_tabular_prediction, shap_cost
-from services.timeseries_service import build_timeseries_input
+from db.database import get_db
+from db.models import DataDictionary, ProjectContext, ProjectStatus, User
+from schemas import ProjectReadyResponse
 from schemas.project import (
     BatchPredictionResponse,
 )
-from sqlalchemy.orm import Session
-from db.database import get_db
-from db.models import ProjectContext, ProjectStatus, DataDictionary, User
 from services.auth_utils import get_current_user
-from services.project_access import get_owned_project, require_model
 from services.dataset_loader import (
     _extract_attribute_descriptions,
 )
-from schemas import ProjectReadyResponse
+from services.input_checks import load_feature_ranges, out_of_range
+from services.model_cache import load_cached_predictor
+from services.prediction import (
+    _build_batch_response,
+    _drop_target,
+    _format_tabular_predictions,
+    _format_timeseries_predictions,
+    _get_target_entry,
+    _is_time_series_problem,
+    _load_upload_dataframe,
+    _project_ready,
+)
+from services.project_access import get_owned_project, require_model
+from services.shap_service import explain_tabular_prediction, shap_cost
+from services.timeseries_service import build_timeseries_input
 
 logger = logging.getLogger(__name__)
 

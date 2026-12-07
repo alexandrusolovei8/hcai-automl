@@ -11,7 +11,7 @@ BACKEND_DIR = Path(__file__).resolve().parents[1]
 if str(BACKEND_DIR) not in sys.path:
     sys.path.insert(0, str(BACKEND_DIR))
 
-from services.metrics_calculator import (
+from services.metrics_calculator import (  # noqa: E402
     ROC_GRID_POINTS,
     calculate_and_store_tabular_metrics,
     calculate_and_store_timeseries_metrics,
@@ -98,7 +98,9 @@ class TimeSeriesPredictor:
             ],
             names=["item_id", "timestamp"],
         )
-        return FakeForecast(pd.DataFrame({"mean": self.forecast_values}, index=future_index))
+        return FakeForecast(
+            pd.DataFrame({"mean": self.forecast_values}, index=future_index)
+        )
 
 
 def build_timeseries_data(actual_values):

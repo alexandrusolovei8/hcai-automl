@@ -2,12 +2,13 @@ import os
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+
 from db.database import engine
 from db.migrate import upgrade_database
-from routers.dataset import project_router
-from routers.prediction import prediction_router
 from routers.auth import auth_router
+from routers.dataset import project_router
 from routers.glossary import glossary_router
+from routers.prediction import prediction_router
 from services.dataset_training import recover_interrupted_trainings
 
 # Tables are managed by Alembic (backend/migrations); create_all is only for tests.

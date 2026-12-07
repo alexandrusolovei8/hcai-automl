@@ -108,9 +108,7 @@ def get_training_status(
     }
 
 
-@project_router.get(
-    "/{project_id}/experiments", response_model=list[ExperimentSummary]
-)
+@project_router.get("/{project_id}/experiments", response_model=list[ExperimentSummary])
 def list_project_experiments(
     project_id: int,
     db: Session = Depends(get_db),

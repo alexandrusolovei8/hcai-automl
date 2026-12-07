@@ -1,6 +1,7 @@
+from typing import List
+
 from fastapi import APIRouter, Depends, Query
 from sqlalchemy.orm import Session
-from typing import List
 
 from db.database import get_db
 from db.models import Glossary, User

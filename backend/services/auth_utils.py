@@ -1,11 +1,13 @@
 import os
-from pathlib import Path
-from dotenv import load_dotenv
-from fastapi import Cookie, Depends, Header, Response, HTTPException, status
-from jose import JWTError, jwt
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+from dotenv import load_dotenv
+from fastapi import Cookie, Depends, Header, HTTPException, Response, status
+from jose import JWTError, jwt
 from passlib.context import CryptContext
 from sqlalchemy.orm import Session
+
 from db import models
 from db.database import get_db
 from services.api_tokens import user_for_token
@@ -20,7 +22,11 @@ if not SECRET_KEY:
 
 ALGORITHM = "HS256"
 # Send the session cookie over HTTPS only. Must be true anywhere but localhost.
-COOKIE_SECURE = os.getenv("COOKIE_SECURE", "false").strip().lower() in {"1", "true", "yes"}
+COOKIE_SECURE = os.getenv("COOKIE_SECURE", "false").strip().lower() in {
+    "1",
+    "true",
+    "yes",
+}
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 
 

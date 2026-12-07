@@ -1,12 +1,12 @@
-from fastapi import APIRouter, Depends, Response, HTTPException
-from db.database import get_db
-from schemas import UserCreate, UserResponse, LoginRequest
-import db.models as models
+from fastapi import APIRouter, Depends, HTTPException, Response
 from sqlalchemy.orm import Session
-from services import auth_utils
-from services.auth_utils import get_current_user, get_session_user
-from services import api_tokens
+
+import db.models as models
+from db.database import get_db
+from schemas import LoginRequest, UserCreate, UserResponse
 from schemas.api_token import ApiTokenCreate, ApiTokenCreated, ApiTokenResponse
+from services import api_tokens, auth_utils
+from services.auth_utils import get_current_user, get_session_user
 
 auth_router = APIRouter()
 
