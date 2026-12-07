@@ -1,93 +1,109 @@
-<mat-card class="card-container">
-  <mat-card-header>
-    <h3 class="title">Registro de Usuario</h3>
-  </mat-card-header>
+<main>
+  <mat-card class="card-container">
+    <mat-card-header>
+      <h1 class="title mat-headline-small">Registro de usuario</h1>
+    </mat-card-header>
 
-  <mat-card-content>
-    <form [formGroup]="registerForm" (ngSubmit)="onSubmit(formDirective)" #formDirective="ngForm">
-      <div formGroupName="userForm" class="form-section-group">
-        <mat-form-field appearance="fill" class="full-width">
-          <mat-label>Nombre</mat-label>
-          <input matInput formControlName="name" />
-          @if (userForm.get('name')?.invalid && userForm.get('name')?.touched) {
-            <mat-error>El nombre es obligatorio.</mat-error>
-          }
-        </mat-form-field>
+    <mat-card-content>
+      <form [formGroup]="registerForm" (ngSubmit)="onSubmit(formDirective)" #formDirective="ngForm">
+        <div formGroupName="userForm" class="form-section-group">
+          <mat-form-field appearance="fill" class="full-width">
+            <mat-label>Nombre</mat-label>
+            <input matInput formControlName="name" />
+            @if (userForm.get('name')?.invalid && userForm.get('name')?.touched) {
+              <mat-error>El nombre es obligatorio.</mat-error>
+            }
+          </mat-form-field>
 
-        <mat-form-field appearance="fill" class="full-width">
-          <mat-label>Apellido</mat-label>
-          <input matInput formControlName="lastName" />
-          @if (userForm.get('lastName')?.invalid && userForm.get('lastName')?.touched) {
-            <mat-error>El apellido es obligatorio.</mat-error>
-          }
-        </mat-form-field>
+          <mat-form-field appearance="fill" class="full-width">
+            <mat-label>Apellido</mat-label>
+            <input matInput formControlName="lastName" />
+            @if (userForm.get('lastName')?.invalid && userForm.get('lastName')?.touched) {
+              <mat-error>El apellido es obligatorio.</mat-error>
+            }
+          </mat-form-field>
 
-        <mat-form-field appearance="fill" class="full-width">
-          <mat-label>Edad</mat-label>
-          <input matInput type="number" formControlName="age" />
-          @if (userForm.get('age')?.hasError('required') && userForm.get('age')?.touched) {
-            <mat-error>La edad es obligatoria.</mat-error>
-          } @else if (userForm.get('age')?.hasError('min') && userForm.get('age')?.touched) {
-            <mat-error>La edad debe ser al menos 0.</mat-error>
-          }
-        </mat-form-field>
+          <mat-form-field appearance="fill" class="full-width">
+            <mat-label>Edad</mat-label>
+            <input matInput type="number" formControlName="age" />
+            @if (userForm.get('age')?.hasError('required') && userForm.get('age')?.touched) {
+              <mat-error>La edad es obligatoria.</mat-error>
+            } @else if (userForm.get('age')?.hasError('min') && userForm.get('age')?.touched) {
+              <mat-error>La edad debe ser al menos 0.</mat-error>
+            }
+          </mat-form-field>
 
-        <mat-form-field appearance="fill" class="full-width">
-          <mat-label>Email</mat-label>
-          <input matInput type="email" formControlName="email" />
-          @if (userForm.get('email')?.hasError('required') && userForm.get('email')?.touched) {
-            <mat-error>El email es obligatorio.</mat-error>
-          } @else if (userForm.get('email')?.hasError('email') && userForm.get('email')?.touched) {
-            <mat-error>Introduce un email válido.</mat-error>
-          }
-        </mat-form-field>
+          <mat-form-field appearance="fill" class="full-width">
+            <mat-label>Email</mat-label>
+            <input matInput type="email" formControlName="email" />
+            @if (userForm.get('email')?.hasError('required') && userForm.get('email')?.touched) {
+              <mat-error>El email es obligatorio.</mat-error>
+            } @else if (
+              userForm.get('email')?.hasError('email') && userForm.get('email')?.touched
+            ) {
+              <mat-error>Introduce un email válido.</mat-error>
+            }
+          </mat-form-field>
 
-        <mat-form-field appearance="fill">
-          <mat-label>Contraseña</mat-label>
-          <input matInput [type]="hidePassword ? 'password' : 'text'" formControlName="password" />
-          @if (
-            userForm.get('password')?.hasError('required') && userForm.get('password')?.touched
-          ) {
-            <mat-error>La contraseña es obligatoria.</mat-error>
-          } @else if (
-            userForm.get('password')?.hasError('minlength') && userForm.get('password')?.touched
-          ) {
-            <mat-error>La contraseña debe tener al menos 6 caracteres.</mat-error>
+          <mat-form-field appearance="fill">
+            <mat-label>Contraseña</mat-label>
+            <input
+              matInput
+              [type]="hidePassword ? 'password' : 'text'"
+              formControlName="password"
+            />
+            @if (
+              userForm.get('password')?.hasError('required') && userForm.get('password')?.touched
+            ) {
+              <mat-error>La contraseña es obligatoria.</mat-error>
+            } @else if (
+              userForm.get('password')?.hasError('minlength') && userForm.get('password')?.touched
+            ) {
+              <mat-error>La contraseña debe tener al menos 6 caracteres.</mat-error>
+            }
+            <button
+              mat-icon-button
+              matSuffix
+              (click)="hidePassword = !hidePassword"
+              type="button"
+              [attr.aria-label]="hidePassword ? 'Mostrar contraseña' : 'Ocultar contraseña'"
+              [attr.aria-pressed]="!hidePassword"
+            >
+              <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+            </button>
+          </mat-form-field>
+        </div>
+
+        <div formGroupName="quizForm" class="quiz-container">
+          <h3 class="title">Evaluación de IA</h3>
+          <p class="section-subtitle">
+            Responde a las siguientes preguntas para determinar tu nivel de conocimiento sobre la
+            IA.
+          </p>
+
+          @for (q of quizQuestions; track q.id) {
+            <div class="question-block">
+              <p>
+                {{ q.text }}
+              </p>
+              <mat-radio-group [formControlName]="q.id" class="options-group" color="primary">
+                @for (opt of q.options; track opt.value) {
+                  <mat-radio-button [value]="opt.value" class="option-radio">
+                    {{ opt.label }}
+                  </mat-radio-button>
+                }
+              </mat-radio-group>
+            </div>
           }
-          <button mat-icon-button matSuffix (click)="hidePassword = !hidePassword" type="button">
-            <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+        </div>
+
+        <mat-card-actions align="start">
+          <button mat-raised-button color="primary" type="submit" [disabled]="registerForm.invalid">
+            <mat-icon>person_add</mat-icon>
+            Registrar Usuario
           </button>
-        </mat-form-field>
-      </div>
-
-      <div formGroupName="quizForm" class="quiz-container">
-        <h3 class="title">Evaluación de IA</h3>
-        <p class="section-subtitle">
-          Responde a las siguientes preguntas para determinar tu nivel de conocimiento sobre la IA.
-        </p>
-
-        @for (q of quizQuestions; track q.id) {
-          <div class="question-block">
-            <p>
-              {{ q.text }}
-            </p>
-            <mat-radio-group [formControlName]="q.id" class="options-group" color="primary">
-              @for (opt of q.options; track opt.value) {
-                <mat-radio-button [value]="opt.value" class="option-radio">
-                  {{ opt.label }}
-                </mat-radio-button>
-              }
-            </mat-radio-group>
-          </div>
-        }
-      </div>
-
-      <mat-card-actions align="start">
-        <button mat-raised-button color="primary" type="submit" [disabled]="registerForm.invalid">
-          <mat-icon>person_add</mat-icon>
-          Registrar Usuario
-        </button>
-      </mat-card-actions>
-    </form>
-  </mat-card-content>
-</mat-card>
+        </mat-card-actions>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</main>

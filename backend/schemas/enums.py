@@ -19,3 +19,11 @@ class ProblemTypeEnum(str, enum.Enum):
     MULTICLASS = "multiclass"
     REGRESSION = "regression"
     TIME_SERIES = "time_series"
+
+
+class ExperimentStatus(str, enum.Enum):
+    PENDING = "pending"
+    TRAINING = "training"
+    READY = "ready"
+    FAILED = "failed"
+    CANCELLED = "cancelled"

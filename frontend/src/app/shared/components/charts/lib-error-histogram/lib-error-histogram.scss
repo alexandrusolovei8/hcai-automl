@@ -1,0 +1,8 @@
+@use '../../../../../variables' as *;
+
+.chart-help {
+  margin-top: -10px;
+  margin-bottom: 15px;
+  color: $text-color-label;
+  font-size: 0.8rem;
+}

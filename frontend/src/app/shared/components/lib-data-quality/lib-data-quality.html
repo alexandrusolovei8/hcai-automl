@@ -1,0 +1,72 @@
+<section class="data-quality" aria-labelledby="data-quality-title" aria-live="polite">
+  <h4 id="data-quality-title" class="data-quality-title">
+    <mat-icon aria-hidden="true">fact_check</mat-icon>
+    Revisión de los datos
+  </h4>
+
+  @if (isLoading) {
+    <p class="muted" role="status">Revisando los datos…</p>
+  } @else if (hasError) {
+    <p class="muted">No se pudo revisar el dataset. Puedes seguir igualmente.</p>
+  } @else if (report) {
+    <p class="summary" [class.summary--ok]="report.warnings.length === 0">{{ summary }}</p>
+    @if (report.tooSmall) {
+      <p class="muted">
+        Con tan pocas filas los porcentajes no son fiables, así que solo mostramos los números.
+      </p>
+    }
+
+    @if (warnings.length > 0) {
+      <ul class="warnings">
+        @for (warning of warnings; track warning.code + (warning.column ?? '')) {
+          <li class="warning warning--{{ warning.severity }}">
+            <mat-icon aria-hidden="true">{{ icon(warning) }}</mat-icon>
+            <div>
+              <p class="warning-title">
+                <span class="visually-hidden">
+                  {{ warning.severity === 'warning' ? 'Aviso:' : 'Información:' }}
+                </span>
+                {{ warning.title }}
+              </p>
+              <p>{{ warning.message }}</p>
+              <p class="warning-action"><strong>Qué hacer:</strong> {{ warning.action }}</p>
+              @if (canExclude && warning.code === 'likely_id' && warning.column) {
+                <button
+                  mat-stroked-button
+                  type="button"
+                  (click)="excludeColumn.emit(warning.column)"
+                >
+                  Excluir «{{ warning.column }}» del entrenamiento
+                </button>
+              }
+            </div>
+          </li>
+        }
+      </ul>
+    }
+
+    @if (columnsWithNulls.length > 0) {
+      <details class="nulls">
+        <summary>Valores vacíos por columna</summary>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Columna</th>
+              <th scope="col">Vacíos</th>
+              <th scope="col">% de filas</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (column of columnsWithNulls; track column.name) {
+              <tr>
+                <th scope="row">{{ column.name }}</th>
+                <td>{{ count(column.nulls) }}</td>
+                <td>{{ percent(column.nullFraction) }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </details>
+    }
+  }
+</section>

@@ -1,11 +1,14 @@
 import os
 import re
 
-import pandas as pd
 import openml
-from schemas.project import OpenMLColumnsResponse
+import pandas as pd
+
+from services.errors import UserFacingError
+from services.openml_metadata import get_openml_columns  # noqa: F401 (re-export)
 
 
+# Used by routers/prediction.py (/ready-models) to list dataset attributes.
 def _normalize_openml_description(description: str) -> str:
     # Eliminar asteriscos
     return re.sub(r"\*{1,2}", "", description)
@@ -81,7 +84,7 @@ def load_dataframe_by_type(path: str) -> pd.DataFrame:
                 except (AttributeError, UnicodeDecodeError):
                     pass
     else:
-        raise ValueError(
+        raise UserFacingError(
             f"Formato no soportado: {extension}. Usa CSV, JSON, XML o ARFF."
         )
 
@@ -116,64 +119,3 @@ def load_from_openml(task_id: int):
 
     label = dataset.default_target_attribute
     return X_train, y_train, X_test, y_test, label
-
-
-def get_openml_columns(task_id: int) -> OpenMLColumnsResponse:
-
-    task = openml.tasks.get_task(task_id)
-    try:
-        # Intenatmos obtener solo los metadatos
-        dataset = openml.datasets.get_dataset(
-            task.dataset_id,
-            download_data=False,
-            download_features_meta_data=True,
-        )
-    except Exception:
-        dataset = task.get_dataset()
-
-    X, _, _, _ = dataset.get_data(
-        dataset_format="dataframe",
-        target=dataset.default_target_attribute,
-    )
-    label = dataset.default_target_attribute
-    columns = X.columns.tolist()
-    if label not in columns:
-        columns.append(label)
-
-    # Extraemos las descripciones oficiales de las variables
-    descriptions: dict[str, str | None] = {}
-    for feature in dataset.features.values():
-        if feature.name in columns:
-            description = getattr(feature, "description", None)
-            if isinstance(description, str):
-                description = description.strip() or None
-            descriptions[feature.name] = description
-
-    # Obtenemos la descripción general del dataset porque en ocasiones la gente incluye en esta sección información sobre los diferentes atributos
-    dataset_description = getattr(dataset, "description", None)
-    if isinstance(dataset_description, str):
-        dataset_description = dataset_description.strip() or None
-
-    attribute_descriptions: dict[str, str] = {}
-    if dataset_description:
-        attribute_descriptions = _extract_attribute_descriptions(dataset_description)
-        temp = {}
-        for key, value in attribute_descriptions.items():
-            temp[key.lower()] = value
-        attribute_descriptions = temp
-
-    columns_info = []
-    for column in columns:
-        # Primero buscamos la descripción oficial de OpenML
-        description = descriptions.get(column)
-        # Si no hay descripción oficial, intentamos buscar una descripción en la sección general del dataset
-        if not description and attribute_descriptions:
-            description = attribute_descriptions.get(column.lower())
-        columns_info.append({"name": column, "description": description})
-
-    return OpenMLColumnsResponse(
-        columns=columns,
-        label_column=label,
-        columns_info=columns_info,
-        dataset_description=dataset_description,
-    )

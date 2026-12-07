@@ -1,0 +1,100 @@
+@use '../../../../variables' as *;
+
+.experiments {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-s;
+  margin-top: $spacing-l;
+}
+
+.experiments-title {
+  margin: 0;
+  font-size: $fs-subtitle;
+  font-weight: $fw-semi-bold;
+  color: $text-color-title;
+}
+
+.experiments-help,
+.experiments-empty {
+  margin: 0;
+  color: $text-color-muted;
+}
+
+.experiments-error,
+.row-error {
+  margin: 0;
+  color: $alert-text;
+}
+
+.row-error {
+  margin-top: $spacing-xs;
+  font-size: 0.85rem;
+}
+
+.experiments-table-wrapper {
+  overflow-x: auto;
+}
+
+.experiments-table {
+  width: 100%;
+  border-collapse: collapse;
+
+  th,
+  td {
+    padding: $spacing-s;
+    border-bottom: 1px solid $border-color;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  th {
+    color: $text-color-label;
+    font-weight: $fw-semi-bold;
+  }
+
+  tr.is-active {
+    background: $surface-accent-soft;
+  }
+}
+
+.config-cell {
+  max-width: 320px;
+  color: $text-color-dark;
+}
+
+.actions-cell {
+  white-space: nowrap;
+}
+
+.status {
+  display: inline-block;
+  margin: 0 $spacing-xs $spacing-xs 0;
+  padding: $spacing-px-2 $spacing-px-8;
+  border-radius: $border-radius-md;
+  background: $surface-chip;
+  color: $color-chip-text;
+  font-size: 0.85rem;
+
+  &--ready {
+    background: $surface-success-soft;
+    color: $color-success;
+  }
+
+  &--failed {
+    background: $alert-bg;
+    color: $alert-text;
+  }
+
+  &--active {
+    background: $primary-color;
+    color: $text-color-inverse;
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}

@@ -58,3 +58,15 @@
 .prediction-table-content {
   border-top: $border-width-thin solid $border-soft;
 }
+
+.uncertainty-summary {
+  display: flex;
+  align-items: center;
+  gap: $spacing-s;
+  padding: $spacing-s $spacing-m;
+  border: $border-width-thin solid $warning-border;
+  border-radius: $border-radius-md;
+  background: $warning-bg;
+  color: $warning-text;
+  font-weight: $fw-semi-bold;
+}

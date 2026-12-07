@@ -8,6 +8,27 @@
   margin-bottom: $spacing-m;
 }
 
+.summary-sentence {
+  margin: $spacing-xs 0;
+  font-size: $fs-subtitle;
+  color: $text-color-dark;
+}
+
+.details-title {
+  margin: $spacing-l 0 $spacing-s;
+}
+
+.chart-panel {
+  padding: $spacing-m 0;
+  max-width: 900px;
+}
+
+.evaluation-note {
+  margin: $spacing-xs 0 $spacing-m;
+  color: $text-color-muted;
+  font-size: $fs-small;
+}
+
 .charts-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax($spacing-px-250, 1fr));

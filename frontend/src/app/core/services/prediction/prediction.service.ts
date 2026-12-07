@@ -9,6 +9,8 @@ import {
   BatchPredictionResponseDTO,
   PredictionModel,
   PredictionModelDTO,
+  ShapCost,
+  ShapCostDTO,
   ShapData,
   ShapDataDTO,
 } from '../../interfaces/prediction.interface';
@@ -47,6 +49,18 @@ export class PredictionService {
     return this._http
       .post<ShapDataDTO>(`${this._baseUrl}/datasets/predict/explain/${projectId}`, rowData)
       .pipe(map((dto) => PredictionMapper.toShapDataDomain(dto)));
+  }
+
+  getShapCost(projectId: number): Observable<ShapCost> {
+    return this._http
+      .get<ShapCostDTO>(`${this._baseUrl}/datasets/predict/explain/${projectId}/cost`)
+      .pipe(
+        map((dto) => ({
+          estimatedSeconds: dto.estimated_seconds,
+          slow: dto.slow,
+          reasons: dto.reasons,
+        })),
+      );
   }
 
   getDataDictionary(projectId: number): Observable<DataColumnDefinition[]> {

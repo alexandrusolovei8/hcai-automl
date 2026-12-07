@@ -1,6 +1,14 @@
 <div class="chart-container" style="position: relative; height: 350px; width: 100%">
   <h3>Predicho vs. Real (Ajuste del Modelo)</h3>
   @if (chartData) {
-    <canvas baseChart [data]="chartData" [options]="chartOptions" [type]="'scatter'"> </canvas>
+    <canvas
+      baseChart
+      [data]="chartData"
+      [options]="chartOptions"
+      [type]="'scatter'"
+      role="img"
+      [attr.aria-label]="description"
+    >
+    </canvas>
   }
 </div>

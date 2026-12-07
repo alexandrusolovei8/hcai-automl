@@ -4,6 +4,7 @@
     [id]="inputId"
     #fileInput
     class="file-input-hidden"
+    [attr.aria-label]="label"
     (change)="onFileChange($event)"
     [accept]="accept"
     [disabled]="disabled"

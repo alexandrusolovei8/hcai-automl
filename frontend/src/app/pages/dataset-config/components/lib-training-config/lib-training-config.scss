@@ -1,0 +1,84 @@
+@use '../../../../../variables' as *;
+
+.training-config {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-m;
+  margin-top: $spacing-l;
+}
+
+.training-config-title {
+  margin: 0;
+  font-size: $fs-subtitle;
+  font-weight: $fw-semi-bold;
+  color: $text-color-title;
+}
+
+.config-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-l $spacing-m;
+  margin-bottom: $spacing-l;
+}
+
+.config-field {
+  flex: 1 1 280px;
+  max-width: 420px;
+
+  &--small {
+    flex: 0 1 220px;
+  }
+
+  &--wide {
+    width: 100%;
+    max-width: 640px;
+    margin-top: $spacing-m;
+  }
+}
+
+.advanced-panel {
+  box-shadow: none;
+  border: 1px solid $border-color;
+}
+
+.families {
+  border: none;
+  margin: 0;
+  padding: 0;
+
+  legend {
+    font-weight: $fw-semi-bold;
+    color: $text-color-dark;
+  }
+}
+
+.field-help {
+  margin: $spacing-xs 0 $spacing-s;
+  color: $text-color-muted;
+}
+
+.family-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: $spacing-xs $spacing-m;
+}
+
+.config-warnings {
+  list-style: none;
+  margin: 0;
+  padding: $spacing-m;
+  border: 1px solid $warning-border;
+  border-radius: $border-radius-md;
+  background: $warning-bg;
+  color: $warning-text;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-s;
+
+  li {
+    display: flex;
+    gap: $spacing-s;
+    align-items: flex-start;
+    line-height: 1.4;
+  }
+}

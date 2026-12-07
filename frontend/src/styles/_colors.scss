@@ -1,54 +1,212 @@
-// Brand
-$primary-color: #3f51b5;
-$primary-color-hover: #303f9f;
-$secondary-color: #95a5a6;
-$secondary-color-hover: #7f8c8d;
-$disabled-color: #bdc3c7;
+// Design tokens. Every colour of the app lives here, once, in a light and a
+// dark value. They are emitted as CSS custom properties (--hc-*) by
+// `color-tokens` in styles.scss, and the Sass variables below point at
+// them, so components keep writing `$primary-color` and dark mode only
+// swaps the properties. Chart.js reads the same properties through
+// core/theme/theme-colors.ts. Text/background pairs are checked for WCAG AA
+// contrast (4.5:1 text, 3:1 graphics) in both modes; keep them that way.
 
-// Text
-$text-color-main: #070707;
-$text-color-dark: #202122;
-$text-color-muted: #776c71;
-$text-color-title: #2c3e50;
-$text-color-label: #666666;
-$text-color-info: #333333;
-$text-color-inverse: #ffffff;
+$light-tokens: (
+  'primary-color': #3f51b5,
+  'primary-color-hover': #303f9f,
+  'secondary-color': #95a5a6,
+  'secondary-color-hover': #7f8c8d,
+  'disabled-color': #bdc3c7,
+  'text-color-main': #070707,
+  'text-color-dark': #202122,
+  'text-color-muted': #665c61,
+  'text-color-title': #2c3e50,
+  'text-color-label': #5c5c5c,
+  'text-color-info': #333333,
+  'text-color-inverse': #ffffff,
+  'border-color': #e0e0e0,
+  'background-light': #f8f9fa,
+  'background-soft': #f9fafb,
+  'background-muted': #f1f4f8,
+  'background-info-soft': #e3f2fd,
+  'bg-white': #ffffff,
+  'bg-info-box': #f5f5f5,
+  'surface-accent-soft': #eef3ff,
+  'surface-table-hover': #f1f5f9,
+  'surface-chip': #e2e8f0,
+  'surface-success-soft': #f0fdf4,
+  'border-soft': #eeeeee,
+  'border-muted': #e7e7e7,
+  'border-card': #eaeaea,
+  'border-info': #e2e8f0,
+  'border-success-soft': #bbf7d0,
+  'alert-bg': #fee2e2,
+  'alert-text': #b91c1c,
+  'alert-border': #fecaca,
+  'color-info-accent': #1565c0,
+  'color-type-badge-text': #1d3f8f,
+  'color-black': #000000,
+  'color-table-text': #2e2e2e,
+  'color-muted-strong': #555555,
+  'color-muted-light': #6b6b6b,
+  'color-slate': #5b677a,
+  'color-slate-dark': #334155,
+  'color-chip-text': #475569,
+  'color-success': #15803d,
+  'warning-bg': #fff7e6,
+  'warning-text': #7a4a00,
+  'warning-border': #ffd591,
+  'ai-badge-bg': #f3e8ff,
+  'ai-badge-text': #6b21a8,
+  'user-badge-bg': #e2e8f0,
+  'user-badge-text': #475569,
+  'openml-badge-bg': #e3f2fd,
+  'openml-badge-text': #1565c0,
+  'chart-1': #3f51b5,
+  'chart-2': #c2570c,
+  'chart-3': #0f8a68,
+  'chart-reference': #757575,
+  'chart-positive': #d6004a,
+  'chart-negative': #0072c6,
+  'chart-grid': #e5e7eb,
+  'chart-axis': #000000,
+  'chart-text': #444444,
+  'focus-ring': #1a237e,
+  'text-overlay-strong': rgba(0, 0, 0, 0.7),
+  'shadow-card': rgba(0, 0, 0, 0.05),
+  'shadow-card-soft': rgba(0, 0, 0, 0.04),
+  'shadow-card-hover': rgba(0, 0, 0, 0.1),
+);
 
-// Surfaces
-$border-color: #e0e0e0;
-$background-light: #f8f9fa;
-$background-soft: #f9fafb;
-$background-muted: #f1f4f8;
-$background-info-soft: #e3f2fd;
-$bg-white: #ffffff;
-$bg-info-box: #f5f5f5;
-$surface-accent-soft: #eef3ff;
-$surface-table-hover: #f1f5f9;
-$surface-chip: #e2e8f0;
-$surface-success-soft: #f0fdf4;
-$border-soft: #eeeeee;
-$border-muted: #e7e7e7;
-$border-card: #eaeaea;
-$border-info: #e2e8f0;
-$border-success-soft: #bbf7d0;
+$dark-tokens: (
+  'primary-color': #9fa8ff,
+  'primary-color-hover': #c5caff,
+  'secondary-color': #6b7b7c,
+  'secondary-color-hover': #8a9a9b,
+  'disabled-color': #4b5157,
+  'text-color-main': #f1f3f5,
+  'text-color-dark': #e8eaed,
+  'text-color-muted': #b4abb0,
+  'text-color-title': #dde6f0,
+  'text-color-label': #b8b8b8,
+  'text-color-info': #d6d6d6,
+  'text-color-inverse': #111318,
+  'border-color': #3a3f47,
+  'background-light': #1b1e23,
+  'background-soft': #1d2026,
+  'background-muted': #22262d,
+  'background-info-soft': #16283a,
+  'bg-white': #16181d,
+  'bg-info-box': #202329,
+  'surface-accent-soft': #232a45,
+  'surface-table-hover': #232831,
+  'surface-chip': #2c323c,
+  'surface-success-soft': #12291b,
+  'border-soft': #2c3038,
+  'border-muted': #33373f,
+  'border-card': #30343c,
+  'border-info': #334155,
+  'border-success-soft': #1f5133,
+  'alert-bg': #3b1517,
+  'alert-text': #fca5a5,
+  'alert-border': #7f1d1d,
+  'color-info-accent': #90caf9,
+  'color-type-badge-text': #a9c1ff,
+  'color-black': #000000,
+  'color-table-text': #e0e0e0,
+  'color-muted-strong': #c2c2c2,
+  'color-muted-light': #a6a6a6,
+  'color-slate': #a3afc0,
+  'color-slate-dark': #cbd5e1,
+  'color-chip-text': #cbd5e1,
+  'color-success': #86efac,
+  'warning-bg': #33270f,
+  'warning-text': #fcd38d,
+  'warning-border': #6b4d12,
+  'ai-badge-bg': #2e1f45,
+  'ai-badge-text': #e0c3ff,
+  'user-badge-bg': #2c323c,
+  'user-badge-text': #cbd5e1,
+  'openml-badge-bg': #16283a,
+  'openml-badge-text': #90caf9,
+  'chart-1': #9fa8ff,
+  'chart-2': #fdba74,
+  'chart-3': #5eead4,
+  'chart-reference': #9e9e9e,
+  'chart-positive': #ff6b9a,
+  'chart-negative': #5cb8ff,
+  'chart-grid': #33373f,
+  'chart-axis': #e8eaed,
+  'chart-text': #c8ccd2,
+  'focus-ring': #ffd54f,
+  'text-overlay-strong': rgba(0, 0, 0, 0.8),
+  'shadow-card': rgba(0, 0, 0, 0.4),
+  'shadow-card-soft': rgba(0, 0, 0, 0.3),
+  'shadow-card-hover': rgba(0, 0, 0, 0.5),
+);
 
-// Feedback and accents
-$alert-bg: #fee2e2;
-$alert-text: #dc2626;
-$alert-border: #fecaca;
-$color-info-accent: #1976d2;
-$color-type-badge-text: #1d3f8f;
-$color-black: #000000;
-$color-table-text: #2e2e2e;
-$color-muted-strong: #555555;
-$color-muted-light: #888888;
-$color-slate: #64748b;
-$color-slate-dark: #334155;
-$color-chip-text: #475569;
-$color-success: #16a34a;
+@mixin color-tokens($tokens) {
+  @each $name, $value in $tokens {
+    --hc-#{$name}: #{$value};
+  }
+}
 
-// Transparent overlays
-$text-overlay-strong: rgba(0, 0, 0, 0.7);
-$shadow-card: rgba(0, 0, 0, 0.05);
-$shadow-card-soft: rgba(0, 0, 0, 0.04);
-$shadow-card-hover: rgba(0, 0, 0, 0.1);
+$primary-color: var(--hc-primary-color);
+$primary-color-hover: var(--hc-primary-color-hover);
+$secondary-color: var(--hc-secondary-color);
+$secondary-color-hover: var(--hc-secondary-color-hover);
+$disabled-color: var(--hc-disabled-color);
+$text-color-main: var(--hc-text-color-main);
+$text-color-dark: var(--hc-text-color-dark);
+$text-color-muted: var(--hc-text-color-muted);
+$text-color-title: var(--hc-text-color-title);
+$text-color-label: var(--hc-text-color-label);
+$text-color-info: var(--hc-text-color-info);
+$text-color-inverse: var(--hc-text-color-inverse);
+$border-color: var(--hc-border-color);
+$background-light: var(--hc-background-light);
+$background-soft: var(--hc-background-soft);
+$background-muted: var(--hc-background-muted);
+$background-info-soft: var(--hc-background-info-soft);
+$bg-white: var(--hc-bg-white);
+$bg-info-box: var(--hc-bg-info-box);
+$surface-accent-soft: var(--hc-surface-accent-soft);
+$surface-table-hover: var(--hc-surface-table-hover);
+$surface-chip: var(--hc-surface-chip);
+$surface-success-soft: var(--hc-surface-success-soft);
+$border-soft: var(--hc-border-soft);
+$border-muted: var(--hc-border-muted);
+$border-card: var(--hc-border-card);
+$border-info: var(--hc-border-info);
+$border-success-soft: var(--hc-border-success-soft);
+$alert-bg: var(--hc-alert-bg);
+$alert-text: var(--hc-alert-text);
+$alert-border: var(--hc-alert-border);
+$color-info-accent: var(--hc-color-info-accent);
+$color-type-badge-text: var(--hc-color-type-badge-text);
+$color-black: var(--hc-color-black);
+$color-table-text: var(--hc-color-table-text);
+$color-muted-strong: var(--hc-color-muted-strong);
+$color-muted-light: var(--hc-color-muted-light);
+$color-slate: var(--hc-color-slate);
+$color-slate-dark: var(--hc-color-slate-dark);
+$color-chip-text: var(--hc-color-chip-text);
+$color-success: var(--hc-color-success);
+$warning-bg: var(--hc-warning-bg);
+$warning-text: var(--hc-warning-text);
+$warning-border: var(--hc-warning-border);
+$ai-badge-bg: var(--hc-ai-badge-bg);
+$ai-badge-text: var(--hc-ai-badge-text);
+$user-badge-bg: var(--hc-user-badge-bg);
+$user-badge-text: var(--hc-user-badge-text);
+$openml-badge-bg: var(--hc-openml-badge-bg);
+$openml-badge-text: var(--hc-openml-badge-text);
+$chart-1: var(--hc-chart-1);
+$chart-2: var(--hc-chart-2);
+$chart-3: var(--hc-chart-3);
+$chart-reference: var(--hc-chart-reference);
+$chart-positive: var(--hc-chart-positive);
+$chart-negative: var(--hc-chart-negative);
+$chart-grid: var(--hc-chart-grid);
+$chart-axis: var(--hc-chart-axis);
+$chart-text: var(--hc-chart-text);
+$focus-ring: var(--hc-focus-ring);
+$text-overlay-strong: var(--hc-text-overlay-strong);
+$shadow-card: var(--hc-shadow-card);
+$shadow-card-soft: var(--hc-shadow-card-soft);
+$shadow-card-hover: var(--hc-shadow-card-hover);

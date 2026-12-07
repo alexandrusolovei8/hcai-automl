@@ -1,0 +1,179 @@
+<section class="groups" aria-labelledby="groups-title">
+  <header class="groups-header">
+    <h3 id="groups-title">¿Funciona igual de bien para todos los grupos?</h3>
+    <lib-source-badge kind="ai"></lib-source-badge>
+  </header>
+
+  @if (analysis?.highCriticality) {
+    <div class="critical" role="note">
+      <mat-icon aria-hidden="true">gpp_maybe</mat-icon>
+      <p>
+        Este proyecto es de <strong>criticidad alta</strong>: sus decisiones pueden afectar a la
+        salud, la seguridad o los derechos de las personas. Si el modelo se equivoca más con un
+        grupo (por sexo, edad, origen…), ese grupo recibirá peores decisiones de forma sistemática,
+        aunque la métrica global sea buena. Por eso revisamos los grupos por defecto.
+      </p>
+    </div>
+  }
+
+  @if (analysis && analysis.available.length === 0 && !isLoading) {
+    <p class="muted">
+      Este entrenamiento no guardó los datos necesarios para analizar grupos. Vuelve a entrenar para
+      poder hacerlo.
+    </p>
+  }
+
+  @if (hasError) {
+    <p class="muted">No se pudo cargar el análisis por grupos.</p>
+  }
+
+  @if (analysis && analysis.available.length > 0) {
+    <p class="muted">
+      Elige una columna que defina grupos de personas o de casos (sexo, edad, región…). Las cifras
+      salen del conjunto de test, que el modelo no vio al entrenar.
+    </p>
+    <mat-form-field appearance="outline" class="column-select">
+      <mat-label>Agrupar por</mat-label>
+      <mat-select [ngModel]="selectedColumn" (ngModelChange)="select($event)">
+        @for (column of analysis.available; track column) {
+          <mat-option [value]="column">
+            {{ column }}{{ isSuggested(column) ? ' · posible atributo sensible' : '' }}
+          </mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+  }
+
+  @if (isLoading) {
+    <p class="muted" role="status">Calculando…</p>
+  }
+
+  @if (report && !isLoading) {
+    @if (sentence) {
+      <p class="sentence">
+        <mat-icon aria-hidden="true">warning_amber</mat-icon>
+        {{ sentence }}
+      </p>
+    }
+
+    <div class="table-wrapper">
+      <table>
+        <caption class="visually-hidden">
+          Resultados del modelo por grupo de
+          {{
+            report.column
+          }}
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">Grupo</th>
+            <th scope="col">Filas en entrenamiento</th>
+            <th scope="col">Filas en test</th>
+            <th scope="col">
+              {{ report.metric === 'accuracy' ? 'Aciertos' : 'Error medio (MAE)' }}
+            </th>
+            @if (isBinary) {
+              <th scope="col">Predichos «{{ report.positiveClass }}»</th>
+              <th scope="col">«{{ report.positiveClass }}» reales detectados</th>
+            }
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of report.groups; track row.group) {
+            <tr [class.is-worst]="row.worst" [class.is-small]="row.small">
+              <th scope="row">
+                {{ row.group }}
+                @if (row.worst) {
+                  <span class="tag tag--worst">Peor grupo</span>
+                }
+                @if (row.small) {
+                  <span class="tag">Pocos datos</span>
+                }
+              </th>
+              <td>{{ rows(row, 'train') }}</td>
+              <td>{{ rows(row, 'test') }}</td>
+              <td>{{ metricValue(row) }}</td>
+              @if (isBinary) {
+                <td>{{ percent(row.selectionRate) }}</td>
+                <td>{{ percent(row.truePositiveRate) }}</td>
+              }
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    @if (underrepresented.length > 0) {
+      <p class="muted">
+        El modelo apenas vio ejemplos de {{ underrepresented.join(', ') }} al entrenar (menos del 5
+        % de las filas): sus resultados para esos grupos son menos fiables.
+      </p>
+    }
+
+    @if (isBinary) {
+      <dl class="gaps">
+        @if (report.demographicParityDifference !== null) {
+          <div>
+            <dt><lib-term label="Paridad demográfica"></lib-term></dt>
+            <dd>
+              {{ percent(report.demographicParityDifference) }}
+              <span class="gap gap--{{ level(report.demographicParityDifference) }}">
+                {{ gapLabels[level(report.demographicParityDifference)] }}
+              </span>
+            </dd>
+            <p class="gap-help">
+              Diferencia máxima entre grupos en el % de casos que el modelo clasifica como «{{
+                report.positiveClass
+              }}». 0 % significa que a todos los grupos se les asigna esa clase por igual.
+            </p>
+          </div>
+        }
+        @if (report.equalOpportunityDifference !== null) {
+          <div>
+            <dt><lib-term label="Igualdad de oportunidades"></lib-term></dt>
+            <dd>
+              {{ percent(report.equalOpportunityDifference) }}
+              <span class="gap gap--{{ level(report.equalOpportunityDifference) }}">
+                {{ gapLabels[level(report.equalOpportunityDifference)] }}
+              </span>
+            </dd>
+            <p class="gap-help">
+              Diferencia máxima entre grupos en el % de «{{ report.positiveClass }}» reales que el
+              modelo detecta. 0 % significa que detecta igual de bien en todos los grupos.
+            </p>
+          </div>
+        }
+      </dl>
+      <p class="muted small">
+        Como guía, por debajo del 10 % la diferencia se considera pequeña y por encima del 20 %,
+        grande. Los grupos con menos de 10 filas de test no cuentan.
+      </p>
+    }
+
+    @if (canRetrainWithout) {
+      <div class="mitigation">
+        <p>
+          Puedes entrenar otra vez sin la columna «{{ selectedColumn }}» y comparar los dos
+          experimentos en <strong>Mis experimentos</strong>. Ojo: quitarla no garantiza un trato
+          igual, porque otras columnas pueden contener la misma información; por eso este análisis
+          la sigue mostrando aunque el modelo ya no la use.
+        </p>
+        <button
+          mat-stroked-button
+          color="primary"
+          type="button"
+          (click)="retrainWithout.emit(selectedColumn!)"
+        >
+          <mat-icon>replay</mat-icon>
+          Entrenar sin «{{ selectedColumn }}»
+        </button>
+      </div>
+    }
+    @if (selectedColumn && excludedColumns.includes(selectedColumn)) {
+      <p class="muted">
+        Este experimento ya se entrenó sin «{{ selectedColumn }}»: las cifras muestran cómo trata a
+        cada grupo sin usar esa columna.
+      </p>
+    }
+  }
+</section>

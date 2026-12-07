@@ -1,7 +1,11 @@
+import { featureImportanceDescription } from '../../../../core/utils/chart-descriptions';
 import { CommonModule } from '@angular/common';
-import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
+import { Component, inject, Input, OnChanges, SimpleChanges } from '@angular/core';
 import { ChartConfiguration, ChartOptions } from 'chart.js';
 import { BaseChartDirective } from 'ng2-charts';
+import { themeColor, withAlpha } from '../../../../core/theme/theme-colors';
+import { ThemeService } from '../../../../core/theme/theme.service';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
   // eslint-disable-next-line @angular-eslint/component-selector
@@ -30,6 +34,13 @@ export class LibFeatureImportance implements OnChanges {
     },
   };
 
+  constructor() {
+    // Redraw with the new colours when the user switches light / dark mode.
+    inject(ThemeService)
+      .changes.pipe(takeUntilDestroyed())
+      .subscribe(() => this.featureData && this._buildChart());
+  }
+
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['featureData'] && this.featureData) {
       this._buildChart();
@@ -46,12 +57,17 @@ export class LibFeatureImportance implements OnChanges {
         {
           data: dataValues,
           label: 'Nivel de Importancia',
-          backgroundColor: 'rgba(63, 81, 181, 0.7)',
-          borderColor: 'rgba(63, 81, 181, 1)',
+          backgroundColor: withAlpha(themeColor('chart-1'), 0.7),
+          borderColor: themeColor('chart-1'),
           borderWidth: 1,
           borderRadius: 4,
         },
       ],
     };
+  }
+
+  /** Text alternative read by screen readers instead of the canvas. */
+  get description(): string {
+    return featureImportanceDescription(this.featureData);
   }
 }

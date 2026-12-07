@@ -1,0 +1,74 @@
+<section class="experiments" aria-labelledby="experiments-title">
+  <h3 id="experiments-title" class="experiments-title">Experimentos de este proyecto</h3>
+  <p class="experiments-help">
+    Cada entrenamiento se guarda con su configuración. Elige cuál usar para predecir.
+  </p>
+
+  @if (loadError) {
+    <p class="experiments-error">{{ loadError }}</p>
+  }
+
+  @if (!isLoading && experiments.length === 0 && !loadError) {
+    <p class="experiments-empty">Todavía no hay experimentos.</p>
+  }
+
+  @if (experiments.length > 0) {
+    <div class="experiments-table-wrapper">
+      <table class="experiments-table">
+        <thead>
+          <tr>
+            <th scope="col">#</th>
+            <th scope="col">Fecha</th>
+            <th scope="col">Configuración</th>
+            <th scope="col">Estado</th>
+            <th scope="col">Resultado en test</th>
+            <th scope="col">Mejor modelo</th>
+            <th scope="col">Duración</th>
+            <th scope="col"><span class="visually-hidden">Acciones</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (experiment of experiments; track experiment.id) {
+            <tr [class.is-active]="experiment.isActive">
+              <td>{{ experiment.id }}</td>
+              <td>{{ experiment.createdAt | date: 'dd/MM/yy HH:mm' }}</td>
+              <td class="config-cell">{{ configText(experiment) }}</td>
+              <td>
+                <span class="status status--{{ experiment.status }}">
+                  {{ statusLabel(experiment.status) }}
+                </span>
+                @if (experiment.isActive) {
+                  <span class="status status--active">En uso</span>
+                }
+                @if (experiment.errorMessage) {
+                  <p class="row-error">{{ experiment.errorMessage }}</p>
+                }
+              </td>
+              <td>{{ metricText(experiment) }}</td>
+              <td>{{ experiment.bestModel ?? '—' }}</td>
+              <td>{{ duration(experiment) }}</td>
+              <td class="actions-cell">
+                @if (experiment.status === 'ready' && !experiment.isActive) {
+                  <button mat-stroked-button color="primary" type="button" (click)="activate(experiment)">
+                    Usar para predecir
+                  </button>
+                }
+                @if (!experiment.isActive && experiment.status !== 'training' && experiment.status !== 'pending') {
+                  <button
+                    mat-icon-button
+                    type="button"
+                    [attr.aria-label]="'Borrar el experimento ' + experiment.id"
+                    matTooltip="Borrar"
+                    (click)="remove(experiment)"
+                  >
+                    <mat-icon>delete</mat-icon>
+                  </button>
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

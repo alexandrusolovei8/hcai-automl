@@ -1,5 +1,6 @@
 # Dev tools used by the Claude Code hooks and CI.
-# TODO(M0): pin exact versions (python -m pip index versions <pkg>; pick a release at least 14 days old).
+# Exact versions, each the newest release at least 14 days old when pinned (2026-12-07):
+# pytest 9.2.0 (2026-10-27), ruff 0.17.6 (2026-11-19). Bump both on purpose, never implicitly.
 -r requirements.txt
-pytest
-ruff
+pytest==9.2.0
+ruff==0.17.6

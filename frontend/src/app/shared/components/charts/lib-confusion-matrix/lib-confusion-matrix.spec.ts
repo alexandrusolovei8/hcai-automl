@@ -8,9 +8,8 @@ describe('LibConfusionMatrix', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [LibConfusionMatrix]
-    })
-    .compileComponents();
+      imports: [LibConfusionMatrix],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(LibConfusionMatrix);
     component = fixture.componentInstance;

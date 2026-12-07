@@ -49,6 +49,11 @@ export class PredictionMapper {
       rowId: dto.row_id,
       prediction: dto.prediction,
       originalData: dto.original_data,
+      confidence: dto.confidence ?? null,
+      lowConfidence: dto.low_confidence ?? false,
+      lower: dto.lower ?? null,
+      upper: dto.upper ?? null,
+      outOfRange: dto.out_of_range ?? [],
     };
   }
 

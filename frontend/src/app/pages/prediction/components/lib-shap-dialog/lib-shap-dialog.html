@@ -1,7 +1,7 @@
-<h2 mat-dialog-title style="color: #333; font-weight: 600">Explicación de la Predicción (SHAP)</h2>
+<h2 mat-dialog-title class="shap-title">Explicación de la Predicción (SHAP)</h2>
 
 <mat-dialog-content>
-  <p style="color: #666; margin-bottom: 20px">
+  <p class="shap-intro">
     Este gráfico muestra cómo cada característica del registro ha empujado el resultado final desde
     la media global (Valor Base).
   </p>
@@ -25,7 +25,15 @@
 
   <div style="height: 350px; width: 100%; margin-top: 20px">
     @if (chartData) {
-      <canvas baseChart [data]="chartData" [options]="chartOptions" [type]="'bar'"> </canvas>
+      <canvas
+        baseChart
+        [data]="chartData"
+        [options]="chartOptions"
+        [type]="'bar'"
+        role="img"
+        [attr.aria-label]="description"
+      >
+      </canvas>
     }
   </div>
 </mat-dialog-content>

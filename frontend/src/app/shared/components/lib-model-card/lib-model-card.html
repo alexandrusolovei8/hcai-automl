@@ -1,0 +1,62 @@
+<article class="model-card" aria-labelledby="model-card-title">
+  <header class="model-card-header">
+    <h3 id="model-card-title">Ficha del modelo</h3>
+    <lib-source-badge kind="ai"></lib-source-badge>
+  </header>
+
+  <dl class="model-card-facts">
+    @if (projectName) {
+      <div>
+        <dt>Proyecto</dt>
+        <dd>
+          {{ projectName }}
+          <lib-source-badge [kind]="dataSource" [openmlTaskId]="openmlTaskId"></lib-source-badge>
+        </dd>
+      </div>
+    }
+    <div>
+      <dt>Entrenado</dt>
+      <dd>{{ experiment.createdAt | date: 'd MMM y, HH:mm' }} · experimento {{ experiment.id }}</dd>
+    </div>
+    <div>
+      <dt>Algoritmo ganador</dt>
+      <dd>
+        {{ algorithm }}
+        @if (isExpertUser && experiment.bestModel) {
+          <code>{{ experiment.bestModel }}</code>
+        }
+      </dd>
+    </div>
+    <div>
+      <dt>Tiempo de entrenamiento</dt>
+      <dd>{{ trainingTime }}</dd>
+    </div>
+    <div>
+      <dt>Métrica principal</dt>
+      <dd>
+        {{ metricText }}
+        @if (evaluationText) {
+          <span class="fact-note">{{ evaluationText }}</span>
+        }
+      </dd>
+    </div>
+    @if (predictionTime) {
+      <div>
+        <dt>Velocidad de predicción</dt>
+        <dd>{{ predictionTime }}</dd>
+      </div>
+    }
+    <div>
+      <dt>Configuración</dt>
+      <dd>{{ configText }}</dd>
+    </div>
+  </dl>
+
+  @if (showTopModels) {
+    <lib-top-models
+      [leaderboard]="experiment.leaderboard"
+      [chosenModel]="experiment.bestModel"
+      [isExpertUser]="isExpertUser"
+    ></lib-top-models>
+  }
+</article>

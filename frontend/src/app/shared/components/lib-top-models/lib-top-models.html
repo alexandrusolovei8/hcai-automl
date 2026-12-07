@@ -1,0 +1,83 @@
+@if (leaderboard.length > 0) {
+  <section class="top-models" aria-labelledby="top-models-title">
+    <header class="top-models-header">
+      <h3 id="top-models-title">Mejores modelos de este entrenamiento</h3>
+      <lib-source-badge kind="ai"></lib-source-badge>
+    </header>
+    <p class="top-models-help">
+      AutoGluon probó {{ leaderboard.length }} modelos y los ordenó con datos de validación. La
+      puntuación que ves es la del conjunto de test: {{ metricText }}.
+    </p>
+
+    <ol class="top-list">
+      @for (model of topModels; track model.model) {
+        <li class="top-item" [class.is-chosen]="model.isChosen">
+          <div class="top-item-label">
+            <span class="top-item-rank">{{ model.rank }}.</span>
+            <span class="top-item-name">{{ model.family }}</span>
+            @if (model.isChosen) {
+              <span class="chosen-tag">Elegido</span>
+            }
+          </div>
+          <div class="bar-track" aria-hidden="true">
+            <div class="bar" [style.width.%]="model.barPercent"></div>
+          </div>
+          <span class="top-item-value">
+            {{ model.testValue === null ? '—' : (model.testValue | number: '1.0-3') }}
+          </span>
+        </li>
+      }
+    </ol>
+
+    @if (isExpertUser) {
+      <details class="all-models">
+        <summary>Ver los {{ leaderboard.length }} modelos</summary>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">Modelo</th>
+                <th scope="col">Validación</th>
+                <th scope="col">Test</th>
+                <th scope="col">Entrenamiento</th>
+                <th scope="col">Predicción (test)</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (model of allModels; track model.model) {
+                <tr [class.is-chosen]="model.isChosen">
+                  <td>{{ model.rank }}</td>
+                  <td>
+                    <code>{{ model.model }}</code>
+                    @if (model.isChosen) {
+                      <span class="chosen-tag">Elegido</span>
+                    }
+                  </td>
+                  <td>
+                    {{
+                      model.validationValue === null
+                        ? '—'
+                        : (model.validationValue | number: '1.0-4')
+                    }}
+                  </td>
+                  <td>
+                    {{ model.testValue === null ? '—' : (model.testValue | number: '1.0-4') }}
+                  </td>
+                  <td>{{ formatDuration(model.fitSeconds) || '—' }}</td>
+                  <td>
+                    {{
+                      model.predictSeconds === null
+                        ? '—'
+                        : (model.predictSeconds | number: '1.0-3') + ' s'
+                    }}
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </details>
+    }
+  </section>
+}

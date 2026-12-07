@@ -8,9 +8,8 @@ describe('LibFeatureImportance', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [LibFeatureImportance]
-    })
-    .compileComponents();
+      imports: [LibFeatureImportance],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(LibFeatureImportance);
     component = fixture.componentInstance;

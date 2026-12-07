@@ -1,7 +1,10 @@
-from pydantic import BaseModel
-from typing import List, Optional
-from schemas.enums import CriticalityEnum, ProjectStatus
+from datetime import datetime
+from typing import Any, List, Optional
+
+from pydantic import BaseModel, Field
+
 from schemas.dictionary import DataDictionaryCreate
+from schemas.enums import CriticalityEnum, ExperimentStatus, ProjectStatus
 
 
 class ProjectBase(BaseModel):
@@ -65,13 +68,70 @@ class ProjectConfigurationResponse(BaseModel):
 class TrainingStartResponse(BaseModel):
     message: str
     project_id: int
-    status: ProjectStatus
+    experiment_id: int
+    status: ExperimentStatus
+
+
+class TrainingProgress(BaseModel):
+    """Where a running experiment is. stage: preprocessing, fitting,
+    ensembling or metrics; models_total is AutoGluon's plan (approximate)."""
+
+    stage: Optional[str] = None
+    current_model: Optional[str] = None
+    models_done: int = 0
+    models_total: Optional[int] = None
+    elapsed_seconds: Optional[float] = None
+    time_limit: Optional[int] = None
+    cancel_requested: bool = False
 
 
 class TrainingStatusResponse(BaseModel):
+    """Status of the project's latest experiment."""
+
     project_id: int
+    experiment_id: Optional[int] = None
+    status: ExperimentStatus
+    problem_type: Optional[str] = None
+    error_message: Optional[str] = None
+    progress: Optional[TrainingProgress] = None
+
+
+class ExperimentSummary(BaseModel):
+    id: int
+    project_id: int
+    status: ExperimentStatus
+    config: dict[str, Any]
+    seed: Optional[int] = None
+    problem_type: Optional[str] = None
+    best_model: Optional[str] = None
+    main_metric: Optional[dict[str, Any]] = None
+    error_message: Optional[str] = None
+    created_at: datetime
+    started_at: Optional[datetime] = None
+    finished_at: Optional[datetime] = None
+    fit_seconds: Optional[float] = None
+    is_active: bool = False
+
+
+class ExperimentDetail(ExperimentSummary):
+    metrics: Optional[dict[str, Any]] = None
+    # Every model AutoGluon trained, in AutoGluon's order (validation score).
+    leaderboard: Optional[List[dict[str, Any]]] = None
+    feature_importance: Optional[dict[str, float]] = None
+    # Seconds the chosen model needed to predict the whole test set.
+    prediction_seconds: Optional[float] = None
+
+
+class ProjectOverview(BaseModel):
+    id: int
+    name: str
     status: ProjectStatus
     problem_type: Optional[str] = None
+    criticality: Optional[str] = None
+    openml_task_id: Optional[int] = None
+    active_experiment_id: Optional[int] = None
+    experiments: int
+    ready_experiments: int
 
 
 class PredictionResponse(BaseModel):
@@ -91,6 +151,14 @@ class BatchPredictionRow(BaseModel):
     row_id: int
     prediction: str
     original_data: dict
+    # Classification: probability of the predicted class.
+    confidence: Optional[float] = None
+    low_confidence: bool = False
+    # Time series: 80 % band (quantiles 0.1 and 0.9).
+    lower: Optional[float] = None
+    upper: Optional[float] = None
+    # Values the model never saw at training (extrapolation).
+    out_of_range: List[str] = Field(default_factory=list)
 
 
 class BatchPredictionResponse(BaseModel):

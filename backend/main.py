@@ -1,19 +1,32 @@
-import db.models as models
+import os
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from db.database import engine, get_db
+from db.database import engine
+from db.migrate import upgrade_database
 from routers.dataset import project_router
 from routers.prediction import prediction_router
 from routers.auth import auth_router
 from routers.glossary import glossary_router
+from services.dataset_training import recover_interrupted_trainings
 
-models.Base.metadata.create_all(bind=engine)
+# Tables are managed by Alembic (backend/migrations); create_all is only for tests.
+upgrade_database(engine)
+# Background trainings die with the process: mark the ones left running as failed.
+recover_interrupted_trainings()
 app = FastAPI()
+
+
+def cors_origins() -> list[str]:
+    """Browser origins allowed to call the API with cookies (comma-separated)."""
+    raw = os.getenv("CORS_ORIGINS", "http://localhost:4200")
+    return [origin.strip().rstrip("/") for origin in raw.split(",") if origin.strip()]
+
 
 # Conectamos con Angular
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:4200"],
+    allow_origins=cors_origins(),
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

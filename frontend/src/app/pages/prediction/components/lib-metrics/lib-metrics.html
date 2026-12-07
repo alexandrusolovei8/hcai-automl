@@ -4,7 +4,7 @@
       <div class="kpi-card">
         <div class="kpi-header">
           <div class="icon-wrapper bg-green"><mat-icon>check_circle</mat-icon></div>
-          <span class="kpi-title">Exactitud (Accuracy)</span>
+          <span class="kpi-title"><lib-term label="Exactitud (Accuracy)" key="exactitud"></lib-term></span>
         </div>
         <div class="kpi-body">
           <span class="kpi-value">{{ (metricsData.accuracy ?? 0) * 100 | number: '1.1-2' }}%</span>
@@ -15,7 +15,7 @@
       <div class="kpi-card">
         <div class="kpi-header">
           <div class="icon-wrapper bg-purple"><mat-icon>area_chart</mat-icon></div>
-          <span class="kpi-title">ROC AUC</span>
+          <span class="kpi-title"><lib-term label="ROC AUC"></lib-term></span>
         </div>
         <div class="kpi-body">
           <span class="kpi-value">{{ metricsData.rocAuc ?? 0 | number: '1.2-4' }}</span>
@@ -28,7 +28,7 @@
       <div class="kpi-card">
         <div class="kpi-header">
           <div class="icon-wrapper bg-green"><mat-icon>check_circle</mat-icon></div>
-          <span class="kpi-title">Exactitud (Accuracy)</span>
+          <span class="kpi-title"><lib-term label="Exactitud (Accuracy)" key="exactitud"></lib-term></span>
         </div>
         <div class="kpi-body">
           <span class="kpi-value">{{ (metricsData.accuracy ?? 0) * 100 | number: '1.1-2' }}%</span>
@@ -41,7 +41,7 @@
       <div class="kpi-card">
         <div class="kpi-header">
           <div class="icon-wrapper bg-blue"><mat-icon>insights</mat-icon></div>
-          <span class="kpi-title">R² (Coef. Determinación)</span>
+          <span class="kpi-title"><lib-term label="R² (Coef. Determinación)" key="r2"></lib-term></span>
         </div>
         <div class="kpi-body">
           <span class="kpi-value">{{ metricsData.r2 | number: '1.2-4' }}</span>
@@ -52,7 +52,7 @@
       <div class="kpi-card">
         <div class="kpi-header">
           <div class="icon-wrapper bg-red"><mat-icon>error_outline</mat-icon></div>
-          <span class="kpi-title">RMSE (Error Cuadrático)</span>
+          <span class="kpi-title"><lib-term label="RMSE (Error Cuadrático)" key="rmse"></lib-term></span>
         </div>
         <div class="kpi-body">
           <span class="kpi-value">{{ metricsData.rmse | number: '1.0-2' }}</span>
@@ -65,7 +65,7 @@
       <div class="kpi-card">
         <div class="kpi-header">
           <div class="icon-wrapper bg-orange"><mat-icon>straighten</mat-icon></div>
-          <span class="kpi-title">MAE (Error Absoluto Medio)</span>
+          <span class="kpi-title"><lib-term label="MAE (Error Absoluto Medio)" key="mae"></lib-term></span>
         </div>
         <div class="kpi-body">
           <span class="kpi-value">{{ metricsData.mae | number: '1.0-2' }}</span>
@@ -76,7 +76,7 @@
       <div class="kpi-card">
         <div class="kpi-header">
           <div class="icon-wrapper bg-teal"><mat-icon>percent</mat-icon></div>
-          <span class="kpi-title">MAPE (Error Porcentual)</span>
+          <span class="kpi-title"><lib-term label="MAPE (Error Porcentual)" key="mape"></lib-term></span>
         </div>
         <div class="kpi-body">
           <span class="kpi-value">{{ (metricsData.mape ?? 0) * 100 | number: '1.1-2' }}%</span>
@@ -87,7 +87,7 @@
       <div class="kpi-card">
         <div class="kpi-header">
           <div class="icon-wrapper bg-red"><mat-icon>error_outline</mat-icon></div>
-          <span class="kpi-title">RMSE</span>
+          <span class="kpi-title"><lib-term label="RMSE"></lib-term></span>
         </div>
         <div class="kpi-body">
           <span class="kpi-value">{{ metricsData.rmse | number: '1.0-2' }}</span>
@@ -97,7 +97,7 @@
     }
 
     @default {
-      <p style="color: #888; font-style: italic">
+      <p class="no-metrics">
         No hay métricas disponibles para este tipo de modelo.
       </p>
     }

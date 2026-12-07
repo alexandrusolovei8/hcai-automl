@@ -19,6 +19,8 @@ import {
   TrainingStatusResponseDTO,
 } from '../../interfaces/dataset-config.interface';
 import { Observable } from 'rxjs';
+import { TrainingConfig } from '../../interfaces/experiment.interface';
+import { ExperimentMapper } from '../experiments/experiment.mapper';
 
 @Injectable({
   providedIn: 'root',
@@ -51,9 +53,10 @@ export class DatasetConfigService {
       .pipe(map((dto) => ProjectMapper.toSaveConfigResultDomain(dto)));
   }
 
-  startTraining(projectId: number): Observable<TrainingResult> {
+  startTraining(projectId: number, config?: TrainingConfig): Observable<TrainingResult> {
+    const body = config ? ExperimentMapper.toConfigDTO(config) : {};
     return this._http
-      .post<TrainingStartResponseDTO>(`${this._baseUrl}/dataset/${projectId}/train`, {})
+      .post<TrainingStartResponseDTO>(`${this._baseUrl}/dataset/${projectId}/train`, body)
       .pipe(map((dto) => ProjectMapper.toTrainingResultDomain(dto)));
   }
 
@@ -63,8 +66,11 @@ export class DatasetConfigService {
       .pipe(
         map((dto) => ({
           projectId: dto.project_id,
+          experimentId: dto.experiment_id ?? null,
           status: dto.status,
           problemType: dto.problem_type ?? null,
+          errorMessage: dto.error_message ?? null,
+          progress: ExperimentMapper.toProgressDomain(dto.progress),
         })),
       );
   }

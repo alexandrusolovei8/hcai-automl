@@ -21,23 +21,24 @@ export class LibCriticalityAlert {
   } | null {
     if (this.level === 'high') {
       return {
-        lead: 'Aviso Importante:',
+        // The level is said in words, not only by colour and icon (WCAG 1.4.1).
+        lead: 'Criticidad alta. Aviso importante:',
         message:
           'Este modelo trata información de criticidad alta (ej. salud, finanzas legales). Las predicciones mostradas son estimaciones basadas en datos históricos generadas por Inteligencia Artificial y en ningún caso sustituyen el diagnóstico, criterio o consejo de un profesional cualificado.',
         icon: 'error',
-        accentColor: '#d32f2f',
-        backgroundColor: '#ffebee',
+        accentColor: 'var(--hc-alert-text)',
+        backgroundColor: 'var(--hc-alert-bg)',
       };
     }
 
     if (this.level === 'medium') {
       return {
-        lead: 'Ten en cuenta:',
+        lead: 'Criticidad media. Ten en cuenta:',
         message:
           'Las predicciones de este modelo son orientativas. Dado el nivel de los datos, te recomendamos revisar estos resultados y no automatizar decisiones críticas basándote únicamente en estas predicciones.',
         icon: 'warning',
-        accentColor: '#f57f17',
-        backgroundColor: '#fff8e1',
+        accentColor: 'var(--hc-warning-text)',
+        backgroundColor: 'var(--hc-warning-bg)',
       };
     }
 

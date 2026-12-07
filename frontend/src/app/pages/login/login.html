@@ -1,29 +1,38 @@
-<mat-card class="card-container">
-  <mat-card-header>
-    <h3 class="title">Iniciar Sesión</h3>
-  </mat-card-header>
+<main>
+  <mat-card class="card-container">
+    <mat-card-header>
+      <h1 class="title mat-headline-small">Iniciar sesión</h1>
+    </mat-card-header>
 
-  <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
-    <div class="form-section-group">
-      <mat-form-field appearance="fill">
-        <mat-label>Email</mat-label>
-        <input matInput formControlName="email" />
-      </mat-form-field>
-    </div>
-    <div class="form-section-group">
-      <mat-form-field appearance="fill">
-        <mat-label>Contraseña</mat-label>
-        <input matInput [type]="hidePassword ? 'password' : 'text'" formControlName="password" />
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      <div class="form-section-group">
+        <mat-form-field appearance="fill">
+          <mat-label>Email</mat-label>
+          <input matInput formControlName="email" />
+        </mat-form-field>
+      </div>
+      <div class="form-section-group">
+        <mat-form-field appearance="fill">
+          <mat-label>Contraseña</mat-label>
+          <input matInput [type]="hidePassword ? 'password' : 'text'" formControlName="password" />
 
-        <button mat-icon-button matSuffix (click)="hidePassword = !hidePassword" type="button">
-          <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
-        </button>
-      </mat-form-field>
-    </div>
+          <button
+            mat-icon-button
+            matSuffix
+            (click)="hidePassword = !hidePassword"
+            type="button"
+            [attr.aria-label]="hidePassword ? 'Mostrar contraseña' : 'Ocultar contraseña'"
+            [attr.aria-pressed]="!hidePassword"
+          >
+            <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+          </button>
+        </mat-form-field>
+      </div>
 
-    <button mat-raised-button color="primary" type="submit" [disabled]="loginForm.invalid">
-      <mat-icon>person_add</mat-icon>
-      Iniciar Sesión
-    </button>
-  </form>
-</mat-card>
+      <button mat-raised-button color="primary" type="submit" [disabled]="loginForm.invalid">
+        <mat-icon>person_add</mat-icon>
+        Iniciar Sesión
+      </button>
+    </form>
+  </mat-card>
+</main>

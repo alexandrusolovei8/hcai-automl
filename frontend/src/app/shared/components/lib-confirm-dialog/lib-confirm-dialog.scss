@@ -1,0 +1,7 @@
+@use '../../../../variables' as *;
+
+.confirm-message {
+  margin: 0;
+  line-height: 1.5;
+  color: $text-color-dark;
+}

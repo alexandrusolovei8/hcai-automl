@@ -7,9 +7,9 @@
   padding: $spacing-m;
   border-radius: $border-radius-card;
   border-left: $spacing-px-6 solid;
-  border-top: $border-width-thin solid rgba($color-black, 0.04);
-  border-right: $border-width-thin solid rgba($color-black, 0.04);
-  border-bottom: $border-width-thin solid rgba($color-black, 0.04);
+  border-top: $border-width-thin solid color-mix(in srgb, $color-black 4%, transparent);
+  border-right: $border-width-thin solid color-mix(in srgb, $color-black 4%, transparent);
+  border-bottom: $border-width-thin solid color-mix(in srgb, $color-black 4%, transparent);
   box-shadow: 0 $spacing-px-4 $spacing-px-12 $shadow-card-soft;
   width: 100%;
   max-width: 100%;
@@ -36,7 +36,7 @@
   width: $spacing-px-40;
   height: $spacing-px-40;
   border-radius: $border-radius-pill;
-  background-color: rgba($bg-white, 0.72);
+  background-color: color-mix(in srgb, $bg-white 72%, transparent);
   flex-shrink: 0;
 
   mat-icon {

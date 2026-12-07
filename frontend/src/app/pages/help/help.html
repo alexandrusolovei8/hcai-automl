@@ -1,0 +1,52 @@
+<lib-page-header
+  title="Glosario y ayuda"
+  subtitle="Qué significan los términos técnicos que aparecen en los resultados y cómo leerlos."
+></lib-page-header>
+
+<section class="help-guide" aria-labelledby="guide-title">
+  <h2 id="guide-title">Cómo leer los resultados</h2>
+  <ol>
+    <li>
+      Empieza por la frase de resumen: dice cuánto acierta el modelo con datos que no vio al
+      entrenar (el conjunto de test).
+    </li>
+    <li>
+      Las tarjetas muestran las métricas principales. Pasa el ratón o el foco del teclado por un
+      término subrayado con puntos para ver su definición.
+    </li>
+    <li>
+      Las pestañas de gráficos dan el detalle. Cada gráfico tiene una descripción en texto para
+      lectores de pantalla.
+    </li>
+    <li>
+      Si el proyecto tiene criticidad alta, revisa también el análisis por grupos antes de usar el
+      modelo.
+    </li>
+  </ol>
+</section>
+
+<section class="glossary" aria-labelledby="glossary-title">
+  <h2 id="glossary-title">Glosario</h2>
+  <mat-form-field appearance="outline" class="search">
+    <mat-label>Buscar un término</mat-label>
+    <mat-icon matPrefix>search</mat-icon>
+    <input matInput type="search" [value]="query()" (input)="onSearch($event)" />
+  </mat-form-field>
+
+  <p class="result-count" aria-live="polite">
+    {{ visible().length }} {{ visible().length === 1 ? 'término' : 'términos' }}
+  </p>
+
+  @if (visible().length) {
+    <dl class="terms">
+      @for (entry of visible(); track entry.term) {
+        <div class="term-row">
+          <dt>{{ entry.term }}</dt>
+          <dd>{{ entry.definition }}</dd>
+        </div>
+      }
+    </dl>
+  } @else {
+    <p class="empty">No hay ningún término que coincida con «{{ query() }}».</p>
+  }
+</section>

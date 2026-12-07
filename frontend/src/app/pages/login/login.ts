@@ -7,7 +7,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { AuthService } from '../../core/services/auth/auth.service';
 import { Router } from '@angular/router';
-import { ExperienceLevel, LoginRequestDTO } from '../../core/interfaces/auth.interface';
+import { LoginRequestDTO } from '../../core/interfaces/auth.interface';
 import { NotificationService } from '../../core/services/notification.service';
 import { APP_ROUTES } from '../../app.routes';
 
@@ -41,11 +41,7 @@ export class Login extends LoginDirective {
           localStorage.setItem('experienceLevel', response.experience_level);
         }
 
-        if (response.experience_level === ExperienceLevel.HIGH) {
-          this._router.navigate(['/' + APP_ROUTES.TRAINING]);
-        } else {
-          this._router.navigate(['/' + APP_ROUTES.PREDICTION]);
-        }
+        this._router.navigate(['/' + APP_ROUTES.DASHBOARD]);
       },
       error: (error) => {
         console.error('Error al hacer login: ', error);

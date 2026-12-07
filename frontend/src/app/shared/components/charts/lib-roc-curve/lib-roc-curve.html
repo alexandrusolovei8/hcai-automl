@@ -1,6 +1,14 @@
 <div class="chart-container" style="position: relative; height: 300px; width: 100%">
   <h3>Curva ROC (AUC: {{ auc | number: '1.2-4' }})</h3>
   @if (chartData) {
-    <canvas baseChart [data]="chartData" [options]="chartOptions" [type]="'line'"> </canvas>
+    <canvas
+      baseChart
+      [data]="chartData"
+      [options]="chartOptions"
+      [type]="'line'"
+      role="img"
+      [attr.aria-label]="description"
+    >
+    </canvas>
   }
 </div>

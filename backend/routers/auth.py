@@ -4,7 +4,9 @@ from schemas import UserCreate, UserResponse, LoginRequest
 import db.models as models
 from sqlalchemy.orm import Session
 from services import auth_utils
-from services.auth_utils import get_current_user
+from services.auth_utils import get_current_user, get_session_user
+from services import api_tokens
+from schemas.api_token import ApiTokenCreate, ApiTokenCreated, ApiTokenResponse
 
 auth_router = APIRouter()
 
@@ -64,5 +66,48 @@ async def me(current_user: models.User = Depends(get_current_user)):
 
 @auth_router.post("/logout")
 async def logout(response: Response):
-    response.delete_cookie("session_token")
+    response.delete_cookie(
+        "session_token",
+        httponly=True,
+        samesite="lax",
+        secure=auth_utils.COOKIE_SECURE,
+    )
     return {"message": "Sesión cerrada"}
+
+
+# Personal API tokens (for scripts and the MCP server). Managed only from the
+# browser session: a token cannot create, list or revoke tokens.
+@auth_router.post("/tokens", response_model=ApiTokenCreated, status_code=201)
+def create_api_token(
+    data: ApiTokenCreate,
+    db: Session = Depends(get_db),
+    current_user: models.User = Depends(get_session_user),
+):
+    try:
+        row, token = api_tokens.create_token(db, current_user.id, data.name)
+    except api_tokens.TooManyTokensError:
+        raise HTTPException(
+            status_code=400,
+            detail=f"Ya tienes {api_tokens.MAX_ACTIVE_TOKENS} tokens activos. Revoca alguno antes de crear otro.",
+        )
+    return ApiTokenCreated(
+        **ApiTokenResponse.model_validate(row).model_dump(), token=token
+    )
+
+
+@auth_router.get("/tokens", response_model=list[ApiTokenResponse])
+def list_api_tokens(
+    db: Session = Depends(get_db),
+    current_user: models.User = Depends(get_session_user),
+):
+    return api_tokens.active_tokens(db, current_user.id)
+
+
+@auth_router.delete("/tokens/{token_id}", status_code=204)
+def revoke_api_token(
+    token_id: int,
+    db: Session = Depends(get_db),
+    current_user: models.User = Depends(get_session_user),
+):
+    if not api_tokens.revoke_token(db, current_user.id, token_id):
+        raise HTTPException(status_code=404, detail="Token no encontrado")

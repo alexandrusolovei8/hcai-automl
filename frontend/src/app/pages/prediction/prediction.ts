@@ -1,5 +1,5 @@
 import { ChangeDetectorRef, Component, inject, OnInit } from '@angular/core';
-import { catchError, forkJoin, of } from 'rxjs';
+import { catchError, filter, forkJoin, map, Observable, of, switchMap } from 'rxjs';
 import { MetricsService } from '../../core/services/prediction/metrics.service';
 import { PredictionService } from '../../core/services/prediction/prediction.service';
 import {
@@ -7,8 +7,11 @@ import {
   DatasetAttributeItem,
   MetricsResponse,
   PredictionModel,
+  ShapCost,
   ShapData,
 } from '../../core/interfaces/prediction.interface';
+import { confirmAction } from '../../shared/components/lib-confirm-dialog/lib-confirm-dialog';
+import { shapCostMessage } from '../../core/utils/shap-cost';
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
@@ -25,6 +28,10 @@ import { LibPredictionMetrics } from './components/lib-prediction-metrics/lib-pr
 import { LibInfoCard } from '../../shared/components/lib-info-card/lib-info-card';
 import { LibExpectedColumns } from './components/lib-expected-columns/lib-expected-columns';
 import { NotificationService } from '../../core/services/notification.service';
+import { LibExperimentsList } from '../../shared/components/lib-experiments-list/lib-experiments-list';
+import { LibModelCard } from '../../shared/components/lib-model-card/lib-model-card';
+import { ExperimentsService } from '../../core/services/experiments/experiments.service';
+import { ExperimentDetail } from '../../core/interfaces/experiment.interface';
 
 @Component({
   selector: 'app-prediction',
@@ -40,12 +47,15 @@ import { NotificationService } from '../../core/services/notification.service';
     LibPredictionMetrics,
     LibInfoCard,
     LibExpectedColumns,
+    LibExperimentsList,
+    LibModelCard,
   ],
   templateUrl: './prediction.html',
   styleUrl: './prediction.scss',
 })
 export class Prediction extends PredictionDirective implements OnInit {
   availableModels: PredictionModel[] = [];
+  private _shapCostByProject = new Map<number, ShapCost | null>();
 
   metricsData: MetricsResponse | null = null;
   featureImportanceData: Record<string, number> | null = null;
@@ -65,6 +75,8 @@ export class Prediction extends PredictionDirective implements OnInit {
   private _metricsRequestId = 0;
   private _cdr = inject(ChangeDetectorRef);
   private _metricsService = inject(MetricsService);
+  private _experimentsService = inject(ExperimentsService);
+  activeExperiment: ExperimentDetail | null = null;
   private _predictionService = inject(PredictionService);
   private _authService = inject(AuthService);
   private _dialog = inject(MatDialog);
@@ -185,6 +197,15 @@ export class Prediction extends PredictionDirective implements OnInit {
     });
   }
 
+  /** Another experiment of the selected project now answers predictions. */
+  onActiveExperimentChanged(): void {
+    const projectId = this.selectedProjectId;
+    if (!projectId) return;
+    this._loadReadyModels();
+    this._loadBestModel(projectId);
+    this._loadAllMetrics(projectId);
+  }
+
   toggleMetricsPanel(): void {
     this.isMetricsExpanded = !this.isMetricsExpanded;
     this._refreshViewAfterCurrentCheck();
@@ -282,7 +303,37 @@ export class Prediction extends PredictionDirective implements OnInit {
       return;
     }
 
-    this._predictionService.getShapExplanation(projectId, filaSeleccionada.originalData).subscribe({
+    // Warn first when the explanation will be slow (big ensembles, many columns).
+    this._shapCost(projectId)
+      .pipe(
+        switchMap((cost) =>
+          cost?.slow
+            ? confirmAction(this._dialog, {
+                title: 'Esta explicación puede tardar',
+                message: shapCostMessage(cost),
+                confirmLabel: 'Calcular igualmente',
+              })
+            : of(true),
+        ),
+        filter((confirmed) => confirmed === true),
+      )
+      .subscribe(() => this._explainRow(projectId, filaSeleccionada.originalData));
+  }
+
+  private _shapCost(projectId: number): Observable<ShapCost | null> {
+    const cached = this._shapCostByProject.get(projectId);
+    if (cached !== undefined) return of(cached);
+    return this._predictionService.getShapCost(projectId).pipe(
+      catchError(() => of(null)),
+      map((cost) => {
+        this._shapCostByProject.set(projectId, cost);
+        return cost;
+      }),
+    );
+  }
+
+  private _explainRow(projectId: number, originalData: Record<string, unknown>): void {
+    this._predictionService.getShapExplanation(projectId, originalData).subscribe({
       next: (shapJson: ShapData) => {
         this._dialog.open(LibShapDialog, {
           width: '700px',
@@ -319,18 +370,23 @@ export class Prediction extends PredictionDirective implements OnInit {
     this.errorMessage = null;
     this.metricsData = null;
     this.featureImportanceData = null;
+    this.activeExperiment = null;
 
     forkJoin({
       metrics: this._metricsService.getMetrics(projectId),
       importance: this._metricsService
         .getFeatureImportance(projectId)
         .pipe(catchError(() => of({} as Record<string, number>))),
+      experiment: this._experimentsService
+        .getActive(projectId)
+        .pipe(catchError(() => of(null))),
     }).subscribe({
-      next: ({ metrics, importance }) => {
+      next: ({ metrics, importance, experiment }) => {
         if (requestId !== this._metricsRequestId || this.selectedProjectId !== projectId) {
           return;
         }
 
+        this.activeExperiment = experiment;
         this.metricsData = metrics;
         this.featureImportanceData =
           importance && Object.keys(importance).length > 0 ? importance : null;
@@ -352,6 +408,7 @@ export class Prediction extends PredictionDirective implements OnInit {
 
   private _clearMetricsState(): void {
     this._metricsRequestId++;
+    this.activeExperiment = null;
     this.metricsData = null;
     this.featureImportanceData = null;
     this.isLoading = false;

@@ -40,3 +40,25 @@
     line-height: 1.5;
   }
 }
+
+.training-progress {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-s;
+}
+
+.training-progress-text {
+  margin: 0;
+  color: $text-color-muted;
+}
+
+.cancel-button {
+  align-self: flex-start;
+}
+
+.retrain-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: $spacing-s;
+  margin-top: $spacing-m;
+}

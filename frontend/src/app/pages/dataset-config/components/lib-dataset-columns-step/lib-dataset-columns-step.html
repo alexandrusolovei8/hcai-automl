@@ -1,4 +1,22 @@
 <h4 class="step-title">A continuación explique lo que significa cada columna</h4>
+@if (isOpenML) {
+  <div class="openml-hint">
+    <lib-info-card
+      [icon]="describedColumns > 0 ? 'auto_fix_high' : 'info'"
+      [title]="openMLHintTitle"
+      [message]="openMLHintMessage"
+    ></lib-info-card>
+
+    @if (datasetDescription) {
+      <mat-expansion-panel class="openml-description">
+        <mat-expansion-panel-header>
+          <mat-panel-title>Descripción del dataset en OpenML</mat-panel-title>
+        </mat-expansion-panel-header>
+        <p class="openml-description-text">{{ datasetDescription }}</p>
+      </mat-expansion-panel>
+    }
+  </div>
+}
 <lib-table
   [columns]="detectedColumns"
   [displayedColumns]="displayedColumns"

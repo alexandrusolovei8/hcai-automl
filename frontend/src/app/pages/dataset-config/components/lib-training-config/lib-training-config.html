@@ -1,0 +1,143 @@
+<section class="training-config" aria-labelledby="training-config-title">
+  <h3 id="training-config-title" class="training-config-title">Cómo entrenar</h3>
+
+  <div class="config-row">
+    <mat-form-field appearance="fill" class="config-field">
+      <mat-label>Calidad</mat-label>
+      <mat-select [value]="config.presets" (valueChange)="update({ presets: $event })">
+        @for (preset of presets; track preset) {
+          <mat-option [value]="preset">{{ presetInfo[preset].label }}</mat-option>
+        }
+      </mat-select>
+      <mat-hint>{{ presetInfo[config.presets].effect }}</mat-hint>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="config-field">
+      <mat-label>Tiempo máximo de entrenamiento</mat-label>
+      <mat-select
+        [value]="config.timeLimit ?? defaultTimeLimit"
+        (valueChange)="update({ timeLimit: $event === defaultTimeLimit ? null : $event })"
+      >
+        @for (seconds of timeLimitChoices; track seconds) {
+          <mat-option [value]="seconds">
+            {{ formatDuration(seconds) }}{{ seconds === defaultTimeLimit ? ' (por defecto)' : '' }}
+          </mat-option>
+        }
+      </mat-select>
+      <mat-hint>Más tiempo permite probar más modelos; AutoGluon para antes si termina.</mat-hint>
+    </mat-form-field>
+  </div>
+
+  <mat-expansion-panel class="advanced-panel" [expanded]="isExpertUser">
+    <mat-expansion-panel-header>
+      <mat-panel-title>Opciones avanzadas</mat-panel-title>
+      <mat-panel-description>Métrica, familias de modelos, partición y columnas</mat-panel-description>
+    </mat-expansion-panel-header>
+
+    <div class="config-row">
+      <mat-form-field appearance="fill" class="config-field">
+        <mat-label>Métrica que se optimiza</mat-label>
+        <mat-select
+          [value]="config.evalMetric"
+          (valueChange)="update({ evalMetric: $event })"
+        >
+          <mat-option [value]="null">Por defecto de AutoGluon</mat-option>
+          @for (metric of evalMetrics; track metric) {
+            <mat-option [value]="metric">{{ metricLabel(metric) }}</mat-option>
+          }
+        </mat-select>
+        <mat-hint>
+          AutoGluon elige y combina los modelos que mejor puntúan en esta métrica.
+          @if (showsClassificationMetricHint) {
+            Algunas solo sirven para dos clases (AUC ROC, F1, precisión, recall).
+          }
+        </mat-hint>
+      </mat-form-field>
+
+      @if (usesHoldout && !isTimeSeries) {
+        <mat-form-field appearance="fill" class="config-field">
+          <mat-label>Datos reservados para test</mat-label>
+          <mat-select [value]="config.testSize" (valueChange)="update({ testSize: $event })">
+            @for (size of testSizeChoices; track size) {
+              <mat-option [value]="size">{{ percent(size) }} %</mat-option>
+            }
+          </mat-select>
+          <mat-hint>El modelo no ve estas filas; con ellas se calculan las métricas.</mat-hint>
+        </mat-form-field>
+      }
+
+      <mat-form-field appearance="fill" class="config-field config-field--small">
+        <mat-label>Semilla</mat-label>
+        <input
+          matInput
+          type="number"
+          min="0"
+          [ngModel]="config.seed"
+          (ngModelChange)="onSeedChange($event)"
+        />
+        <mat-hint>Misma semilla y configuración: misma partición y resultados repetibles.</mat-hint>
+      </mat-form-field>
+
+      @if (isTimeSeries) {
+        <mat-form-field appearance="fill" class="config-field config-field--small">
+          <mat-label>Pasos a predecir</mat-label>
+          <input
+            matInput
+            type="number"
+            min="1"
+            max="24"
+            placeholder="Automático"
+            [ngModel]="config.predictionLength"
+            (ngModelChange)="onPredictionLengthChange($event)"
+          />
+          <mat-hint>Vacío: una quinta parte de la serie más corta (máximo 24).</mat-hint>
+        </mat-form-field>
+      }
+    </div>
+
+    @if (!isTimeSeries) {
+      <fieldset class="families">
+        <legend>Familias de modelos que se prueban</legend>
+        <p class="field-help">
+          Quitar familias acelera el entrenamiento, pero AutoGluon tiene menos modelos para combinar.
+        </p>
+        <div class="family-grid">
+          @for (family of modelFamilies; track family) {
+            <mat-checkbox
+              [checked]="!isFamilyExcluded(family)"
+              (change)="toggleFamily(family, $event.checked)"
+            >
+              {{ familyLabels[family] }}
+            </mat-checkbox>
+          }
+        </div>
+      </fieldset>
+    }
+
+    @if (excludableColumns.length > 0) {
+      <mat-form-field appearance="fill" class="config-field config-field--wide">
+        <mat-label>Columnas que no se usan para predecir</mat-label>
+        <mat-select
+          multiple
+          [value]="config.excludedColumns"
+          (valueChange)="update({ excludedColumns: $event })"
+        >
+          @for (column of excludableColumns; track column) {
+            <mat-option [value]="column">{{ column }}</mat-option>
+          }
+        </mat-select>
+        <mat-hint>
+          Útil para identificadores o columnas que no estarán disponibles al predecir.
+        </mat-hint>
+      </mat-form-field>
+    }
+  </mat-expansion-panel>
+
+  @if (warnings.length > 0) {
+    <ul class="config-warnings" role="status">
+      @for (warning of warnings; track warning) {
+        <li><mat-icon aria-hidden="true">warning</mat-icon><span>{{ warning }}</span></li>
+      }
+    </ul>
+  }
+</section>

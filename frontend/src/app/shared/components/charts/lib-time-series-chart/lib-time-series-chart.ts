@@ -1,7 +1,11 @@
+import { timeSeriesDescription } from '../../../../core/utils/chart-descriptions';
 import { CommonModule } from '@angular/common';
-import { Component, Input, OnChanges } from '@angular/core';
+import { Component, inject, Input, OnChanges } from '@angular/core';
 import { ChartConfiguration, ChartOptions } from 'chart.js';
 import { BaseChartDirective } from 'ng2-charts';
+import { themeColor, withAlpha } from '../../../../core/theme/theme-colors';
+import { ThemeService } from '../../../../core/theme/theme.service';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
   // eslint-disable-next-line @angular-eslint/component-selector
@@ -50,6 +54,13 @@ export class LibTimeSeriesChart implements OnChanges {
     },
   };
 
+  constructor() {
+    // Redraw with the new colours when the user switches light / dark mode.
+    inject(ThemeService)
+      .changes.pipe(takeUntilDestroyed())
+      .subscribe(() => this.ngOnChanges());
+  }
+
   ngOnChanges(): void {
     if (this.timeSeriesData && this.timeSeriesData.actual.length > 0) {
       this._buildChart();
@@ -63,19 +74,28 @@ export class LibTimeSeriesChart implements OnChanges {
         {
           data: this.timeSeriesData.actual,
           label: 'Valor Real',
-          borderColor: '#3f51b5',
-          backgroundColor: 'rgba(63, 81, 181, 0.1)',
+          borderColor: themeColor('chart-1'),
+          backgroundColor: withAlpha(themeColor('chart-1'), 0.1),
           fill: true,
           borderWidth: 2,
         },
         {
           data: this.timeSeriesData.predicted,
           label: 'Predicción del Modelo',
-          borderColor: '#ff9800',
+          borderColor: themeColor('chart-2'),
           borderDash: [5, 5],
           fill: false,
         },
       ],
     };
+  }
+
+  /** Text alternative read by screen readers instead of the canvas. */
+  get description(): string {
+    return timeSeriesDescription(
+      this.timeSeriesData?.time ?? [],
+      this.timeSeriesData?.actual ?? [],
+      this.timeSeriesData?.predicted ?? [],
+    );
   }
 }

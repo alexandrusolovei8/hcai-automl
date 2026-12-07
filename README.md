@@ -26,7 +26,7 @@ CREATE DATABASE hcai_automl OWNER hcai;
 ```
 
 `\password` asks for the password interactively; use the one in your `.env` (`DATABASE_URL`). In pgAdmin, set it in
-the role's properties instead. Tables are created on the first backend start.
+the role's properties instead. Tables are created and migrated (Alembic) on every backend start.
 
 ### 2. Configuration
 
@@ -58,6 +58,11 @@ npm start
 ```
 
 Open `http://localhost:4200`.
+
+## Use it from an AI assistant (MCP)
+
+`mcp-server/` exposes your projects to MCP clients such as Claude Desktop (read-only by default). Create a token in
+**Inicio → Acceso para asistentes (MCP)** and follow [mcp-server/README.md](mcp-server/README.md).
 
 ## Working with Claude Code
 

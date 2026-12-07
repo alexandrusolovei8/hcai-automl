@@ -42,6 +42,7 @@ export class ProjectMapper {
     return {
       message: dto.message,
       projectId: dto.project_id,
+      experimentId: dto.experiment_id,
       status: dto.status,
     };
   }

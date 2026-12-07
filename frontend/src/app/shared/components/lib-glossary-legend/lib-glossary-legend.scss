@@ -99,7 +99,7 @@
 }
 
 .subtitle {
-  color: #555;
+  color: $color-muted-strong;
   margin: 0 0 12px;
 }
 
@@ -123,5 +123,5 @@ mat-expansion-panel-header {
 .definition {
   padding: 10px 5px;
   line-height: 1.5;
-  color: #444;
+  color: $text-color-info;
 }

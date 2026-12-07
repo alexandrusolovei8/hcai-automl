@@ -1,0 +1,103 @@
+@use '../../../../variables' as *;
+
+.shell {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.side-nav {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100vh;
+  padding: $spacing-m $spacing-s;
+  border-right: $border-width-thin solid $border-color;
+  background: $background-light;
+
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-xs;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: $spacing-s;
+  padding: $spacing-s $spacing-m;
+  border-radius: $border-radius-md;
+  color: $text-color-dark;
+  text-decoration: none;
+  font-weight: $fw-semi-bold;
+
+  &:hover {
+    background: $surface-table-hover;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $primary-color;
+    outline-offset: 2px;
+  }
+
+  &.is-active {
+    background: $surface-accent-soft;
+    color: $primary-color;
+  }
+}
+
+.theme-toggle {
+  width: 100%;
+  margin-top: $spacing-m;
+  border: none;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+.side-nav {
+  display: flex;
+  flex-direction: column;
+}
+
+.content {
+  min-width: 0;
+  outline: none;
+  padding: $spacing-px-24;
+}
+
+@media (max-width: 800px) {
+  .shell {
+    grid-template-columns: 1fr;
+  }
+
+  .side-nav {
+    position: static;
+    height: auto;
+    border-right: none;
+    border-bottom: $border-width-thin solid $border-color;
+
+    ul {
+      flex-direction: row;
+      overflow-x: auto;
+    }
+  }
+
+  .nav-link span {
+    white-space: nowrap;
+  }
+
+  .side-nav {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .theme-toggle {
+    width: auto;
+    margin-top: 0;
+  }
+}

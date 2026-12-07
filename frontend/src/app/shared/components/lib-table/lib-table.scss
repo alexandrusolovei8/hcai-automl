@@ -43,9 +43,9 @@
 
 .column-name {
   display: inline-block;
-  background-color: rgba($primary-color, 0.08);
+  background-color: color-mix(in srgb, $primary-color 8%, transparent);
   color: $primary-color;
-  border: $border-width-thin solid rgba($primary-color, 0.16);
+  border: $border-width-thin solid color-mix(in srgb, $primary-color 16%, transparent);
   padding: $spacing-s $spacing-m;
   border-radius: 999px;
   font-size: $fs-small;
@@ -69,7 +69,7 @@
 }
 
 ::ng-deep .mat-mdc-cell {
-  border-bottom: $border-width-thin solid rgba($border-color, 0.8);
+  border-bottom: $border-width-thin solid color-mix(in srgb, $border-color 80%, transparent);
   vertical-align: middle;
   padding-top: $spacing-s;
   padding-bottom: $spacing-s;
@@ -80,7 +80,7 @@
 }
 
 ::ng-deep .mat-mdc-row:hover {
-  background-color: rgba($primary-color, 0.03);
+  background-color: color-mix(in srgb, $primary-color 3%, transparent);
 }
 
 ::ng-deep .mat-column-description .mat-mdc-form-field,
@@ -102,12 +102,12 @@
 }
 
 ::ng-deep .mat-column-info button {
-  background-color: rgba($primary-color, 0.08);
+  background-color: color-mix(in srgb, $primary-color 8%, transparent);
   border-radius: 50%;
 }
 
 ::ng-deep .mat-column-info button:hover {
-  background-color: rgba($primary-color, 0.14);
+  background-color: color-mix(in srgb, $primary-color 14%, transparent);
 }
 
 @media (max-width: 1024px) {

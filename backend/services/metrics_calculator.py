@@ -14,9 +14,13 @@ from sklearn.metrics import (
     r2_score,
 )
 
+from services.errors import UserFacingError
+
 FEATURE_IMPORTANCE_SUBSAMPLE_SIZE = 1000
 FEATURE_IMPORTANCE_SHUFFLE_SETS = 1
 FEATURE_IMPORTANCE_TIME_LIMIT_SECONDS = 60
+# Number of evenly spaced FPR values the stored ROC curve is resampled onto.
+ROC_GRID_POINTS = 101
 
 
 # Traductor que convierte valores de pandas y numpy a tipos compatibles con JSON.
@@ -62,7 +66,10 @@ def _finite_pairs(y_true, y_pred):
     ]
 
     if numeric_aligned.empty:
-        raise ValueError("No hay valores numéricos válidos para calcular métricas.")
+        raise UserFacingError(
+            "La columna objetivo del conjunto de test no tiene valores numéricos "
+            "válidos para calcular métricas. Revisa que no esté vacía."
+        )
 
     return numeric_aligned["actual"], numeric_aligned["predicted"]
 
@@ -84,7 +91,39 @@ def _safe_mape(y_true, y_pred):
     )
 
 
-def calculate_and_store_timeseries_metrics(predictor, test_data, model_dir_str):
+def _resample_roc_curve(fpr, tpr, grid_points: int = ROC_GRID_POINTS) -> dict:
+    """Resample a ROC curve onto a fixed FPR grid without losing its shape.
+
+    Taking every n-th point (the old ``fpr[::step]``) could drop the vertical
+    segment at FPR = 0 and the final (1, 1) point. Instead TPR is interpolated on
+    ``grid_points`` evenly spaced FPR values from 0 to 1. ``np.interp`` returns the
+    highest TPR when several points share an FPR, so an extra (0, 0) point is
+    prepended to keep the curve starting at the origin and rising vertically.
+    A fixed grid also lets curves from different models be overlaid later.
+    """
+    fpr_grid = np.linspace(0.0, 1.0, grid_points)
+    tpr_grid = np.interp(fpr_grid, fpr, tpr)
+    tpr_grid[-1] = 1.0
+
+    return {
+        "fpr": [0.0] + fpr_grid.tolist(),
+        "tpr": [0.0] + tpr_grid.tolist(),
+    }
+
+
+def _evaluation_info(evaluation: dict | None, rows: int) -> dict:
+    """Which data the metrics were computed on, shown to the user next to them.
+
+    ``evaluation`` comes from training and says where the test set came from
+    (``source``: holdout, test_file, openml or last_steps) plus its size relative
+    to the training data; ``rows`` is how many rows the metrics actually used.
+    """
+    return {**(evaluation or {}), "split": "test", "rows": int(rows)}
+
+
+def calculate_and_store_timeseries_metrics(
+    predictor, test_data, model_dir_str, evaluation: dict | None = None
+):
     prediction_length = predictor.prediction_length
 
     past_data = test_data.slice_by_timestep(None, -prediction_length)
@@ -127,7 +166,10 @@ def calculate_and_store_timeseries_metrics(predictor, test_data, model_dir_str):
     ]
 
     if aligned.empty:
-        raise ValueError("No hay predicciones alineadas para calcular métricas.")
+        raise UserFacingError(
+            "No se pudieron comparar las predicciones con los valores reales de la "
+            "serie. Revisa que las fechas del conjunto de test sean regulares."
+        )
 
     y_true = aligned["target"].to_numpy()
     y_pred = aligned["predicted"].to_numpy()
@@ -139,6 +181,14 @@ def calculate_and_store_timeseries_metrics(predictor, test_data, model_dir_str):
         "mae": float(mean_absolute_error(y_true, y_pred)),
         "mape": _safe_mape(y_true, y_pred),
         "rmse": float(np.sqrt(mean_squared_error(y_true, y_pred))),
+        "evaluation": _evaluation_info(
+            {
+                "source": "last_steps",
+                "prediction_length": prediction_length,
+                **(evaluation or {}),
+            },
+            len(aligned),
+        ),
         "time_series_data": {
             "time": sample_df["timestamp"].astype(str).tolist(),
             "actual": sample_df["target"].tolist(),
@@ -150,18 +200,24 @@ def calculate_and_store_timeseries_metrics(predictor, test_data, model_dir_str):
 
 
 def calculate_and_store_tabular_metrics(
-    predictor, test_data, target_col, problem_type, model_dir_str
+    predictor,
+    test_data,
+    target_col,
+    problem_type,
+    model_dir_str,
+    evaluation: dict | None = None,
 ):
     if target_col not in test_data.columns:
-        raise ValueError(
-            f"El conjunto de test no contiene la columna objetivo: {target_col}"
+        raise UserFacingError(
+            f"El conjunto de test no contiene la columna objetivo '{target_col}'. "
+            "Sube un archivo de test con las mismas columnas que el de entrenamiento."
         )
 
     y_true = test_data[target_col]
     features = test_data.drop(columns=[target_col])
     y_pred = predictor.predict(features)
 
-    metrics_dict = {}
+    metrics_dict = {"evaluation": _evaluation_info(evaluation, len(y_true))}
 
     if problem_type in ["binary", "multiclass"]:
         class_names = list(predictor.class_labels)
@@ -187,16 +243,14 @@ def calculate_and_store_tabular_metrics(
                     raise ValueError("La curva ROC contiene valores no finitos.")
 
                 metrics_dict["roc_auc"] = float(auc(fpr, tpr))
-                metrics_dict["roc_curve"] = {
-                    "fpr": fpr[:: max(1, len(fpr) // 50)].tolist(),
-                    "tpr": tpr[:: max(1, len(tpr) // 50)].tolist(),
-                }
+                metrics_dict["roc_curve"] = _resample_roc_curve(fpr, tpr)
 
             except Exception as e:
                 print(f"Aviso: No se pudo generar curva ROC: {e}")
 
     elif problem_type == "regression":
         y_true_clean, y_pred_clean = _finite_pairs(y_true, y_pred)
+        metrics_dict["evaluation"] = _evaluation_info(evaluation, len(y_true_clean))
 
         metrics_dict["rmse"] = float(
             np.sqrt(mean_squared_error(y_true_clean, y_pred_clean))

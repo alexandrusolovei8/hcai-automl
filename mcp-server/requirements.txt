@@ -1,0 +1,4 @@
+# Exact versions (reproducible installs). mcp 2.3.0: the official Python SDK,
+# MCPServer API. httpx 0.29.0: same version the backend tests use.
+mcp==2.3.0
+httpx==0.29.0

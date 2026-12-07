@@ -1,0 +1,68 @@
+@use '../../../../variables' as *;
+
+.steps ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-s;
+  margin: 0 0 $spacing-m;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  display: flex;
+  flex: 1 1 140px;
+  align-items: center;
+  gap: $spacing-s;
+  padding: $spacing-xs $spacing-s;
+  border-bottom: 3px solid $border-color;
+  color: $text-color-muted;
+}
+
+.bubble {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: $border-color;
+  color: $text-color-dark;
+  font-weight: $fw-semi-bold;
+
+  mat-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.step.is-done {
+  border-color: $color-success;
+  color: $text-color-dark;
+
+  .bubble {
+    background: $color-success;
+    color: $text-color-inverse;
+  }
+}
+
+.step.is-current {
+  border-color: $primary-color;
+  color: $primary-color;
+  font-weight: $fw-semi-bold;
+
+  .bubble {
+    background: $primary-color;
+    color: $text-color-inverse;
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

@@ -1,3 +1,4 @@
+import { shapDescription } from '../../../../core/utils/chart-descriptions';
 import { CommonModule } from '@angular/common';
 import { Component, OnInit, inject } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
@@ -5,6 +6,7 @@ import { MatDialogModule, MatDialogRef, MAT_DIALOG_DATA } from '@angular/materia
 import { ChartConfiguration, ChartOptions } from 'chart.js';
 import { BaseChartDirective } from 'ng2-charts';
 import { ShapData, ShapExplanation } from '../../../../core/interfaces/prediction.interface';
+import { themeColor } from '../../../../core/theme/theme-colors';
 
 @Component({
   // eslint-disable-next-line @angular-eslint/component-selector
@@ -31,7 +33,10 @@ export class LibShapDialog implements OnInit {
     scales: {
       x: {
         title: { display: true, text: 'Impacto en la predicción (SHAP Value)' },
-        grid: { color: (ctx) => (ctx.tick.value === 0 ? '#000' : '#e5e7eb') },
+        grid: {
+          color: (ctx) =>
+            ctx.tick.value === 0 ? themeColor('chart-axis') : themeColor('chart-grid'),
+        },
       },
     },
   };
@@ -60,7 +65,9 @@ export class LibShapDialog implements OnInit {
 
     const dataValues = this.data.explanations.map((e: ShapExplanation) => e.contribution);
 
-    const backgroundColors = dataValues.map((value: number) => (value > 0 ? '#ff0051' : '#008bfb'));
+    const up = themeColor('chart-positive');
+    const down = themeColor('chart-negative');
+    const backgroundColors = dataValues.map((value: number) => (value > 0 ? up : down));
 
     this.chartData = {
       labels: labels,
@@ -77,5 +84,10 @@ export class LibShapDialog implements OnInit {
 
   cerrar(): void {
     this.dialogRef.close();
+  }
+
+  /** Text alternative read by screen readers instead of the canvas. */
+  get description(): string {
+    return shapDescription(this.data?.explanations ?? []);
   }
 }

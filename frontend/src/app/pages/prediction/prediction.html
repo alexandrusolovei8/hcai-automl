@@ -1,4 +1,4 @@
-<main class="page-container">
+<div class="page-container">
   <lib-page-header
     title="Bienvenido/a tus modelos: Predicciones"
     subtitle="En esta pantalla podrás ver el resultado de tus predicciones y te ayudaremos a comprender el resultado."
@@ -26,9 +26,9 @@
           title="Mejor modelo"
           [message]="bestModelName"
           icon="star"
-          accentColor="#f1c40f"
-          backgroundColor="#fff8e1"
-          textColor="#3f2d00"
+          accentColor="var(--hc-warning-text)"
+          backgroundColor="var(--hc-warning-bg)"
+          textColor="var(--hc-warning-text)"
         ></lib-info-card>
       }
     </div>
@@ -99,7 +99,7 @@
       >
         <span class="model-metrics-title">
           <mat-icon>analytics</mat-icon>
-          Metricas del modelo
+          Métricas del modelo
         </span>
         <span class="model-metrics-state">
           {{ isMetricsExpanded ? 'Ocultar' : 'Mostrar' }}
@@ -109,11 +109,20 @@
       @if (isMetricsExpanded) {
         <div class="model-metrics-content">
           @if (isLoading) {
-            <p class="model-metrics-message">Cargando metricas...</p>
+            <p class="model-metrics-message">Cargando métricas…</p>
           }
 
           @if (errorMessage) {
             <p class="model-metrics-error">{{ errorMessage }}</p>
+          }
+
+          @if (activeExperiment) {
+            <lib-model-card
+              [experiment]="activeExperiment"
+              [projectName]="selectedModel.name"
+              [openmlTaskId]="selectedOpenmlTaskId"
+              [isExpertUser]="isExpertUser"
+            ></lib-model-card>
           }
 
           @if (metricsData || isLoading) {
@@ -128,9 +137,18 @@
         </div>
       }
     </section>
+
+    @if (selectedProjectId) {
+      <section class="model-experiments-panel">
+        <lib-experiments-list
+          [projectId]="selectedProjectId"
+          (activeChanged)="onActiveExperimentChanged()"
+        ></lib-experiments-list>
+      </section>
+    }
   }
 
   @if (!isExpertUser) {
     <lib-glossary-legend></lib-glossary-legend>
   }
-</main>
+</div>

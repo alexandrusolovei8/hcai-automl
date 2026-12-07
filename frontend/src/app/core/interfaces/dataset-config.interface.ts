@@ -1,4 +1,5 @@
 import { ColumnDefinition } from './column-def.interface';
+import { TrainingProgress, TrainingProgressDTO } from './experiment.interface';
 
 export type DatasetSourceType = 'file' | 'openml' | 'two_files';
 
@@ -49,13 +50,17 @@ export interface ProjectConfigResponseDTO {
 export interface TrainingStartResponseDTO {
   message: string;
   project_id: number;
+  experiment_id: number;
   status: string;
 }
 
 export interface TrainingStatusResponseDTO {
   project_id: number;
+  experiment_id?: number | null;
   status: string;
   problem_type?: string | null;
+  error_message?: string | null;
+  progress?: TrainingProgressDTO | null;
 }
 
 export interface DatasetConfigAnalysis {
@@ -97,11 +102,15 @@ export interface SaveConfigResult {
 export interface TrainingResult {
   message: string;
   projectId: number;
+  experimentId: number;
   status: string;
 }
 
 export interface TrainingStatus {
   projectId: number;
+  experimentId: number | null;
   status: string;
   problemType: string | null;
+  errorMessage: string | null;
+  progress: TrainingProgress | null;
 }

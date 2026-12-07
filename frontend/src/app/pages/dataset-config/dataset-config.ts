@@ -3,13 +3,31 @@ import { AuthService } from '../../core/services/auth/auth.service';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
+import { MatDialog } from '@angular/material/dialog';
 import { DatasetConfigService } from '../../core/services/dataset-config/dataset-config.service';
 import { MetricsService } from '../../core/services/prediction/metrics.service';
 import { DatasetConfigDirective } from './dataset-config.directive';
 import { ColumnDefinition } from '../../core/interfaces/column-def.interface';
 import { NotificationService } from '../../core/services/notification.service';
+import { apiErrorMessage } from '../../core/utils/api-error';
+import { ExperimentsService } from '../../core/services/experiments/experiments.service';
+import { DataQualityService } from '../../core/services/data-quality/data-quality.service';
+import { DataQualityReport } from '../../core/interfaces/data-quality.interface';
+import { LibDataQuality } from '../../shared/components/lib-data-quality/lib-data-quality';
+import { LibGroupAnalysis } from '../../shared/components/lib-group-analysis/lib-group-analysis';
+import { DEFAULT_TRAINING_CONFIG } from '../../core/services/experiments/experiment.mapper';
+import {
+  TrainingConfig,
+  TrainingOptions,
+  TrainingProgress,
+} from '../../core/interfaces/experiment.interface';
+import {
+  trainingProgressPercent,
+  trainingProgressText,
+} from '../../core/utils/training-config';
 import {
   catchError,
+  filter,
   finalize,
   forkJoin,
   of,
@@ -33,7 +51,13 @@ import { LibDatasetSourceCard } from './components/lib-dataset-source-card/lib-d
 import { LibDatasetColumnsStep } from './components/lib-dataset-columns-step/lib-dataset-columns-step';
 import { LibDatasetMetadataCard } from './components/lib-dataset-metadata-card/lib-dataset-metadata-card';
 import { LibStepActions } from './components/lib-step-actions/lib-step-actions';
+import { LibStepIndicator } from '../../shared/components/lib-step-indicator/lib-step-indicator';
 import { LibPredictionMetrics } from '../prediction/components/lib-prediction-metrics/lib-prediction-metrics';
+import { LibTrainingConfig } from './components/lib-training-config/lib-training-config';
+import { LibExperimentsList } from '../../shared/components/lib-experiments-list/lib-experiments-list';
+import { confirmAction } from '../../shared/components/lib-confirm-dialog/lib-confirm-dialog';
+import { LibModelCard } from '../../shared/components/lib-model-card/lib-model-card';
+import { ExperimentDetail } from '../../core/interfaces/experiment.interface';
 
 @Component({
   selector: 'app-dataset-config',
@@ -48,7 +72,13 @@ import { LibPredictionMetrics } from '../prediction/components/lib-prediction-me
     LibDatasetColumnsStep,
     LibDatasetMetadataCard,
     LibStepActions,
+    LibStepIndicator,
+    LibDataQuality,
+    LibGroupAnalysis,
     LibPredictionMetrics,
+    LibTrainingConfig,
+    LibExperimentsList,
+    LibModelCard,
   ],
   templateUrl: './dataset-config.html',
   styleUrl: './dataset-config.scss',
@@ -60,6 +90,10 @@ export class DatasetConfig extends DatasetConfigDirective implements OnInit, OnD
   private _datasetConfigService = inject(DatasetConfigService);
   private _metricsService = inject(MetricsService);
   private _notificationService = inject(NotificationService);
+  private _experimentsService = inject(ExperimentsService);
+  private _dataQualityService = inject(DataQualityService);
+  private _dataQuality$ = new Subject<void>();
+  private _dialog = inject(MatDialog);
   private _cdr = inject(ChangeDetectorRef);
   private _destroy$ = new Subject<void>();
 
@@ -75,11 +109,16 @@ export class DatasetConfig extends DatasetConfigDirective implements OnInit, OnD
   datasetPath = '';
   testDatasetPath: string | null = null;
   datasetDescription: string | null = null;
+  openmlDescribedColumns = 0;
   detectedColumns: ColumnDefinition[] = [];
   selectedTarget: ColumnDefinition | null = null;
   selectedTimeColumn: ColumnDefinition | null = null;
   selectedIdColumns: ColumnDefinition[] = [];
   currentStep = 1;
+  readonly trainingSteps = ['Datos', 'Columnas', 'Configuración', 'Resultados'];
+  dataQualityReport: DataQualityReport | null = null;
+  isLoadingDataQuality = false;
+  dataQualityError = false;
   isSaving = false;
   trainingProjectId: number | null = null;
   trainingStatus: string | null = null;
@@ -88,6 +127,14 @@ export class DatasetConfig extends DatasetConfigDirective implements OnInit, OnD
   metricsData: MetricsResponse | null = null;
   featureImportanceData: Record<string, number> | null = null;
   isLoadingTrainingResults = false;
+  trainingConfig: TrainingConfig = { ...DEFAULT_TRAINING_CONFIG };
+  trainingOptions: TrainingOptions | null = null;
+  trainingExperimentId: number | null = null;
+  trainingProgress: TrainingProgress | null = null;
+  isRetrainFormOpen = false;
+  isStartingRetrain = false;
+  experimentsRefreshKey = 0;
+  activeExperiment: ExperimentDetail | null = null;
 
   get isTimeSeries(): boolean {
     return this.problemType === 'time_series';
@@ -106,12 +153,43 @@ export class DatasetConfig extends DatasetConfigDirective implements OnInit, OnD
     return this.trainingStatus === 'pending' || this.trainingStatus === 'training';
   }
 
+  get trainingProgressPercent(): number | null {
+    return trainingProgressPercent(this.trainingProgress);
+  }
+
+  get trainingProgressText(): string {
+    return trainingProgressText(this.trainingProgress);
+  }
+
+  get isCancelRequested(): boolean {
+    return !!this.trainingProgress?.cancelRequested;
+  }
+
+  /** False when the test set comes from a second file or from OpenML. */
+  get usesHoldout(): boolean {
+    return this.datasetSource === 'file';
+  }
+
+  get defaultTimeLimit(): number | null {
+    if (!this.trainingOptions) return null;
+    return this.isTimeSeries
+      ? this.trainingOptions.defaultTimeLimit.timeSeries
+      : this.trainingOptions.defaultTimeLimit.tabular;
+  }
+
+  /** Problem type for the config form: the trained type once known. */
+  get configProblemType(): string {
+    return this.trainingProblemType ?? this.problemType;
+  }
+
   get trainingStatusTitle(): string {
     switch (this.trainingStatus) {
       case 'ready':
         return 'Entrenamiento finalizado';
       case 'failed':
         return 'El entrenamiento no se pudo completar';
+      case 'cancelled':
+        return 'Entrenamiento cancelado';
       case 'training':
         return 'Entrenando el modelo';
       default:
@@ -121,18 +199,65 @@ export class DatasetConfig extends DatasetConfigDirective implements OnInit, OnD
 
   get trainingStatusDescription(): string {
     if (this.trainingStatus === 'ready') {
-      return 'Estas metricas y graficas se han generado con los datos de entrenamiento y validacion del dataset configurado.';
+      return 'Estas métricas y gráficas se calculan con datos que el modelo no vio durante el entrenamiento.';
     }
 
     if (this.trainingStatus === 'failed') {
-      return 'Revisa la configuracion del dataset y vuelve a intentarlo.';
+      return 'Revisa la configuración y vuelve a intentarlo.';
     }
 
-    return 'El proceso puede tardar varios minutos. Mantente en esta pantalla para ver los resultados cuando el modelo este listo.';
+    if (this.trainingStatus === 'cancelled') {
+      return 'No se ha guardado ningún modelo de este intento. Puedes lanzar otro con la configuración que quieras.';
+    }
+
+    return 'El proceso puede tardar varios minutos. Puedes quedarte en esta pantalla para ver los resultados cuando el modelo esté listo.';
   }
 
   ngOnInit(): void {
     this.userName = localStorage.getItem('userName');
+    this._experimentsService
+      .getTrainingOptions()
+      .pipe(
+        catchError(() => of(null)),
+        takeUntil(this._destroy$),
+      )
+      .subscribe((options) => {
+        this.trainingOptions = options;
+        this._refreshViewAfterCurrentCheck();
+      });
+
+    // Re-check the data when the roles change; a newer request cancels the older one.
+    this._dataQuality$
+      .pipe(
+        switchMap(() => {
+          this.isLoadingDataQuality = true;
+          this.dataQualityError = false;
+          return this._dataQualityService
+            .check({
+              filePath: this.isOpenML ? null : this.datasetPath || null,
+              openmlTaskId: this.isOpenML ? Number(this.openmlTaskId) : null,
+              target: this.selectedTarget?.columnName ?? null,
+              problemType: this.problemType,
+              skipColumns: [
+                ...(this.selectedTimeColumn ? [this.selectedTimeColumn.columnName] : []),
+                ...this.selectedIdColumns.map((c) => c.columnName),
+                ...this.trainingConfig.excludedColumns,
+              ],
+            })
+            .pipe(catchError(() => of(null)));
+        }),
+        takeUntil(this._destroy$),
+      )
+      .subscribe((report) => {
+        this.isLoadingDataQuality = false;
+        this.dataQualityError = report === null;
+        this.dataQualityReport = report;
+        this._refreshViewAfterCurrentCheck();
+      });
+  }
+
+  onTrainingConfigChange(config: TrainingConfig): void {
+    this.trainingConfig = config;
   }
 
   ngOnDestroy(): void {
@@ -193,6 +318,7 @@ export class DatasetConfig extends DatasetConfigDirective implements OnInit, OnD
       },
       error: (error) => {
         console.error('Error al enviar el dataset:', error);
+        this._notifyError(error, 'No se pudo subir el dataset.');
       },
     });
   }
@@ -213,6 +339,9 @@ export class DatasetConfig extends DatasetConfigDirective implements OnInit, OnD
           descriptionByName,
           response.labelColumn,
         );
+        this.openmlDescribedColumns = this.detectedColumns.filter(
+          (col) => col.userDescription.trim() !== '',
+        ).length;
         this.selectedTarget = this.detectedColumns.find((col) => col.isTarget) || null;
         this._clearTimeSeriesSelection();
         this._updateDisplayedColumns();
@@ -220,20 +349,24 @@ export class DatasetConfig extends DatasetConfigDirective implements OnInit, OnD
       },
       error: (error) => {
         console.error('Error al leer OpenML:', error);
+        this._notifyError(error, 'No se pudo leer la tarea de OpenML.');
       },
     });
   }
 
   onTargetChanged(column: ColumnDefinition) {
     this.selectedTarget = column;
+    this._dataQuality$.next();
   }
 
   onTimeColumnChanged(column: ColumnDefinition | null) {
     this.selectedTimeColumn = column;
+    this._dataQuality$.next();
   }
 
   onIdColumnChanged(columns: ColumnDefinition[] | null) {
     this.selectedIdColumns = columns || [];
+    this._dataQuality$.next();
   }
 
   get canProceedFromStep2(): boolean {
@@ -267,7 +400,10 @@ export class DatasetConfig extends DatasetConfigDirective implements OnInit, OnD
             'Genial',
             3000,
           );
-          return this._datasetConfigService.startTraining(response.projectId);
+          return this._datasetConfigService.startTraining(
+            response.projectId,
+            this.trainingConfig,
+          );
         }),
         finalize(() => {
           this.isSaving = false;
@@ -281,26 +417,137 @@ export class DatasetConfig extends DatasetConfigDirective implements OnInit, OnD
             'Genial',
             3000,
           );
-          this.trainingProjectId = trainingResult.projectId;
-          this.trainingStatus = trainingResult.status;
           this.trainingProblemType = this._normalizeProblemType(this.problemType);
           this.currentStep = 4;
-          this._pollTrainingStatus(trainingResult.projectId);
-          this._refreshViewAfterCurrentCheck();
+          this._followTraining(trainingResult.projectId, trainingResult.experimentId);
         },
         error: (err) => {
           console.error('Error:', err);
-          this._notificationService.showNotification(
-            'Error al procesar la configuración o el entrenamiento',
-            'Cerrar',
-            3000,
-          );
+          this._notifyError(err, 'Error al procesar la configuración o el entrenamiento');
         },
       });
   }
 
   resetForNewDataset(): void {
     this._resetFormState();
+  }
+
+  cancelTraining(): void {
+    const projectId = this.trainingProjectId;
+    const experimentId = this.trainingExperimentId;
+    if (!projectId || !experimentId) return;
+
+    confirmAction(this._dialog, {
+      title: '¿Cancelar el entrenamiento?',
+      message:
+        this.isTimeSeries
+          ? 'Las series temporales se detienen al terminar la fase en curso. No se guardará ningún modelo de este intento.'
+          : 'Se detiene antes del siguiente modelo y no se guarda ningún modelo de este intento. Los experimentos anteriores no cambian.',
+      confirmLabel: 'Cancelar entrenamiento',
+      cancelLabel: 'Seguir entrenando',
+      destructive: true,
+    })
+      .pipe(
+        filter((confirmed) => confirmed === true),
+        switchMap(() => this._experimentsService.cancel(projectId, experimentId)),
+      )
+      .subscribe({
+        next: () => {
+          if (this.trainingProgress) {
+            this.trainingProgress = { ...this.trainingProgress, cancelRequested: true };
+          }
+          this._refreshViewAfterCurrentCheck();
+        },
+        error: (error) => this._notifyError(error, 'No se pudo cancelar el entrenamiento.'),
+      });
+  }
+
+  openRetrainForm(): void {
+    confirmAction(this._dialog, {
+      title: '¿Entrenar otra vez?',
+      message:
+        'Se crea un experimento nuevo con la configuración que elijas. El modelo actual se conserva y sigue usándose para predecir hasta que el nuevo termine bien; después puedes elegir cuál usar.',
+      confirmLabel: 'Elegir configuración',
+    })
+      .pipe(filter((confirmed) => confirmed === true))
+      .subscribe(() => {
+        this.isRetrainFormOpen = true;
+        this._refreshViewAfterCurrentCheck();
+      });
+  }
+
+  /** Another experiment now answers predictions: show its metrics. */
+  onActiveExperimentChanged(): void {
+    if (this.trainingProjectId) {
+      this._loadTrainingResults(this.trainingProjectId);
+    }
+  }
+
+  /** From the data check: leave a column out of training (step 3 shows it excluded). */
+  excludeFromTraining(column: string): void {
+    this.trainingConfig = {
+      ...this.trainingConfig,
+      excludedColumns: [...new Set([...this.trainingConfig.excludedColumns, column])],
+    };
+    this._notificationService.showNotification(
+      `«${column}» no se usará para entrenar. Puedes cambiarlo en el paso de configuración.`,
+      'Cerrar',
+      4000,
+    );
+    this._dataQuality$.next();
+  }
+
+  /** Mitigation: same configuration as the active run, without one more column. */
+  retrainWithout(column: string): void {
+    const base = this.activeExperiment?.config ?? this.trainingConfig;
+    this.trainingConfig = {
+      ...base,
+      excludedColumns: [...new Set([...base.excludedColumns, column])],
+    };
+    this.isRetrainFormOpen = true;
+    this._notificationService.showNotification(
+      `Configuración preparada sin «${column}». Revísala y pulsa Entrenar.`,
+      'Cerrar',
+      5000,
+    );
+    this._refreshViewAfterCurrentCheck();
+  }
+
+  closeRetrainForm(): void {
+    this.isRetrainFormOpen = false;
+  }
+
+  startRetrain(): void {
+    const projectId = this.trainingProjectId;
+    if (!projectId) return;
+    this.isStartingRetrain = true;
+    this._datasetConfigService
+      .startTraining(projectId, this.trainingConfig)
+      .pipe(
+        finalize(() => {
+          this.isStartingRetrain = false;
+          this._refreshViewAfterCurrentCheck();
+        }),
+      )
+      .subscribe({
+        next: (result) => {
+          this.isRetrainFormOpen = false;
+          this.metricsData = null;
+          this.featureImportanceData = null;
+          this.trainingErrorMessage = null;
+          this._followTraining(result.projectId, result.experimentId);
+        },
+        error: (error) => this._notifyError(error, 'No se pudo iniciar el entrenamiento.'),
+      });
+  }
+
+  private _followTraining(projectId: number, experimentId: number): void {
+    this.trainingProjectId = projectId;
+    this.trainingExperimentId = experimentId;
+    this.trainingStatus = 'pending';
+    this.trainingProgress = null;
+    this._pollTrainingStatus(projectId);
+    this._refreshViewAfterCurrentCheck();
   }
 
   private _resetFormState(): void {
@@ -327,6 +574,11 @@ export class DatasetConfig extends DatasetConfigDirective implements OnInit, OnD
     this.metricsData = null;
     this.featureImportanceData = null;
     this.isLoadingTrainingResults = false;
+    this.trainingConfig = { ...DEFAULT_TRAINING_CONFIG };
+    this.trainingExperimentId = null;
+    this.trainingProgress = null;
+    this.isRetrainFormOpen = false;
+    this.activeExperiment = null;
     this._updateDisplayedColumns();
     this._refreshViewAfterCurrentCheck();
   }
@@ -352,6 +604,12 @@ export class DatasetConfig extends DatasetConfigDirective implements OnInit, OnD
   private _handleTrainingStatus(status: TrainingStatus): void {
     this.trainingStatus = status.status;
     this.trainingProjectId = status.projectId;
+    this.trainingExperimentId = status.experimentId ?? this.trainingExperimentId;
+    this.trainingProgress = status.progress;
+
+    if (!this._isTrainingPending(status.status)) {
+      this.experimentsRefreshKey++;
+    }
 
     if (status.problemType) {
       this.trainingProblemType = this._normalizeProblemType(status.problemType);
@@ -364,7 +622,8 @@ export class DatasetConfig extends DatasetConfigDirective implements OnInit, OnD
 
     if (status.status === 'failed') {
       this.trainingErrorMessage =
-        'El entrenamiento ha fallado. Comprueba los datos y la configuracion.';
+        status.errorMessage ??
+        'El entrenamiento ha fallado. Comprueba los datos y la configuración.';
     }
 
     this._refreshViewAfterCurrentCheck();
@@ -380,10 +639,14 @@ export class DatasetConfig extends DatasetConfigDirective implements OnInit, OnD
       importance: this._metricsService
         .getFeatureImportance(projectId)
         .pipe(catchError(() => of({} as Record<string, number>))),
+      experiment: this._experimentsService
+        .getActive(projectId)
+        .pipe(catchError(() => of(null))),
     })
       .pipe(takeUntil(this._destroy$))
       .subscribe({
-        next: ({ metrics, importance }) => {
+        next: ({ metrics, importance, experiment }) => {
+          this.activeExperiment = experiment;
           this.metricsData = metrics;
           this.featureImportanceData =
             importance && Object.keys(importance).length > 0 ? importance : null;
@@ -440,12 +703,25 @@ export class DatasetConfig extends DatasetConfigDirective implements OnInit, OnD
       },
       error: (error) => {
         console.error('Error al enviar el dataset de test:', error);
+        this._notifyError(error, 'No se pudo subir el dataset de test.');
       },
     });
   }
 
+  private _notifyError(error: unknown, fallback: string): void {
+    this._notificationService.showNotification(apiErrorMessage(error, fallback), 'Cerrar', 5000);
+  }
+
   private _goToSecondStep(): void {
     this.currentStep = 2;
+    // Exclusions only make sense for the columns of the dataset just loaded.
+    const names = new Set(this.detectedColumns.map((c) => c.columnName));
+    this.trainingConfig = {
+      ...this.trainingConfig,
+      excludedColumns: this.trainingConfig.excludedColumns.filter((c) => names.has(c)),
+    };
+    this.dataQualityReport = null;
+    this._dataQuality$.next();
     this._refreshViewAfterCurrentCheck();
   }
 

@@ -1,7 +1,11 @@
+import { errorHistogramDescription } from '../../../../core/utils/chart-descriptions';
 import { CommonModule } from '@angular/common';
-import { Component, Input, OnChanges } from '@angular/core';
+import { Component, inject, Input, OnChanges } from '@angular/core';
 import { ChartData, ChartOptions } from 'chart.js';
 import { BaseChartDirective } from 'ng2-charts';
+import { themeColor, withAlpha } from '../../../../core/theme/theme-colors';
+import { ThemeService } from '../../../../core/theme/theme.service';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
   // eslint-disable-next-line @angular-eslint/component-selector
@@ -24,6 +28,13 @@ export class LibErrorHistogram implements OnChanges {
     },
     plugins: { legend: { display: false } },
   };
+
+  constructor() {
+    // Redraw with the new colours when the user switches light / dark mode.
+    inject(ThemeService)
+      .changes.pipe(takeUntilDestroyed())
+      .subscribe(() => this.ngOnChanges());
+  }
 
   ngOnChanges(): void {
     if (this.errors && this.errors.length > 0) {
@@ -62,15 +73,20 @@ export class LibErrorHistogram implements OnChanges {
           backgroundColor: binsCounts.map((_, index) => {
             const start = minError + index * binWidth;
             const end = start + binWidth;
-            if (start <= 0 && end >= 0) return '#4CAF50';
-            return 'rgba(63, 81, 181, 0.7)';
+            if (start <= 0 && end >= 0) return themeColor('color-success');
+            return withAlpha(themeColor('chart-1'), 0.7);
           }),
-          borderColor: '#3f51b5',
+          borderColor: themeColor('chart-1'),
           borderWidth: 1,
           barPercentage: 1,
           categoryPercentage: 1,
         },
       ],
     };
+  }
+
+  /** Text alternative read by screen readers instead of the canvas. */
+  get description(): string {
+    return errorHistogramDescription(this.errors ?? []);
   }
 }

@@ -1,114 +1,317 @@
 import io
-from fastapi import APIRouter, Depends, HTTPException, BackgroundTasks, UploadFile, File
+import logging
+
+from fastapi import (
+    APIRouter,
+    BackgroundTasks,
+    Body,
+    Depends,
+    File,
+    HTTPException,
+    UploadFile,
+)
 from fastapi.responses import StreamingResponse
 from sqlalchemy.orm import Session
+
+import db.models as models
 from db.database import get_db
-from db.models import ProjectContext
-from db.models import User
-from services.dataset_training import run_autogluon_training
+from db.models import ProjectContext, User
+from schemas import (
+    ColumnUploadResponse,
+    ExperimentDetail,
+    ExperimentStatus,
+    ExperimentSummary,
+    OpenMLColumnsResponse,
+    ProjectConfigurationResponse,
+    ProjectCreate,
+    ProjectOverview,
+    ProjectStatus,
+    TrainingConfig,
+    TrainingStartResponse,
+    TrainingStatusResponse,
+)
+from schemas.data_quality import DataQualityReport, DataQualityRequest, GroupAnalysis
+from services import experiments as experiment_service
 from services.auth_utils import get_current_user
+from services.automl import (
+    EVAL_METRICS,
+    TABULAR_TIME_LIMIT,
+    TIME_SERIES_PRESETS,
+    TIME_SERIES_TIME_LIMIT,
+)
+from services.data_quality import profile_dataset
 from services.dataset_loader import (
     get_openml_columns,
     load_dataframe_by_type,
     load_from_openml,
 )
-from schemas import (
-    ProjectConfigurationResponse,
-    ProjectCreate,
-    TrainingStartResponse,
-    TrainingStatusResponse,
-    ColumnUploadResponse,
-    OpenMLColumnsResponse,
-    ProjectStatus,
-)
-import db.models as models
-import uuid
-import os
-from pathlib import Path
+from services.dataset_training import run_experiment_training
+from services.project_access import get_owned_project
+from services.uploads import resolve_user_dataset, save_upload, user_datasets_dir
+
+logger = logging.getLogger(__name__)
 
 project_router = APIRouter()
 
-# Defino la carpeta donde se guardarán los datasets subidos por los usuarios
-BASE_DIR = Path(__file__).resolve().parent.parent
-USER_DATASETS_DIR = BASE_DIR / "user_datasets"
+OPENML_ERROR = (
+    "No se pudo leer la tarea de OpenML. Comprueba el número de tarea "
+    "e inténtalo de nuevo."
+)
 
 
-# Endpoint para iniciar el entrenamiento de un proyecto
+# Start a new experiment (training run) of the project. The body is optional:
+# without it the defaults reproduce the original training configuration.
 @project_router.post("/{project_id}/train", response_model=TrainingStartResponse)
 async def start_training(
     project_id: int,
     background_tasks: BackgroundTasks,
+    config: TrainingConfig | None = Body(default=None),
     db: Session = Depends(get_db),
-    current_user: User = Depends(get_current_user),
+    project: ProjectContext = Depends(get_owned_project),
 ):
-
-    project = db.query(ProjectContext).filter(ProjectContext.id == project_id).first()
-    if not project:
-        raise HTTPException(status_code=404, detail="Proyecto no encontrado")
-
-    background_tasks.add_task(run_autogluon_training, project_id)
+    experiment = experiment_service.create_experiment(
+        db, project, config or TrainingConfig()
+    )
+    background_tasks.add_task(run_experiment_training, experiment.id)
 
     return {
         "message": "Entrenamiento iniciado",
-        "project_id": project_id,
-        "status": project.status,
+        "project_id": project.id,
+        "experiment_id": experiment.id,
+        "status": experiment.status,
     }
 
 
+# Status of the project's latest experiment, with its progress.
 @project_router.get("/{project_id}/status", response_model=TrainingStatusResponse)
 def get_training_status(
     project_id: int,
     db: Session = Depends(get_db),
-    current_user: User = Depends(get_current_user),
+    project: ProjectContext = Depends(get_owned_project),
 ):
-    project = db.query(ProjectContext).filter(ProjectContext.id == project_id).first()
-    if not project:
-        raise HTTPException(status_code=404, detail="Proyecto no encontrado")
+    experiment = experiment_service.latest_experiment(db, project.id)
+    if experiment is None:
+        return {
+            "project_id": project.id,
+            "status": ExperimentStatus.PENDING,
+            "problem_type": project.problem_type,
+            "error_message": project.error_message,
+        }
 
     return {
         "project_id": project.id,
-        "status": project.status,
-        "problem_type": project.problem_type,
+        "experiment_id": experiment.id,
+        "status": experiment.status,
+        "problem_type": experiment.problem_type or project.problem_type,
+        "error_message": experiment.error_message,
+        "progress": experiment_service.progress_of(experiment, project),
     }
 
 
-# Endpoint para obtener las columnas de un dataset subido por el usuario
+@project_router.get(
+    "/{project_id}/experiments", response_model=list[ExperimentSummary]
+)
+def list_project_experiments(
+    project_id: int,
+    db: Session = Depends(get_db),
+    project: ProjectContext = Depends(get_owned_project),
+):
+    return [
+        experiment_service.summary_of(experiment, project)
+        for experiment in experiment_service.list_experiments(db, project.id)
+    ]
+
+
+@project_router.get(
+    "/{project_id}/experiments/{experiment_id}", response_model=ExperimentDetail
+)
+def get_project_experiment(
+    project_id: int,
+    experiment_id: int,
+    db: Session = Depends(get_db),
+    project: ProjectContext = Depends(get_owned_project),
+):
+    experiment = experiment_service.get_project_experiment(db, project, experiment_id)
+    return experiment_service.detail_of(experiment, project)
+
+
+# How the experiment's model does for each group of a column (test set), with
+# fairness metrics for binary classification. Without a column: which columns
+# can be used and which look sensitive.
+@project_router.get(
+    "/{project_id}/experiments/{experiment_id}/groups", response_model=GroupAnalysis
+)
+def get_experiment_groups(
+    project_id: int,
+    experiment_id: int,
+    column: str | None = None,
+    db: Session = Depends(get_db),
+    project: ProjectContext = Depends(get_owned_project),
+):
+    experiment = experiment_service.get_project_experiment(db, project, experiment_id)
+    return experiment_service.group_analysis_of(experiment, project, column)
+
+
+# Use this experiment's model for predictions.
+@project_router.post(
+    "/{project_id}/experiments/{experiment_id}/activate",
+    response_model=ExperimentSummary,
+)
+def activate_project_experiment(
+    project_id: int,
+    experiment_id: int,
+    db: Session = Depends(get_db),
+    project: ProjectContext = Depends(get_owned_project),
+):
+    experiment = experiment_service.get_project_experiment(db, project, experiment_id)
+    experiment_service.set_active(db, project, experiment)
+    return experiment_service.summary_of(experiment, project)
+
+
+# Ask a running experiment to stop. Tabular training stops before its next
+# model; time series stop when the current stage ends.
+@project_router.post(
+    "/{project_id}/experiments/{experiment_id}/cancel",
+    response_model=ExperimentSummary,
+)
+def cancel_project_experiment(
+    project_id: int,
+    experiment_id: int,
+    db: Session = Depends(get_db),
+    project: ProjectContext = Depends(get_owned_project),
+):
+    experiment = experiment_service.get_project_experiment(db, project, experiment_id)
+    experiment_service.request_cancel(db, experiment)
+    return experiment_service.summary_of(experiment, project)
+
+
+@project_router.delete("/{project_id}/experiments/{experiment_id}", status_code=204)
+def delete_project_experiment(
+    project_id: int,
+    experiment_id: int,
+    db: Session = Depends(get_db),
+    project: ProjectContext = Depends(get_owned_project),
+):
+    experiment = experiment_service.get_project_experiment(db, project, experiment_id)
+    experiment_service.delete_experiment(db, project, experiment)
+
+
+# The caller's projects with how many experiments each has (for "Mis experimentos").
+@project_router.get("/projects", response_model=list[ProjectOverview])
+def list_my_projects(
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    projects = (
+        db.query(ProjectContext)
+        .filter(ProjectContext.user_id == current_user.id)
+        .order_by(ProjectContext.id.desc())
+        .all()
+    )
+    return [experiment_service.project_overview(db, p) for p in projects]
+
+
+# Choices for the training configuration form (the UI does not hard-code them).
+@project_router.get("/training-options")
+def get_training_options(current_user: User = Depends(get_current_user)):
+    defaults = TrainingConfig().model_dump()
+    return {
+        "defaults": defaults,
+        "default_time_limit": {
+            "tabular": TABULAR_TIME_LIMIT,
+            "time_series": TIME_SERIES_TIME_LIMIT,
+        },
+        "presets": ["medium_quality", "good_quality", "high_quality", "best_quality"],
+        "time_series_presets": list(TIME_SERIES_PRESETS),
+        "eval_metrics": EVAL_METRICS,
+        "model_families": ["GBM", "CAT", "XGB", "RF", "XT", "NN_TORCH", "FASTAI"],
+    }
+
+
+# Upload a dataset and return its columns. The response's file_path is only the
+# stored file name; /save-configuration maps it back to the caller's folder.
 @project_router.post("/get-columns", response_model=ColumnUploadResponse)
-async def get_columns_from_dataset(file: UploadFile = File(...)):
-    extension = os.path.splitext(file.filename)[1]
-    # Genero un nombre único para el archivo para evitar colisiones entre usuarios
-    filename = f"{uuid.uuid4()}{extension}"
-    USER_DATASETS_DIR.mkdir(parents=True, exist_ok=True)  # Creo la carpeta si no existe
-    path = USER_DATASETS_DIR / filename
-    with open(path, "wb") as f:
-        f.write(await file.read())
+async def get_columns_from_dataset(
+    file: UploadFile = File(...),
+    current_user: User = Depends(get_current_user),
+):
+    path = await save_upload(file, user_datasets_dir(current_user))
 
     try:
         df = load_dataframe_by_type(str(path))
-    except Exception as e:
+    except Exception:
+        logger.exception("Could not read uploaded dataset %s", path.name)
+        path.unlink(missing_ok=True)
         raise HTTPException(
-            status_code=400, detail=f"Error al leer el archivo: {str(e)}"
+            status_code=400,
+            detail=(
+                "No se pudo leer el archivo. Comprueba que el formato y el "
+                "contenido son correctos."
+            ),
         )
 
-    return {"columns": df.columns.tolist(), "file_path": str(path)}
+    return {"columns": df.columns.tolist(), "file_path": path.name}
+
+
+# Data-quality report of an uploaded file or an OpenML task, shown in the
+# columns step. OpenML is checked on its training split only: its test split is
+# kept apart for evaluation, so the user never tunes the data by looking at it.
+@project_router.post("/data-quality", response_model=DataQualityReport)
+def get_data_quality(
+    request: DataQualityRequest,
+    current_user: User = Depends(get_current_user),
+):
+    if request.openml_task_id:
+        try:
+            X_train, y_train, _, _, label = load_from_openml(request.openml_task_id)
+        except Exception:
+            logger.exception("Could not load OpenML task %s", request.openml_task_id)
+            raise HTTPException(status_code=400, detail=OPENML_ERROR)
+        df = X_train.assign(**{label: y_train})
+    elif request.file_path:
+        path = resolve_user_dataset(current_user, request.file_path)
+        try:
+            df = load_dataframe_by_type(path)
+        except Exception:
+            logger.exception("Could not read dataset for the data-quality report")
+            raise HTTPException(
+                status_code=400, detail="No se pudo leer el archivo del dataset."
+            )
+    else:
+        raise HTTPException(status_code=422, detail="Indica el dataset que revisar.")
+
+    return profile_dataset(
+        df,
+        target=request.target,
+        problem_type=request.problem_type,
+        skip_columns=tuple(request.skip_columns),
+    )
 
 
 # Endpoint para obtener las columnas de un dataset de OpenML
 @project_router.get("/get-columns-openml", response_model=OpenMLColumnsResponse)
-def get_columns_from_openml(task_id: int):
+def get_columns_from_openml(
+    task_id: int,
+    current_user: User = Depends(get_current_user),
+):
     try:
         return get_openml_columns(task_id)
-    except Exception as e:
-        raise HTTPException(status_code=400, detail=f"Error al leer OpenML: {str(e)}")
+    except Exception:
+        logger.exception("Could not read OpenML task %s", task_id)
+        raise HTTPException(status_code=400, detail=OPENML_ERROR)
 
 
 # Endpoint para descargar el dataset de test de un proyecto de OpenML
 @project_router.get("/openml-test")
-def download_openml_test(task_id: int):
+def download_openml_test(
+    task_id: int,
+    current_user: User = Depends(get_current_user),
+):
     try:
         _, _, X_test, _, _ = load_from_openml(task_id)
-    except Exception as e:
-        raise HTTPException(status_code=400, detail=f"Error al leer OpenML: {str(e)}")
+    except Exception:
+        logger.exception("Could not load OpenML test split for task %s", task_id)
+        raise HTTPException(status_code=400, detail=OPENML_ERROR)
 
     csv_buffer = io.StringIO()  # Buffer para almacenar el CSV en memoria
     X_test.to_csv(csv_buffer, index=False)
@@ -128,15 +331,26 @@ def create_project_configuration(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):
-    # TODO: asociar proyectos a current_user cuando ProjectContext tenga user_id.
+    # The client only sends back file names returned by /get-columns; they are
+    # resolved inside the caller's own folder, never used as paths.
+    if config_data.openml_task_id:
+        file_path, test_file_path = "", None
+    else:
+        file_path = resolve_user_dataset(current_user, config_data.file_path)
+        test_file_path = (
+            resolve_user_dataset(current_user, config_data.test_file_path)
+            if config_data.test_file_path
+            else None
+        )
 
     db_context = models.ProjectContext(
+        user_id=current_user.id,
         name=config_data.name,
         scope=config_data.scope,
         criticality=config_data.criticality,
         problem_type=config_data.problem_type,
-        file_path=config_data.file_path,
-        test_file_path=config_data.test_file_path,
+        file_path=file_path,
+        test_file_path=test_file_path,
         openml_task_id=config_data.openml_task_id,
         dataset_description=config_data.dataset_description,
         status=ProjectStatus.PENDING,

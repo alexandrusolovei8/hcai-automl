@@ -4,11 +4,14 @@
   @if (matrix && matrix.length > 0) {
     <div class="table-responsive">
       <table class="confusion-table">
+        <caption class="visually-hidden">
+          Filas: clase real. Columnas: clase que predice el modelo. La diagonal son los aciertos.
+        </caption>
         <thead>
           <tr>
-            <th class="empty-corner"></th>
+            <td class="empty-corner"></td>
             @for (label of classLabels; track $index) {
-              <th class="col-header">Predice:<br />{{ label }}</th>
+              <th scope="col" class="col-header">Predice:<br />{{ label }}</th>
             }
           </tr>
         </thead>
@@ -16,7 +19,7 @@
         <tbody>
           @for (row of matrix; track rowIndex; let rowIndex = $index) {
             <tr>
-              <th class="row-header">Real:<br />{{ classLabels[rowIndex] }}</th>
+              <th scope="row" class="row-header">Real:<br />{{ classLabels[rowIndex] }}</th>
 
               @for (val of row; track colIndex; let colIndex = $index) {
                 <td

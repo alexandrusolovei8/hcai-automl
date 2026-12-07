@@ -1,62 +1,83 @@
 <mat-card class="app-card charts-card">
   @if (!isLoading && metricsData) {
-    <div class="metrics-header">
-      <h3>Resumen del Modelo</h3>
+    <section class="metrics-header" aria-labelledby="results-summary-title">
+      <h3 id="results-summary-title">
+        Resumen del modelo
+        <lib-source-badge kind="ai"></lib-source-badge>
+      </h3>
+      @if (summarySentence) {
+        <p class="summary-sentence">{{ summarySentence }}</p>
+      }
+      @if (evaluationDescription) {
+        <p class="evaluation-note">{{ evaluationDescription }}</p>
+      }
       <lib-metrics
         [problemType]="selectedProblemType"
         [metricsData]="metricsData"
         [isExpertUser]="isExpertUser"
       >
       </lib-metrics>
-    </div>
-    <div class="charts-grid">
-      @if (
-        selectedProblemType === 'binary' &&
-        metricsData.rocCurve &&
-        metricsData.rocAuc !== undefined &&
-        metricsData.confusionMatrix &&
-        metricsData.classNames
-      ) {
-        <lib-roc-curve [rocData]="metricsData.rocCurve" [auc]="metricsData.rocAuc"> </lib-roc-curve>
+    </section>
 
-        <lib-confusion-matrix
-          [matrix]="metricsData.confusionMatrix"
-          [labels]="metricsData.classNames"
-        >
-        </lib-confusion-matrix>
-      }
-
-      @if (
-        selectedProblemType === 'multiclass' &&
-        metricsData.confusionMatrix &&
-        metricsData.classNames
-      ) {
-        <lib-confusion-matrix
-          [matrix]="metricsData.confusionMatrix"
-          [labels]="metricsData.classNames"
-        >
-        </lib-confusion-matrix>
-      }
-      @if (
-        selectedProblemType === 'regression' &&
-        metricsData.scatterData &&
-        metricsData.errorHistogram
-      ) {
-        <lib-scatter-chart [scatterData]="metricsData.scatterData"></lib-scatter-chart>
-        <lib-error-histogram [errors]="metricsData.errorHistogram"></lib-error-histogram>
-      }
-      @if (isTimeSeriesProblem && metricsData.timeSeriesData) {
-        <div style="grid-column: 1 / -1">
-          <lib-time-series-chart
-            [timeSeriesData]="metricsData.timeSeriesData"
-          ></lib-time-series-chart>
-        </div>
-      }
-    </div>
-    @if (!isTimeSeriesProblem && hasFeatureImportanceData) {
-      <div class="charts-grid">
-        <lib-feature-importance [featureData]="featureImportanceData!"></lib-feature-importance>
-      </div>
+    @if (hasCharts) {
+      <h3 class="details-title">Detalle en gráficos</h3>
+      <mat-tab-group class="charts-tabs" mat-stretch-tabs="false" animationDuration="0ms">
+        @if (
+          selectedProblemType === 'binary' &&
+          metricsData.rocCurve &&
+          metricsData.rocAuc !== undefined
+        ) {
+          <mat-tab label="Curva ROC">
+            <div class="chart-panel">
+              <lib-roc-curve [rocData]="metricsData.rocCurve" [auc]="metricsData.rocAuc">
+              </lib-roc-curve>
+            </div>
+          </mat-tab>
+        }
+        @if (hasConfusionMatrix) {
+          <mat-tab label="Matriz de confusión">
+            <div class="chart-panel">
+              <lib-confusion-matrix
+                [matrix]="metricsData.confusionMatrix!"
+                [labels]="metricsData.classNames!"
+              >
+              </lib-confusion-matrix>
+            </div>
+          </mat-tab>
+        }
+        @if (selectedProblemType === 'regression' && metricsData.scatterData) {
+          <mat-tab label="Real frente a predicho">
+            <div class="chart-panel">
+              <lib-scatter-chart [scatterData]="metricsData.scatterData"></lib-scatter-chart>
+            </div>
+          </mat-tab>
+        }
+        @if (selectedProblemType === 'regression' && metricsData.errorHistogram) {
+          <mat-tab label="Distribución del error">
+            <div class="chart-panel">
+              <lib-error-histogram [errors]="metricsData.errorHistogram"></lib-error-histogram>
+            </div>
+          </mat-tab>
+        }
+        @if (isTimeSeriesProblem && metricsData.timeSeriesData) {
+          <mat-tab label="Serie temporal">
+            <div class="chart-panel">
+              <lib-time-series-chart
+                [timeSeriesData]="metricsData.timeSeriesData"
+              ></lib-time-series-chart>
+            </div>
+          </mat-tab>
+        }
+        @if (!isTimeSeriesProblem && hasFeatureImportanceData) {
+          <mat-tab label="Importancia de las variables">
+            <div class="chart-panel">
+              <lib-feature-importance
+                [featureData]="featureImportanceData!"
+              ></lib-feature-importance>
+            </div>
+          </mat-tab>
+        }
+      </mat-tab-group>
     }
   }
 </mat-card>

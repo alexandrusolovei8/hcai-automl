@@ -8,9 +8,8 @@ describe('LibErrorHistogram', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [LibErrorHistogram]
-    })
-    .compileComponents();
+      imports: [LibErrorHistogram],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(LibErrorHistogram);
     component = fixture.componentInstance;

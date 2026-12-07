@@ -1,0 +1,61 @@
+{
+  "label": "M2: experimentos, configuración y progreso (configuración por defecto)",
+  "date": "2026-12-02 04:13 UTC",
+  "machine": "Linux x86_64, Python 3.12.3",
+  "config": {
+    "presets": "medium_quality",
+    "time_limit": null,
+    "eval_metric": null,
+    "excluded_model_types": [],
+    "test_size": 0.2,
+    "seed": 42,
+    "excluded_columns": [],
+    "prediction_length": null
+  },
+  "results": [
+    {
+      "task": "breast_cancer",
+      "problem_type": "binary",
+      "train_rows": 455,
+      "test_rows": 114,
+      "metric": "roc_auc",
+      "value": 0.99737962659679,
+      "seconds": 11.0,
+      "best_model": "WeightedEnsemble_L2",
+      "models": 11
+    },
+    {
+      "task": "wine",
+      "problem_type": "multiclass",
+      "train_rows": 142,
+      "test_rows": 36,
+      "metric": "accuracy",
+      "value": 1.0,
+      "seconds": 4.6,
+      "best_model": "WeightedEnsemble_L2",
+      "models": 11
+    },
+    {
+      "task": "diabetes",
+      "problem_type": "regression",
+      "train_rows": 353,
+      "test_rows": 89,
+      "metric": "rmse",
+      "value": 53.4143343254202,
+      "seconds": 3.5,
+      "best_model": "WeightedEnsemble_L2",
+      "models": 9
+    },
+    {
+      "task": "synthetic_series",
+      "problem_type": "time_series",
+      "train_rows": 600,
+      "test_rows": 72,
+      "metric": "rmse",
+      "value": 1.7309325386229955,
+      "seconds": 84.7,
+      "best_model": "WeightedEnsemble",
+      "models": 7
+    }
+  ]
+}

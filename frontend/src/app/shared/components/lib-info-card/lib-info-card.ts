@@ -15,8 +15,9 @@ export class LibInfoCard {
   @Input() lead = '';
   @Input() message = '';
   @Input() icon: string | null = null;
-  @Input() accentColor = '#3f51b5';
-  @Input() backgroundColor = '#ffffff';
-  @Input() textColor = '#333333';
+  // CSS colours; the defaults are design tokens (styles/_colors.scss).
+  @Input() accentColor = 'var(--hc-primary-color)';
+  @Input() backgroundColor = 'var(--hc-bg-white)';
+  @Input() textColor = 'var(--hc-text-color-info)';
   @Input() size: 'md' | 'lg' = 'md';
 }

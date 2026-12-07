@@ -96,3 +96,11 @@
   color: $alert-text;
   font-weight: $fw-semi-bold;
 }
+
+.model-experiments-panel {
+  margin-top: $spacing-l;
+  padding: $spacing-m $spacing-l $spacing-l;
+  border: 1px solid $border-card;
+  border-radius: $border-radius-md;
+  background: $bg-white;
+}

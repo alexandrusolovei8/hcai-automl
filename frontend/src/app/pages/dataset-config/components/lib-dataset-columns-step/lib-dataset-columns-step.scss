@@ -5,3 +5,18 @@
   color: $text-color-dark;
   font-weight: $fw-semi-bold;
 }
+
+.openml-hint {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-m;
+  margin: 0 $spacing-l $spacing-m;
+}
+
+.openml-description-text {
+  margin: 0;
+  max-height: $spacing-px-250;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  color: $text-color-info;
+}

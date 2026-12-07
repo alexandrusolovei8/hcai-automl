@@ -1,0 +1,298 @@
+<lib-page-header
+  title="Mis experimentos"
+  subtitle="Compara hasta tres entrenamientos del mismo proyecto para decidir cuál usar."
+  [showHelp]="false"
+></lib-page-header>
+
+@if (isLoadingProjects) {
+  <p class="muted" role="status">Cargando tus proyectos…</p>
+} @else if (projects.length === 0 && !loadError) {
+  <section class="empty-state">
+    <mat-icon aria-hidden="true">science</mat-icon>
+    <p>Todavía no tienes ningún entrenamiento.</p>
+    <a mat-flat-button color="primary" routerLink="/entrenamiento">Entrenar un modelo</a>
+  </section>
+}
+
+@if (loadError) {
+  <p class="error" role="alert">{{ loadError }}</p>
+}
+
+@if (projects.length > 0) {
+  <section class="picker" aria-labelledby="picker-title">
+    <h2 id="picker-title" class="section-title">1. Elige el proyecto y los experimentos</h2>
+
+    <div class="project-row">
+      <mat-form-field appearance="outline" class="project-select">
+        <mat-label>Proyecto</mat-label>
+        <mat-select [ngModel]="selectedProjectId" (ngModelChange)="selectProject($event)">
+          @for (project of projects; track project.id) {
+            <mat-option [value]="project.id">
+              {{ project.name }} ({{ project.readyExperiments }} listos)
+            </mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+      @if (selectedProject) {
+        <lib-source-badge
+          [kind]="dataSource"
+          [openmlTaskId]="selectedProject.openmlTaskId"
+        ></lib-source-badge>
+      }
+    </div>
+
+    @if (isLoadingExperiments) {
+      <p class="muted" role="status">Cargando experimentos…</p>
+    } @else if (experiments.length < 2) {
+      <p class="muted">
+        Para comparar hacen falta al menos dos experimentos terminados en este proyecto.
+        <a routerLink="/entrenamiento">Entrena otra vez con otra configuración</a> y vuelve aquí.
+      </p>
+    } @else {
+      <p class="muted" id="pick-help">
+        Marca entre 2 y {{ maxCompared }} experimentos ({{ selectedIds.length }} elegidos).
+      </p>
+      <ul class="experiment-options" aria-describedby="pick-help">
+        @for (experiment of experiments; track experiment.id) {
+          <li [class.is-selected]="isSelected(experiment.id)">
+            <mat-checkbox
+              [checked]="isSelected(experiment.id)"
+              [disabled]="!canToggle(experiment.id)"
+              (change)="toggle(experiment.id)"
+            >
+              <span class="option-title">{{ label(experiment) }}</span>
+              @if (experiment.isActive) {
+                <span class="chip chip--active">En uso</span>
+              }
+              <span class="option-meta">
+                {{ experiment.createdAt | date: 'dd/MM/yy HH:mm' }} · {{ metricText(experiment) }} ·
+                {{ algorithm(experiment) }}
+              </span>
+            </mat-checkbox>
+          </li>
+        }
+      </ul>
+    }
+  </section>
+}
+
+@if (isLoadingComparison) {
+  <p class="muted" role="status">Preparando la comparación…</p>
+}
+
+@if (compared.length >= 2 && !isLoadingComparison) {
+  <section class="comparison" aria-labelledby="comparison-title">
+    <h2 id="comparison-title" class="section-title">2. Comparación</h2>
+
+    @if (sentence) {
+      <div class="verdict" role="note">
+        <lib-source-badge kind="ai"></lib-source-badge>
+        <p>{{ sentence }}</p>
+      </div>
+    }
+    @if (warning) {
+      <p class="warning" role="note">
+        <mat-icon aria-hidden="true">warning_amber</mat-icon>
+        {{ warning }}
+      </p>
+    }
+
+    <div class="table-wrapper">
+      <table class="compare-table">
+        <caption class="visually-hidden">
+          Métricas de los experimentos elegidos, lado a lado
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col"><span class="visually-hidden">Dato</span></th>
+            @for (experiment of compared; track experiment.id; let i = $index) {
+              <th scope="col">
+                <span class="swatch" [style.background]="colorOf(i)" aria-hidden="true"></span>
+                {{ label(experiment) }}
+              </th>
+            }
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of metricRows; track row.label) {
+            <tr>
+              <th scope="row">{{ row.label }}</th>
+              @for (value of row.values; track $index; let i = $index) {
+                <td [class.is-best]="row.bestIndex === i">
+                  {{ value ?? '—' }}
+                  @if (row.bestIndex === i) {
+                    <span class="visually-hidden">(mejor)</span>
+                  }
+                </td>
+              }
+            </tr>
+          }
+          <tr>
+            <th scope="row">Algoritmo ganador</th>
+            @for (experiment of compared; track experiment.id) {
+              <td>
+                {{ algorithm(experiment) }}
+                @if (isExpertUser && experiment.bestModel) {
+                  <code>{{ experiment.bestModel }}</code>
+                }
+              </td>
+            }
+          </tr>
+          <tr>
+            <th scope="row">Tiempo de entrenamiento</th>
+            @for (experiment of compared; track experiment.id) {
+              <td>{{ duration(experiment) }}</td>
+            }
+          </tr>
+          <tr>
+            <th scope="row">Velocidad de predicción</th>
+            @for (experiment of compared; track experiment.id) {
+              <td>{{ speedText(experiment) }}</td>
+            }
+          </tr>
+          <tr>
+            <th scope="row">Evaluado con</th>
+            @for (experiment of compared; track experiment.id) {
+              <td class="small">{{ evaluationText(experiment) }}</td>
+            }
+          </tr>
+          <tr>
+            <th scope="row">Configuración</th>
+            @for (experiment of compared; track experiment.id) {
+              <td class="small">{{ configText(experiment) }}</td>
+            }
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    @if (hasRoc) {
+      <section class="block" aria-labelledby="roc-title">
+        <h3 id="roc-title">
+          Curvas ROC superpuestas <lib-source-badge kind="ai"></lib-source-badge>
+        </h3>
+        <p class="muted">
+          Cuanto más se acerca una curva a la esquina superior izquierda, mejor separa las dos
+          clases.
+        </p>
+        <lib-roc-compare [series]="rocSeries"></lib-roc-compare>
+      </section>
+    }
+
+    @if (hasConfusion) {
+      <section class="block" aria-labelledby="cm-title">
+        <h3 id="cm-title">Matrices de confusión <lib-source-badge kind="ai"></lib-source-badge></h3>
+        <p class="muted">Filas: valor real. Columnas: lo que predijo el modelo.</p>
+        <div class="confusion-grid">
+          @for (experiment of compared; track experiment.id; let i = $index) {
+            @if (experiment.metrics?.confusionMatrix?.length) {
+              <figure>
+                <figcaption>
+                  <span class="swatch" [style.background]="colorOf(i)" aria-hidden="true"></span>
+                  {{ label(experiment) }}
+                </figcaption>
+                <lib-confusion-matrix
+                  [matrix]="experiment.metrics!.confusionMatrix!"
+                  [labels]="experiment.metrics!.classNames"
+                ></lib-confusion-matrix>
+              </figure>
+            }
+          }
+        </div>
+      </section>
+    }
+
+    @if (groupColumns.length > 0) {
+      <section class="block" aria-labelledby="groups-title">
+        <h3 id="groups-title">
+          ¿Trata igual a todos los grupos? <lib-source-badge kind="ai"></lib-source-badge>
+        </h3>
+        <p class="muted">
+          Útil para ver si entrenar sin una columna sensible redujo las diferencias entre grupos.
+        </p>
+        <mat-form-field appearance="outline" class="project-select">
+          <mat-label>Agrupar por</mat-label>
+          <mat-select [ngModel]="groupColumn" (ngModelChange)="selectGroupColumn($event)">
+            @for (column of groupColumns; track column) {
+              <mat-option [value]="column">{{ column }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+        @if (groupColumn && groupReports.length === compared.length) {
+          <div class="table-wrapper">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th scope="col"><span class="visually-hidden">Dato</span></th>
+                  @for (experiment of compared; track experiment.id) {
+                    <th scope="col">{{ label(experiment) }}</th>
+                  }
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Usa «{{ groupColumn }}»</th>
+                  @for (experiment of compared; track experiment.id) {
+                    <td>{{ experiment.config.excludedColumns.includes(groupColumn) ? 'No' : 'Sí' }}</td>
+                  }
+                </tr>
+                <tr>
+                  <th scope="row">Peor grupo</th>
+                  @for (report of groupReports; track $index) {
+                    <td>{{ worstGroup(report) }}</td>
+                  }
+                </tr>
+                <tr>
+                  <th scope="row"><lib-term label="Paridad demográfica"></lib-term></th>
+                  @for (report of groupReports; track $index) {
+                    <td>{{ gapText(report?.demographicParityDifference) }}</td>
+                  }
+                </tr>
+                <tr>
+                  <th scope="row"><lib-term label="Igualdad de oportunidades"></lib-term></th>
+                  @for (report of groupReports; track $index) {
+                    <td>{{ gapText(report?.equalOpportunityDifference) }}</td>
+                  }
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        }
+      </section>
+    }
+
+    @if (importanceRows.length > 0) {
+      <section class="block" aria-labelledby="fi-title">
+        <h3 id="fi-title">
+          ¿En qué variables se fija cada uno? <lib-source-badge kind="ai"></lib-source-badge>
+        </h3>
+        <p class="muted">
+          Importancia de cada variable en cada experimento. Arriba, las variables en las que más
+          discrepan.
+        </p>
+        <div class="table-wrapper">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th scope="col">Variable</th>
+                @for (experiment of compared; track experiment.id) {
+                  <th scope="col">{{ label(experiment) }}</th>
+                }
+              </tr>
+            </thead>
+            <tbody>
+              @for (row of importanceRows; track row.feature) {
+                <tr>
+                  <th scope="row">{{ row.feature }}</th>
+                  @for (value of row.values; track $index) {
+                    <td>{{ importanceText(value) }}</td>
+                  }
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </section>
+    }
+  </section>
+}

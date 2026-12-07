@@ -1,0 +1,75 @@
+<section class="api-tokens" aria-labelledby="api-tokens-title">
+  <h2 id="api-tokens-title">Acceso para asistentes (MCP)</h2>
+  <p class="intro">
+    Un token permite que un asistente como Claude consulte tus proyectos y experimentos a través del
+    servidor MCP. Trátalo como una contraseña y revócalo si deja de hacerte falta.
+  </p>
+
+  <form class="create" (ngSubmit)="create()">
+    <mat-form-field appearance="outline" subscriptSizing="dynamic">
+      <mat-label>Nombre del token</mat-label>
+      <input
+        matInput
+        name="tokenName"
+        maxlength="80"
+        [(ngModel)]="name"
+        placeholder="Claude Desktop"
+      />
+    </mat-form-field>
+    <button mat-flat-button color="primary" type="submit" [disabled]="!name.trim() || busy()">
+      Crear token
+    </button>
+  </form>
+
+  @if (newSecret(); as secret) {
+    <div class="secret" role="status">
+      <p>
+        <strong>Copia el token ahora:</strong> no se volverá a mostrar. Pégalo en la variable
+        <code>HCAI_API_TOKEN</code> de la configuración del servidor MCP.
+      </p>
+      <code class="secret-value">{{ secret }}</code>
+      <div class="secret-actions">
+        <button mat-stroked-button type="button" (click)="copySecret()">
+          <mat-icon aria-hidden="true">content_copy</mat-icon>
+          {{ copied() ? 'Copiado' : 'Copiar' }}
+        </button>
+        <button mat-button type="button" (click)="hideSecret()">Ya lo he guardado</button>
+      </div>
+    </div>
+  }
+
+  @if (error(); as message) {
+    <p class="error" role="alert">{{ message }}</p>
+  }
+
+  @if (tokens().length) {
+    <ul class="token-list">
+      @for (token of tokens(); track token.id) {
+        <li>
+          <div>
+            <span class="token-name">{{ token.name }}</span>
+            <code>{{ token.prefix }}…</code>
+            <span class="token-meta">
+              Creado el {{ token.createdAt | date: 'dd/MM/yyyy' }} ·
+              {{
+                token.lastUsedAt
+                  ? 'último uso ' + (token.lastUsedAt | date: 'dd/MM/yyyy HH:mm')
+                  : 'sin usar'
+              }}
+            </span>
+          </div>
+          <button
+            mat-button
+            type="button"
+            (click)="revoke(token)"
+            [attr.aria-label]="'Revocar el token ' + token.name"
+          >
+            Revocar
+          </button>
+        </li>
+      }
+    </ul>
+  } @else {
+    <p class="muted">No tienes tokens activos.</p>
+  }
+</section>

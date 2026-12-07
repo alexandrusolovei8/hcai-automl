@@ -1,4 +1,4 @@
-<main class="page-container">
+<div class="page-container">
   <lib-page-header
     [title]="'Bienvenido/a ' + (userName ?? '')"
     subtitle="Entrenamiento automatizado de modelos predictivos. En esta pantalla podrá configurar su dataset para utilizarlo posteriormente"
@@ -6,6 +6,8 @@
   >
     <button header-actions mat-button mat-raised-button (click)="logout()">Cerrar sesión</button>
   </lib-page-header>
+
+  <lib-step-indicator [steps]="trainingSteps" [current]="currentStep"></lib-step-indicator>
 
   @if (currentStep === 1) {
     <lib-dataset-source-card
@@ -29,10 +31,20 @@
       [detectedColumns]="detectedColumns"
       [displayedColumns]="displayedColumns"
       [isOpenML]="isOpenML"
+      [datasetDescription]="datasetDescription"
+      [describedColumns]="openmlDescribedColumns"
       (targetChanged)="onTargetChanged($event)"
       (timeColumnChanged)="onTimeColumnChanged($event)"
       (idColumnChanged)="onIdColumnChanged($event)"
     ></lib-dataset-columns-step>
+
+    <lib-data-quality
+      [report]="dataQualityReport"
+      [isLoading]="isLoadingDataQuality"
+      [hasError]="dataQualityError"
+      [canExclude]="!isTimeSeries"
+      (excludeColumn)="excludeFromTraining($event)"
+    ></lib-data-quality>
   }
 
   @if (currentStep === 3) {
@@ -44,6 +56,16 @@
       (datasetScopeChange)="datasetScope = $event"
       (datasetCriticalityChange)="datasetCriticality = $event"
     ></lib-dataset-metadata-card>
+
+    <lib-training-config
+      [config]="trainingConfig"
+      [options]="trainingOptions"
+      [problemType]="problemType"
+      [columns]="detectedColumns"
+      [usesHoldout]="usesHoldout"
+      [isExpertUser]="isExpertUser"
+      (configChange)="onTrainingConfigChange($event)"
+    ></lib-training-config>
   }
 
   @if (currentStep <= 3) {
@@ -74,7 +96,38 @@
       <div class="training-status">
         <p class="training-description">{{ trainingStatusDescription }}</p>
 
-        @if (isTrainingInProgress || isLoadingTrainingResults) {
+        @if (isTrainingInProgress) {
+          <div class="training-progress" role="status" aria-live="polite">
+            @if (trainingProgressPercent !== null) {
+              <mat-progress-bar
+                mode="determinate"
+                [value]="trainingProgressPercent"
+                aria-label="Progreso del entrenamiento"
+              ></mat-progress-bar>
+            } @else {
+              <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+            }
+            <p class="training-progress-text">{{ trainingProgressText }}</p>
+            @if (isCancelRequested) {
+              <p class="training-progress-text">
+                Cancelando: se detendrá antes del siguiente paso…
+              </p>
+            } @else {
+              <button
+                mat-stroked-button
+                color="warn"
+                type="button"
+                class="cancel-button"
+                (click)="cancelTraining()"
+              >
+                <mat-icon>stop_circle</mat-icon>
+                Cancelar entrenamiento
+              </button>
+            }
+          </div>
+        }
+
+        @if (isLoadingTrainingResults) {
           <mat-progress-bar mode="indeterminate"></mat-progress-bar>
         }
 
@@ -85,8 +138,27 @@
 
       @if (trainingStatus === 'ready' && metricsData) {
         <section class="training-results">
+          @if (activeExperiment) {
+            <lib-model-card
+              [experiment]="activeExperiment"
+              [projectName]="datasetName || null"
+              [openmlTaskId]="isOpenML ? +openmlTaskId : null"
+              [isExpertUser]="isExpertUser"
+            ></lib-model-card>
+
+            @if (trainingProjectId && trainingProblemType !== 'time_series') {
+              <lib-group-analysis
+                [projectId]="trainingProjectId"
+                [experimentId]="activeExperiment.id"
+                [excludedColumns]="activeExperiment.config.excludedColumns"
+                [canRetrain]="!isTrainingInProgress && !isRetrainFormOpen"
+                (retrainWithout)="retrainWithout($event)"
+              ></lib-group-analysis>
+            }
+          }
+
           <div class="training-results-header">
-            <h2>Metricas y graficas del entrenamiento</h2>
+            <h2>Métricas y gráficas del entrenamiento</h2>
           </div>
 
           <lib-prediction-metrics
@@ -99,6 +171,46 @@
         </section>
       }
 
+      @if (isRetrainFormOpen) {
+        <lib-training-config
+          [config]="trainingConfig"
+          [options]="trainingOptions"
+          [problemType]="configProblemType"
+          [columns]="detectedColumns"
+          [usesHoldout]="usesHoldout"
+          [isExpertUser]="isExpertUser"
+          (configChange)="onTrainingConfigChange($event)"
+        ></lib-training-config>
+        <div class="retrain-actions">
+          <button mat-button type="button" (click)="closeRetrainForm()">Cancelar</button>
+          <button
+            mat-raised-button
+            color="primary"
+            type="button"
+            [disabled]="isStartingRetrain"
+            (click)="startRetrain()"
+          >
+            <mat-icon>play_arrow</mat-icon>
+            Entrenar
+          </button>
+        </div>
+      }
+
+      @if (trainingProjectId && !isTrainingInProgress) {
+        <lib-experiments-list
+          [projectId]="trainingProjectId"
+          [refreshKey]="experimentsRefreshKey"
+          [defaultTimeLimit]="defaultTimeLimit"
+          (activeChanged)="onActiveExperimentChanged()"
+        ></lib-experiments-list>
+      }
+
+      @if (!isRetrainFormOpen && trainingProjectId) {
+        <button card-actions mat-stroked-button color="primary" type="button" (click)="openRetrainForm()">
+          <mat-icon>tune</mat-icon>
+          Entrenar otra vez con otra configuración
+        </button>
+      }
       <button
         card-actions
         mat-raised-button
@@ -115,4 +227,4 @@
   @if (!isExpertUser) {
     <lib-glossary-legend></lib-glossary-legend>
   }
-</main>
+</div>

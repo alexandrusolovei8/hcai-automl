@@ -1,0 +1,58 @@
+<lib-page-header
+  title="Inicio"
+  subtitle="Tus proyectos más recientes y el estado de su último entrenamiento."
+>
+  <div header-actions>
+    <a mat-flat-button color="primary" routerLink="/entrenamiento">
+      <mat-icon aria-hidden="true">add</mat-icon>
+      Nuevo entrenamiento
+    </a>
+  </div>
+</lib-page-header>
+
+@if (isLoading()) {
+  <p class="muted" role="status">Cargando tus proyectos…</p>
+} @else if (loadError(); as error) {
+  <p class="error" role="alert">{{ error }}</p>
+} @else if (!rows().length) {
+  <div class="empty-state">
+    <mat-icon aria-hidden="true">rocket_launch</mat-icon>
+    <p>Todavía no tienes proyectos. Sube un CSV y entrena tu primer modelo.</p>
+    <a mat-stroked-button routerLink="/entrenamiento">Empezar</a>
+  </div>
+} @else {
+  <ul class="project-grid" aria-label="Proyectos recientes">
+    @for (row of rows(); track row.project.id) {
+      <li class="project-card">
+        <h2 class="project-name">{{ row.project.name }}</h2>
+        <p class="project-kind">
+          {{ problemLabel(row.project.problemType) }} ·
+          {{ row.project.experiments }}
+          {{ row.project.experiments === 1 ? 'experimento' : 'experimentos' }}
+        </p>
+
+        @if (row.latest; as latest) {
+          <p class="status" [attr.data-status]="latest.status">
+            <mat-icon aria-hidden="true">{{ statusIcon(latest.status) }}</mat-icon>
+            <span>Último entrenamiento: {{ statusLabel(latest.status) }}</span>
+          </p>
+          <p class="metric">{{ metricText(latest) }}</p>
+          <p class="date">{{ latest.createdAt | date: 'dd/MM/yyyy HH:mm' }}</p>
+        } @else {
+          <p class="status">Sin entrenamientos todavía.</p>
+        }
+
+        <div class="actions">
+          @if (row.project.experiments > 1) {
+            <a mat-button routerLink="/experimentos">Comparar</a>
+          }
+          @if (row.project.activeExperimentId !== null) {
+            <a mat-button routerLink="/prediccion">Predecir</a>
+          }
+        </div>
+      </li>
+    }
+  </ul>
+}
+
+<lib-api-tokens></lib-api-tokens>

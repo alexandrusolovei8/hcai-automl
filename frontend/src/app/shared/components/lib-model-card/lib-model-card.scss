@@ -1,0 +1,59 @@
+@use '../../../../variables' as *;
+
+.model-card {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-m;
+  padding: $spacing-m $spacing-l;
+  border: 1px solid $border-card;
+  border-radius: $border-radius-md;
+  background: $bg-white;
+}
+
+.model-card-header {
+  display: flex;
+  align-items: center;
+  gap: $spacing-s;
+
+  h3 {
+    margin: 0;
+    font-size: $fs-subtitle;
+    font-weight: $fw-semi-bold;
+    color: $text-color-title;
+  }
+}
+
+.model-card-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: $spacing-m;
+  margin: 0;
+
+  dt {
+    color: $text-color-label;
+    font-size: 0.85rem;
+  }
+
+  dd {
+    margin: $spacing-xs 0 0;
+    color: $text-color-dark;
+    font-weight: $fw-semi-bold;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: $spacing-xs;
+  }
+
+  code {
+    font-weight: normal;
+    font-size: 0.8rem;
+  }
+}
+
+.fact-note {
+  display: block;
+  width: 100%;
+  font-weight: normal;
+  font-size: 0.85rem;
+  color: $text-color-muted;
+}

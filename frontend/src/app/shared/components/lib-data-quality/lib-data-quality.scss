@@ -1,0 +1,102 @@
+@use '../../../../variables' as *;
+
+.data-quality {
+  margin-top: $spacing-l;
+  padding: $spacing-m $spacing-l;
+  border: $border-width-thin solid $border-card;
+  border-radius: $border-radius-md;
+  background: $bg-white;
+}
+
+.data-quality-title {
+  display: flex;
+  align-items: center;
+  gap: $spacing-s;
+  margin: 0 0 $spacing-s;
+  color: $text-color-title;
+  font-size: $fs-subtitle;
+  font-weight: $fw-semi-bold;
+}
+
+.muted {
+  color: $text-color-muted;
+}
+
+.summary {
+  font-weight: $fw-semi-bold;
+}
+
+.summary--ok {
+  color: $color-success;
+}
+
+.warnings {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-s;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.warning {
+  display: flex;
+  gap: $spacing-s;
+  padding: $spacing-s $spacing-m;
+  border-radius: $border-radius-md;
+
+  p {
+    margin: 0 0 $spacing-xs;
+  }
+}
+
+.warning--warning {
+  border: $border-width-thin solid $warning-border;
+  background: $warning-bg;
+  color: $warning-text;
+}
+
+.warning--info {
+  border: $border-width-thin solid $border-info;
+  background: $background-info-soft;
+  color: $text-color-dark;
+}
+
+.warning-title {
+  font-weight: $fw-semi-bold;
+}
+
+.warning-action {
+  font-size: $fs-small;
+}
+
+.nulls {
+  margin-top: $spacing-m;
+
+  summary {
+    cursor: pointer;
+    color: $primary-color;
+    font-weight: $fw-semi-bold;
+  }
+
+  table {
+    margin-top: $spacing-s;
+    border-collapse: collapse;
+    font-size: $fs-table;
+  }
+
+  th,
+  td {
+    padding: $spacing-xs $spacing-m $spacing-xs 0;
+    text-align: left;
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

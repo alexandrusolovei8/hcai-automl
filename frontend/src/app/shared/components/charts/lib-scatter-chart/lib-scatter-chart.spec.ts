@@ -8,9 +8,8 @@ describe('LibScatterChart', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [LibScatterChart]
-    })
-    .compileComponents();
+      imports: [LibScatterChart],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(LibScatterChart);
     component = fixture.componentInstance;

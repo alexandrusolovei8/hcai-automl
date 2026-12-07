@@ -1,0 +1,82 @@
+@use '../../../../variables' as *;
+
+.api-tokens {
+  margin-top: $spacing-xl;
+  padding: $spacing-m;
+  border: $border-width-thin solid $border-card;
+  border-radius: $border-radius-card;
+  background: $bg-white;
+  max-width: 900px;
+}
+
+h2 {
+  margin: 0 0 $spacing-xs;
+  font-size: $fs-subtitle;
+  color: $text-color-title;
+}
+
+.intro,
+.muted,
+.token-meta {
+  color: $text-color-muted;
+  font-size: $fs-small;
+}
+
+.create {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $spacing-s;
+  margin: $spacing-s 0;
+}
+
+.secret {
+  margin: $spacing-s 0;
+  padding: $spacing-s $spacing-m;
+  border: $border-width-thin solid $warning-border;
+  border-radius: $border-radius-md;
+  background: $warning-bg;
+  color: $warning-text;
+}
+
+.secret-value {
+  display: block;
+  margin: $spacing-xs 0;
+  overflow-wrap: anywhere;
+  font-size: $fs-small;
+}
+
+.secret-actions {
+  display: flex;
+  gap: $spacing-xs;
+}
+
+.error {
+  color: $alert-text;
+}
+
+.token-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $spacing-s;
+    padding: $spacing-s 0;
+    border-bottom: $border-width-thin solid $border-card;
+  }
+
+  div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: $spacing-xs $spacing-s;
+  }
+}
+
+.token-name {
+  font-weight: $fw-semi-bold;
+}

@@ -19,13 +19,15 @@ Backend (from `backend/`, venv in `backend\venv`, Python 3.10):
 - `python -m pytest -m "not slow"` — fast tests (`tests/` uses `unittest` classes; pytest runs them). `-m slow` trains real models.
 - `python -m ruff format` / `python -m ruff check --fix` — config in `backend/pyproject.toml`
 - Dev tools: `pip install -r requirements-dev.txt` (includes `requirements.txt`).
+- `python -m benchmarks.run_benchmark --label "<change>"` — fixed benchmark (skill `benchmark`), writes `docs/benchmarks.md`. Run it before and after any change to training.
+- Schema changes: edit `db/models.py`, then `alembic revision --autogenerate -m "..."` and review the file in `migrations/versions/`. The app runs `upgrade head` at startup (`db/migrate.py`); tests build tables with `create_all`.
 - Needs `DATABASE_URL` and `JWT_SECRET_KEY` in the repo-root `.env` (`db/database.py` and `auth_utils.py` raise at import without them). Local DB: role `hcai`, database `hcai_automl` (README).
 
 Frontend (from `frontend/`, Angular 21, npm 11.6.2):
 
 - `npm start` (:4200), `npm test` (Vitest via `ng test`), `npm run lint`, `npm run build`
 
-Not set up yet (ROADMAP M0): Docker Compose, CI, Alembic, Prettier as a devDependency. Don't assume they exist.
+Not set up yet (ROADMAP M0): Docker Compose, CI, Prettier as a devDependency. Don't assume they exist.
 
 ## Claude Code hooks (`.claude/settings.json`, scripts in `.claude/hooks/`)
 
@@ -39,29 +41,28 @@ Not set up yet (ROADMAP M0): Docker Compose, CI, Alembic, Prettier as a devDepen
 ```
 Angular (pages/, shared/components/, core/services) ──HTTP + cookie JWT──► FastAPI routers
 routers/ ──► services/ ──► AutoGluon (TabularPredictor / TimeSeriesPredictor), OpenML, SHAP
-   │             └──► files: backend/user_datasets/ (uploads), backend/user_models/project_<id>/ (model + metrics JSON)
-   └──► db/ (SQLAlchemy, PostgreSQL; tables created by create_all at startup)
+   │             └──► files: backend/user_datasets/user_<id>/ (uploads),
+   │                        backend/user_models/project_<id>/experiment_<id>/ (model, metrics, leaderboard, config JSON)
+   └──► db/ (SQLAlchemy, PostgreSQL; schema managed by Alembic in backend/migrations/)
 ```
 
-- `backend/routers/`: `dataset.py` (upload, OpenML columns, save configuration, start training, status), `prediction.py` (ready models, metrics, best model, feature importance, batch predict, SHAP explain, data dictionary), `auth.py`, `glossary.py`.
-- `backend/services/`: `dataset_training.py` runs training as a FastAPI `BackgroundTask` in the same process (status `PENDING → TRAINING → READY | FAILED`); `metrics_calculator.py` writes metrics / ROC / feature importance as JSON next to the model; `model_cache.py` keeps loaded predictors in a module-level dict; `shap_service.py`, `timeseries_service.py`, `dataset_loader.py` (files + OpenML).
-- `backend/schemas/`: Pydantic request/response models and enums (`ProblemTypeEnum`, `ProjectStatus`, `CriticalityEnum`).
+- `backend/routers/`: `dataset.py` (upload, OpenML columns, save configuration, start training with a `TrainingConfig`, status with progress, experiments: list / detail / activate / cancel / delete, training options, `GET /dataset/projects` = the user's projects with experiment counts), `prediction.py` (ready models, metrics, best model, feature importance, batch predict, SHAP explain, data dictionary), `auth.py`, `glossary.py`.
+- Experiments: a project (dataset + column roles) has many `Experiment` rows (`experimentos`), one per training run, each with its `TrainingConfig` (`schemas/training.py`), seed, status `pending → training → ready | failed | cancelled`, progress (stage, models done) and results. The project's *active* experiment answers predictions; its `model_path` / `problem_type` are copied onto the project, so prediction code only reads the project. A successful run becomes active; the user can switch back. `services/experiments.py` holds these rules.
+- `backend/services/`: `automl.py` is the training core without the database (`fit_tabular`, `fit_time_series`; used by the app and the benchmark): it writes `metrics.json`, `leaderboard.json` and `config.json`, reports progress through a `ProgressReporter` and stops on cancel through an AutoGluon callback (time series stop between stages). `dataset_training.py` runs one experiment as a FastAPI `BackgroundTask` in the same process and stores progress and the outcome; experiments left running by a restart are failed at startup. `metrics_calculator.py` writes metrics / ROC / feature importance as JSON next to the model; `model_cache.py` keeps loaded predictors keyed by model folder; `shap_service.py`, `timeseries_service.py`, `dataset_loader.py` (files + OpenML).
+- `backend/schemas/`: Pydantic request/response models and enums (`ProblemTypeEnum`, `ProjectStatus`, `ExperimentStatus`, `CriticalityEnum`); `training.py` is the training configuration (defaults = the original behaviour).
 - Auth: JWT in an httpOnly cookie `session_token`; `get_current_user` dependency.
-- `frontend/src/app/`: `pages/` (dataset-config = training flow, prediction, login, register-user, home), `shared/components/` (`lib-*` reusable components, `charts/` with Chart.js via ng2-charts), `core/` (services, guards, interfaces). Mappers convert API shapes to view models.
+- Uploads: always through `services/uploads.py` (`save_upload` checks extension and size; `resolve_user_dataset` maps a file name from the client to the caller's folder). Never use a path sent by the client.
+- Training errors: raise `services.errors.UserFacingError` with a Spanish message that says what to do; it is stored as `error_message` and shown in the UI. Other exceptions get a generic message.
+- Ownership: every `/{project_id}/…` endpoint takes the project through `Depends(get_owned_project)` (`services/project_access.py`), which answers 404 for other users' projects. New endpoints must do the same; `tests/test_project_ownership.py` fails if a project route is not listed there.
+- `frontend/src/app/`: `pages/` (dataset-config = training flow, experiments = "Mis experimentos" comparison of 2–3 runs, prediction, login, register-user, home), `shared/components/` (`lib-*` reusable components, `charts/` with Chart.js via ng2-charts), `core/` (services, guards, interfaces). Mappers convert API shapes to view models. `core/utils/model-insights.ts` holds the pure rules shown in the UI: source badges (AI / Tus datos / OpenML), model family names, top-models ranking (by validation score, test score shown), the comparison sentence, the comparability warning and the feature-importance diff; test them there, not in components. Anything the model produces carries `<lib-source-badge kind="ai">`. `lib-navbar` is the side navigation of the signed-in area. M4: `services/data_quality.py` (upload checks, `POST /dataset/data-quality`), `services/fairness.py` (group snapshot of the test set at training: `test_groups.csv` + `groups.json`, fairness metrics, `GET .../experiments/{id}/groups`), `services/input_checks.py` (`feature_ranges.json`, out-of-range notes), `confidence_of` in `services/prediction.py`, `shap_cost` in `services/shap_service.py`. Group and fairness numbers come from the test split only; labels go through `fairness.label_text` so a float test file matches an int model. Before committing changes to training, metrics or fairness code, run the `ml-reviewer` subagent on the diff. M5: colours live only in `src/styles/_colors.scss` (`$light-tokens` / `$dark-tokens`, emitted as `--hc-*` custom properties; SCSS `$vars` point at them), so never write a hex colour in a component; Chart.js reads the same tokens through `core/theme/theme-colors.ts` and charts redraw on `ThemeService.changes`. Dark mode is the `dark-theme` class on `<html>`. Technical terms go through `<lib-term label="…">` (definitions in `core/utils/glossary-terms.ts`); every chart canvas has `role="img"` and a text `description` from `core/utils/chart-descriptions.ts`. Pages: `pages/dashboard` (`/inicio`, landing after login) and `pages/help` (`/ayuda`). The app is zoneless: update the view with signals or `markForCheck`, not by mutating fields after an HTTP call. M6: `mcp-server/` is the MCP server (package `hcai_mcp`, own venv and `requirements.txt`): `client.py` talks HTTP with a personal token, `tools.py` holds the tool logic as plain functions (contract-tested against the real routers with the backend venv), `server.py` only registers them. Never let it touch the DB or re-implement API checks. `start_training` is registered only with `HCAI_ALLOW_TRAINING=1`. API tokens: `services/api_tokens.py`, `Authorization: Bearer hcai_…` accepted by `get_current_user`; token management routes use `get_session_user` (cookie only). Never log or print a token.
 - Styles: `src/_variables.scss` + `src/styles/` partials. Use them instead of hard-coded colours.
-
-## Known issues (fix per ROADMAP M0–M1, don't build on them)
-
-- Projects have no owner: `ProjectContext` lacks `user_id`, `/ready-models` returns every user's projects, `/{project_id}/…` endpoints don't check ownership. Any new endpoint must take the project through an ownership check once it exists.
-- `/dataset/get-columns` is unauthenticated and has no size limit.
-- ROC points are subsampled with `fpr[::step]`, which drops the first vertical points.
-- Training parameters are constants in `dataset_training.py` (`TABULAR_TIME_LIMIT`, `presets="medium_quality"`, `test_size=0.2`, `random_state=42`); the leaderboard isn't saved.
 
 ## ML correctness rules
 
 - Metrics, ROC, confusion matrix and fairness metrics are computed on the **test** split only, and the UI says which split and how many rows.
 - Never let the target, ID columns or anything derived from the test split reach training. Splits are seeded.
 - Every training change ships with a test on a tiny dataset; slow AutoGluon runs are marked `@pytest.mark.slow` with a short `time_limit`.
+- The leaderboard has test scores for every model: show them, but never pick a model by its test score (that turns the test set into a validation set). AutoGluon picks on validation.
 
 ## Conventions
 

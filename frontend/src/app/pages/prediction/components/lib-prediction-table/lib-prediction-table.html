@@ -3,7 +3,12 @@
     <thead>
       <tr>
         <th class="col-id">Fila #</th>
-        <th class="col-pred">Prediccion del modelo</th>
+        <th class="col-pred">Predicción del modelo</th>
+        @if (hasConfidence) {
+          <th class="col-confidence"><lib-term label="Confianza"></lib-term></th>
+        } @else if (hasBand) {
+          <th class="col-confidence"><lib-term label="Intervalo del 80 %"></lib-term></th>
+        }
         @if (showExplain) {
           <th class="col-actions">Explicabilidad</th>
         }
@@ -11,13 +16,47 @@
     </thead>
     <tbody>
       @for (fila of results; track fila.rowId) {
-        <tr>
+        <tr [class.is-uncertain]="fila.lowConfidence || fila.outOfRange.length > 0">
           <td class="col-id">
             <span class="row-badge">{{ fila.rowId }}</span>
           </td>
           <td class="col-pred">
             <span class="prediction-value">{{ fila.prediction }}</span>
+            @if (fila.outOfRange.length > 0) {
+              <span class="flag flag--range">
+                <mat-icon aria-hidden="true">explore_off</mat-icon>
+                Fuera de lo visto al entrenar
+              </span>
+              <ul class="range-notes">
+                @for (note of fila.outOfRange; track note) {
+                  <li>{{ note }}</li>
+                }
+              </ul>
+            }
           </td>
+          @if (hasConfidence) {
+            <td class="col-confidence">
+              @if (fila.confidence !== null) {
+                {{ percent(fila.confidence) }}
+                @if (fila.lowConfidence) {
+                  <span class="flag flag--low">
+                    <mat-icon aria-hidden="true">help_outline</mat-icon>
+                    Baja confianza
+                  </span>
+                }
+              } @else {
+                —
+              }
+            </td>
+          } @else if (hasBand) {
+            <td class="col-confidence">
+              @if (fila.lower !== null && fila.upper !== null) {
+                {{ number(fila.lower) }} – {{ number(fila.upper) }}
+              } @else {
+                —
+              }
+            </td>
+          }
           @if (showExplain) {
             <td class="col-actions">
               <button
@@ -34,9 +73,7 @@
         </tr>
       } @empty {
         <tr>
-          <td [attr.colspan]="showExplain ? 3 : 2" class="empty-state">
-            No hay resultados para mostrar.
-          </td>
+          <td [attr.colspan]="columnCount" class="empty-state">No hay resultados para mostrar.</td>
         </tr>
       }
     </tbody>

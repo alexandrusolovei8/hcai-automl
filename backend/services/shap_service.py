@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 from typing import Any
 
@@ -116,4 +117,63 @@ def explain_tabular_prediction(
         "base_value": float(b_value),
         "explained_class": str(explained_class) if explained_class is not None else None,
         "explanations": _format_shap_explanations(row_df, shap_values),
+    }
+
+
+# ---------------------------------------------------------------------------
+# Cost estimate, shown before the user asks for an explanation.
+# KernelExplainer evaluates the model on about (2 × features + 2048) perturbed
+# rows for each of the SHAP_BACKGROUND background rows, so its cost is that
+# many single-row predictions.
+# ---------------------------------------------------------------------------
+
+SHAP_BACKGROUND = 50
+SLOW_SHAP_SECONDS = 20
+
+
+def estimate_shap_seconds(n_features: int, seconds_per_row: float) -> float:
+    evaluations = (2 * n_features + 2048) * SHAP_BACKGROUND
+    return evaluations * seconds_per_row
+
+
+def _read_json(path: Path):
+    if not path.is_file():
+        return None
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def shap_cost(model_dir: str) -> dict:
+    """Estimated time of one SHAP explanation with the stored model, and why it
+    may be slow. Unknown (older runs without timings): ``estimated_seconds`` None."""
+    folder = Path(model_dir)
+    config = _read_json(folder / "config.json") or {}
+    leaderboard = _read_json(folder / "leaderboard.json") or []
+    features = config.get("features") or []
+    test_rows = config.get("test_rows")
+    # AutoGluon answers with the model of best validation score; the stored
+    # leaderboard may be sorted by test score, so pick that row explicitly.
+    scored = [row for row in leaderboard if row.get("score_val") is not None]
+    best = (
+        max(scored, key=lambda row: row["score_val"])
+        if scored
+        else (leaderboard[0] if leaderboard else {})
+    )
+    pred_time = best.get("pred_time_test")
+    reasons = []
+    estimate = None
+    if pred_time and test_rows:
+        estimate = round(estimate_shap_seconds(len(features), pred_time / test_rows), 1)
+    if str(best.get("model", "")).startswith("WeightedEnsemble"):
+        reasons.append(
+            "el modelo es una combinación de varios modelos, y SHAP tiene que "
+            "consultarlos todos miles de veces"
+        )
+    if len(features) > 30:
+        reasons.append(f"el modelo usa {len(features)} columnas")
+    slow = estimate is not None and estimate >= SLOW_SHAP_SECONDS
+    return {
+        "estimated_seconds": estimate,
+        "slow": slow,
+        "reasons": reasons if slow else [],
     }

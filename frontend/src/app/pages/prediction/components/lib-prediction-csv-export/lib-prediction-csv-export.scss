@@ -9,8 +9,8 @@
   margin: $spacing-m 0;
   padding: $spacing-m;
   border-radius: 12px;
-  background: linear-gradient(135deg, #f7fbff 0%, #ffffff 100%);
-  border: 1px solid #dbe7f3;
+  background: linear-gradient(135deg, $background-info-soft 0%, $bg-white 100%);
+  border: 1px solid $border-info;
 }
 
 .results-actions-text {

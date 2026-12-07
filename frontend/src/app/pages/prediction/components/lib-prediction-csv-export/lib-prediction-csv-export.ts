@@ -45,7 +45,16 @@ export class LibPredictionCsvExport {
       }
     }
 
-    const headers = ['row_id', ...originalColumns, 'prediction'];
+    const hasConfidence = rows.some((r) => r.confidence !== null);
+    const hasBand = rows.some((r) => r.lower !== null && r.upper !== null);
+    const headers = [
+      'row_id',
+      ...originalColumns,
+      'prediction',
+      ...(hasConfidence ? ['confidence', 'low_confidence'] : []),
+      ...(hasBand ? ['lower_80', 'upper_80'] : []),
+      'out_of_range',
+    ];
     const csvRows = [headers.join(',')];
 
     for (const row of rows) {
@@ -55,6 +64,11 @@ export class LibPredictionCsvExport {
           this._escapeCsvValue(row.originalData?.[columnName]),
         ),
         this._escapeCsvValue(row.prediction),
+        ...(hasConfidence
+          ? [this._escapeCsvValue(row.confidence), this._escapeCsvValue(row.lowConfidence)]
+          : []),
+        ...(hasBand ? [this._escapeCsvValue(row.lower), this._escapeCsvValue(row.upper)] : []),
+        this._escapeCsvValue(row.outOfRange.join('; ')),
       ];
 
       csvRows.push(values.join(','));

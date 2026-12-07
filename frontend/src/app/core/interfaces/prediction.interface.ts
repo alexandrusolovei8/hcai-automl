@@ -44,12 +44,37 @@ export interface BatchPredictionRowDTO {
   row_id: number;
   prediction: string;
   original_data: Record<string, unknown>;
+  confidence?: number | null;
+  low_confidence?: boolean;
+  lower?: number | null;
+  upper?: number | null;
+  out_of_range?: string[];
 }
 
 export interface BatchPredictionRow {
   rowId: number;
   prediction: string;
   originalData: Record<string, unknown>;
+  /** Classification: probability of the predicted class. */
+  confidence: number | null;
+  lowConfidence: boolean;
+  /** Time series: 80 % band. */
+  lower: number | null;
+  upper: number | null;
+  /** Values the model never saw when training. */
+  outOfRange: string[];
+}
+
+export interface ShapCostDTO {
+  estimated_seconds: number | null;
+  slow: boolean;
+  reasons: string[];
+}
+
+export interface ShapCost {
+  estimatedSeconds: number | null;
+  slow: boolean;
+  reasons: string[];
 }
 
 export interface BatchPredictionResponseDTO {
@@ -88,7 +113,30 @@ export interface ShapData {
   explanations: ShapExplanation[];
 }
 
+export type EvaluationSource = 'holdout' | 'test_file' | 'openml' | 'last_steps';
+
+/** Which data the metrics were computed on (absent for models trained before it was stored). */
+export interface EvaluationSetDTO {
+  split: 'test';
+  source: EvaluationSource;
+  rows: number;
+  train_rows?: number;
+  test_fraction?: number | null;
+  prediction_length?: number;
+  test_file?: boolean;
+}
+
+export interface EvaluationSet {
+  source: EvaluationSource;
+  rows: number;
+  trainRows: number | null;
+  testFraction: number | null;
+  predictionLength: number | null;
+  fromTestFile: boolean;
+}
+
 export interface MetricsResponseDTO {
+  evaluation?: EvaluationSetDTO;
   accuracy?: number;
   roc_auc?: number;
   roc_curve?: {
@@ -114,6 +162,7 @@ export interface MetricsResponseDTO {
 }
 
 export interface MetricsResponse {
+  evaluation?: EvaluationSet;
   accuracy?: number;
   rocAuc?: number;
   rocCurve?: {

@@ -1,0 +1,48 @@
+@use '../../../variables' as *;
+
+:host {
+  display: block;
+  max-width: 900px;
+}
+
+h2 {
+  margin: $spacing-l 0 $spacing-s;
+  font-size: $fs-subtitle;
+  color: $text-color-title;
+}
+
+.help-guide ol {
+  margin: 0;
+  padding-left: $spacing-l;
+  line-height: 1.6;
+}
+
+.search {
+  width: 100%;
+  max-width: 420px;
+}
+
+.result-count,
+.empty {
+  color: $text-color-muted;
+  font-size: $fs-small;
+}
+
+.terms {
+  margin: 0;
+}
+
+.term-row {
+  padding: $spacing-s 0;
+  border-bottom: $border-width-thin solid $border-card;
+
+  dt {
+    font-weight: $fw-semi-bold;
+    color: $text-color-dark;
+  }
+
+  dd {
+    margin: $spacing-xs 0 0;
+    line-height: 1.5;
+  }
+}

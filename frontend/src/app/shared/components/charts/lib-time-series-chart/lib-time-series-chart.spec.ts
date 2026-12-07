@@ -8,9 +8,8 @@ describe('LibTimeSeriesChart', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [LibTimeSeriesChart]
-    })
-    .compileComponents();
+      imports: [LibTimeSeriesChart],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(LibTimeSeriesChart);
     component = fixture.componentInstance;

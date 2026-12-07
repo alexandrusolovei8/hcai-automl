@@ -1,0 +1,80 @@
+@use '../../../variables' as *;
+
+.muted {
+  color: $text-color-muted;
+}
+
+.error {
+  padding: $spacing-s $spacing-m;
+  border: $border-width-thin solid $alert-border;
+  border-radius: $border-radius-md;
+  background: $alert-bg;
+  color: $alert-text;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $spacing-s;
+  padding: $spacing-xl;
+  color: $text-color-muted;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: $spacing-m;
+  margin: $spacing-m 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+  padding: $spacing-m;
+  border: $border-width-thin solid $border-card;
+  border-radius: $border-radius-card;
+  background: $bg-white;
+
+  p {
+    margin: 0;
+  }
+}
+
+.project-name {
+  margin: 0;
+  font-size: $fs-subtitle;
+  color: $text-color-title;
+  overflow-wrap: anywhere;
+}
+
+.project-kind,
+.date {
+  color: $text-color-muted;
+  font-size: $fs-small;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: $spacing-xs;
+  font-weight: $fw-semi-bold;
+
+  &[data-status='ready'] mat-icon {
+    color: $color-success;
+  }
+
+  &[data-status='failed'] mat-icon {
+    color: $alert-text;
+  }
+}
+
+.actions {
+  display: flex;
+  gap: $spacing-xs;
+  margin-top: auto;
+  padding-top: $spacing-s;
+}

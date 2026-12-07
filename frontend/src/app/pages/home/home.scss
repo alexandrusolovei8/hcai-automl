@@ -98,7 +98,7 @@ h1 {
   box-shadow: 0 12px 28px $shadow-card;
 
   &:hover {
-    border-color: rgba(63, 81, 181, 0.32);
+    border-color: color-mix(in srgb, $primary-color 32%, transparent);
     background: $background-soft;
   }
 }
@@ -114,7 +114,7 @@ h1 {
     padding: 22px;
     border: $border-width-thin solid $border-info;
     border-radius: 8px;
-    background: rgba(255, 255, 255, 0.82);
+    background: color-mix(in srgb, $bg-white 82%, transparent);
     box-shadow: 0 10px 24px $shadow-card-soft;
   }
 
