@@ -461,10 +461,9 @@ class ExperimentTrainingTests(unittest.TestCase):
             {"metric": "roc_auc", "value": 0.88, "higher_is_better": True},
         )
         self.assertIsNotNone(experiment.fit_seconds)
-        self.assertTrue(
-            experiment.model_path.endswith(
-                f"project_{self.project_id}/experiment_{experiment_id}"
-            )
+        self.assertEqual(
+            Path(experiment.model_path).parts[-2:],
+            (f"project_{self.project_id}", f"experiment_{experiment_id}"),
         )
 
         project = self.get(models.ProjectContext, self.project_id)
