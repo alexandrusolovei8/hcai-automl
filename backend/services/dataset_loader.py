@@ -1,6 +1,7 @@
 import os
 import re
 
+import numpy as np
 import openml
 import pandas as pd
 
@@ -59,6 +60,72 @@ def _extract_attribute_descriptions(description: str) -> dict[str, str]:
         attributes[name] = cleaned
 
     return attributes
+
+
+# Rows read from a CSV to check that it parses when only its columns are needed.
+COLUMN_CHECK_ROWS = 100
+
+
+def _is_csv(path: str) -> bool:
+    return os.path.splitext(path)[1].lower() == ".csv"
+
+
+def load_column_names(path: str) -> list[str]:
+    """Column names of a dataset without loading all of it.
+
+    A CSV is read up to ``COLUMN_CHECK_ROWS`` rows: enough to reject a file
+    that does not parse, and a 300 MB upload no longer needs ~1 GB of memory
+    just to show its columns. Other formats are small and read whole.
+    """
+    if _is_csv(path):
+        return pd.read_csv(path, nrows=COLUMN_CHECK_ROWS).columns.tolist()
+    return load_dataframe_by_type(path).columns.tolist()
+
+
+def count_csv_rows(path: str) -> int:
+    """Data rows (records) of a CSV, counted by the same parser that reads it.
+
+    Physical lines are not records: a quoted text field can span lines. Only
+    the first column is kept, in chunks, so memory stays small.
+    """
+    return sum(
+        len(chunk) for chunk in pd.read_csv(path, usecols=[0], chunksize=200_000)
+    )
+
+
+def load_full_column(path: str, column: str) -> pd.Series:
+    """One whole column of a dataset, for checks a sample cannot answer."""
+    if _is_csv(path):
+        return pd.read_csv(path, usecols=[column])[column]
+    return load_dataframe_by_type(path)[column]
+
+
+def load_dataframe_sample(
+    path: str, max_rows: int, seed: int = 0
+) -> tuple[pd.DataFrame, int]:
+    """A seeded random sample of at most ``max_rows`` rows, and the total rows.
+
+    Only CSV files are sampled while reading (the rows left out are never
+    parsed); other formats are loaded whole and then sampled.
+    """
+    if not _is_csv(path):
+        df = load_dataframe_by_type(path)
+        total = len(df)
+        if total > max_rows:
+            df = df.sample(n=max_rows, random_state=seed).sort_index()
+        return df, total
+
+    total = count_csv_rows(path)
+    if total <= max_rows:
+        return pd.read_csv(path), total
+
+    rng = np.random.default_rng(seed)
+    keep = rng.choice(total, size=max_rows, replace=False)
+    skip = np.ones(total, dtype=bool)
+    skip[keep] = False
+    # File line 0 is the header; data row i is file line i + 1.
+    skip_lines = set((np.flatnonzero(skip) + 1).tolist())
+    return pd.read_csv(path, skiprows=skip_lines), total
 
 
 def load_dataframe_by_type(path: str) -> pd.DataFrame:

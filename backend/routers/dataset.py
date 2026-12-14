@@ -39,11 +39,13 @@ from services.automl import (
     TIME_SERIES_PRESETS,
     TIME_SERIES_TIME_LIMIT,
 )
-from services.data_quality import profile_dataset
+from services.data_quality import confirm_likely_ids, profile_dataset
 from services.dataset_loader import (
     get_openml_columns,
-    load_dataframe_by_type,
+    load_column_names,
+    load_dataframe_sample,
     load_from_openml,
+    load_full_column,
 )
 from services.dataset_training import run_experiment_training
 from services.project_access import get_owned_project
@@ -52,6 +54,10 @@ from services.uploads import resolve_user_dataset, save_upload, user_datasets_di
 logger = logging.getLogger(__name__)
 
 project_router = APIRouter()
+
+# The data-quality report of a large file is computed on a seeded random sample
+# of this many rows, so a 300 MB upload does not exhaust the backend's memory.
+DATA_QUALITY_MAX_ROWS = 20_000
 
 OPENML_ERROR = (
     "No se pudo leer la tarea de OpenML. Comprueba el número de tarea "
@@ -236,7 +242,7 @@ async def get_columns_from_dataset(
     path = await save_upload(file, user_datasets_dir(current_user))
 
     try:
-        df = load_dataframe_by_type(str(path))
+        columns = load_column_names(str(path))
     except Exception:
         logger.exception("Could not read uploaded dataset %s", path.name)
         path.unlink(missing_ok=True)
@@ -248,7 +254,7 @@ async def get_columns_from_dataset(
             ),
         )
 
-    return {"columns": df.columns.tolist(), "file_path": path.name}
+    return {"columns": columns, "file_path": path.name}
 
 
 # Data-quality report of an uploaded file or an OpenML task, shown in the
@@ -266,10 +272,11 @@ def get_data_quality(
             logger.exception("Could not load OpenML task %s", request.openml_task_id)
             raise HTTPException(status_code=400, detail=OPENML_ERROR)
         df = X_train.assign(**{label: y_train})
+        total_rows = len(df)
     elif request.file_path:
         path = resolve_user_dataset(current_user, request.file_path)
         try:
-            df = load_dataframe_by_type(path)
+            df, total_rows = load_dataframe_sample(path, DATA_QUALITY_MAX_ROWS)
         except Exception:
             logger.exception("Could not read dataset for the data-quality report")
             raise HTTPException(
@@ -278,12 +285,20 @@ def get_data_quality(
     else:
         raise HTTPException(status_code=422, detail="Indica el dataset que revisar.")
 
-    return profile_dataset(
+    report = profile_dataset(
         df,
         target=request.target,
         problem_type=request.problem_type,
         skip_columns=tuple(request.skip_columns),
     )
+    if total_rows > len(df):
+        report["rows"] = total_rows
+        report["sampled_rows"] = len(df)
+        if request.file_path:
+            report = confirm_likely_ids(
+                report, lambda column: load_full_column(path, column)
+            )
+    return report
 
 
 # Endpoint para obtener las columnas de un dataset de OpenML

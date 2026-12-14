@@ -32,6 +32,8 @@ class DataQualityWarning(BaseModel):
 
 class DataQualityReport(BaseModel):
     rows: int
+    # Set when the numbers come from a random sample of ``rows``.
+    sampled_rows: Optional[int] = None
     columns: list[ColumnProfile]
     warnings: list[DataQualityWarning]
     too_small: bool
