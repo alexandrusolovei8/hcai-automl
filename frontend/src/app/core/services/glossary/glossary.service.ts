@@ -3,7 +3,7 @@ import { inject, Injectable } from '@angular/core';
 import { environment } from '../../../../environments/environment';
 import { map, Observable } from 'rxjs';
 import { GlossaryTerms, GlossaryTermsDTO } from '../../interfaces/glossary.interface';
-import { GlossaryMapper } from '../../../shared/components/lib-glossary-legend/glossary.mapper';
+import { GlossaryMapper } from './glossary.mapper';
 
 @Injectable({
   providedIn: 'root',
