@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
+import { provideRouter } from '@angular/router';
 import { DatasetConfig } from './dataset-config';
 
 describe('DatasetConfig', () => {
@@ -9,6 +10,7 @@ describe('DatasetConfig', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [DatasetConfig],
+      providers: [provideRouter([])],
     }).compileComponents();
 
     fixture = TestBed.createComponent(DatasetConfig);

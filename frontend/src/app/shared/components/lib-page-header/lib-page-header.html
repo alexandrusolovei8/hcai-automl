@@ -18,7 +18,8 @@
     <div class="help-message">
       <mat-icon>info</mat-icon>
       <p>
-        {{ helpText }} <strong>{{ helpHighlight }}</strong> {{ helpTextAfter }}
+        {{ helpText }} <a class="help-link" routerLink="/ayuda">{{ helpHighlight }}</a>
+        {{ helpTextAfter }}
       </p>
     </div>
   }
