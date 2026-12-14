@@ -22,6 +22,8 @@ export class LibStepActions {
   @Input() datasetScope = '';
   @Input() datasetCriticality = '';
   @Input() isSaving = false;
+  /** Step 1 files are uploading: the next button waits instead of sending them again. */
+  @Input() isLoadingColumns = false;
 
   @Output() previous = new EventEmitter<void>();
   @Output() nextFromFile = new EventEmitter<void>();

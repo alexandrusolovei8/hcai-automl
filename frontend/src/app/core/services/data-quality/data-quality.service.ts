@@ -11,6 +11,7 @@ import {
 export function toDataQualityReport(dto: DataQualityReportDTO): DataQualityReport {
   return {
     rows: dto.rows,
+    sampledRows: dto.sampled_rows ?? null,
     columns: dto.columns.map((c) => ({
       name: c.name,
       kind: c.kind,

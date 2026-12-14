@@ -54,6 +54,11 @@ import { LibExperimentsList } from '../../shared/components/lib-experiments-list
 import { confirmAction } from '../../shared/components/lib-confirm-dialog/lib-confirm-dialog';
 import { LibModelCard } from '../../shared/components/lib-model-card/lib-model-card';
 import { ExperimentDetail } from '../../core/interfaces/experiment.interface';
+import {
+  missingTestColumns,
+  testFileMissingColumnsNote,
+  testFileTargetProblem,
+} from '../../core/utils/test-file-columns';
 
 @Component({
   selector: 'app-dataset-config',
@@ -95,6 +100,10 @@ export class DatasetConfig extends DatasetConfigDirective implements OnInit, OnD
   userName: string | null = null;
   userFile: File | null = null;
   testFile: File | null = null;
+  /** True while the files of step 1 are being uploaded and read. */
+  isLoadingColumns = false;
+  /** Training columns the separate test file lacks ("Dos archivos" only). */
+  missingInTestFile: string[] = [];
   problemType = 'classification';
   datasetSource: DatasetSourceType = 'file';
   openmlTaskId = '';
@@ -293,6 +302,7 @@ export class DatasetConfig extends DatasetConfigDirective implements OnInit, OnD
     this.testFile = null;
     this.datasetPath = '';
     this.testDatasetPath = null;
+    this.missingInTestFile = [];
     this.openmlTaskId = '';
     this.datasetDescription = null;
     this._clearColumnSelection();
@@ -300,7 +310,11 @@ export class DatasetConfig extends DatasetConfigDirective implements OnInit, OnD
   }
 
   getTableColumns() {
-    if (!this.userFile) return;
+    // One upload at a time: repeated clicks used to start several uploads of
+    // the same large file and run the backend out of memory.
+    if (!this.userFile || this.isLoadingColumns) return;
+    this.isLoadingColumns = true;
+    this.missingInTestFile = [];
 
     this._datasetConfigService.sendDataset(this.userFile).subscribe({
       next: (response) => {
@@ -313,6 +327,7 @@ export class DatasetConfig extends DatasetConfigDirective implements OnInit, OnD
       },
       error: (error) => {
         console.error('Error al enviar el dataset:', error);
+        this._stopLoadingColumns();
         this._notifyError(error, 'No se pudo subir el dataset.');
       },
     });
@@ -364,8 +379,21 @@ export class DatasetConfig extends DatasetConfigDirective implements OnInit, OnD
     this._dataQuality$.next();
   }
 
+  /** Blocks step 2 when the test file lacks the chosen target. */
+  get testFileTargetProblem(): string | null {
+    return testFileTargetProblem(this.selectedTarget?.columnName ?? null, this.missingInTestFile);
+  }
+
+  get testFileMissingColumnsNote(): string | null {
+    return testFileMissingColumnsNote(
+      this.selectedTarget?.columnName ?? null,
+      this.missingInTestFile.filter((c) => !this.trainingConfig.excludedColumns.includes(c)),
+    );
+  }
+
   get canProceedFromStep2(): boolean {
     if (!this.selectedTarget) return false;
+    if (this.testFileTargetProblem) return false;
     if (this.isTimeSeries && !this.selectedTimeColumn) return false;
     return true;
   }
@@ -552,6 +580,7 @@ export class DatasetConfig extends DatasetConfigDirective implements OnInit, OnD
     this.datasetCriticality = '';
     this.datasetPath = '';
     this.testDatasetPath = null;
+    this.missingInTestFile = [];
     this.datasetDescription = null;
     this.detectedColumns = [];
     this.selectedTarget = null;
@@ -688,10 +717,15 @@ export class DatasetConfig extends DatasetConfigDirective implements OnInit, OnD
     this._datasetConfigService.sendDataset(this.testFile).subscribe({
       next: (testResponse) => {
         this.testDatasetPath = testResponse.datasetPath;
+        this.missingInTestFile = missingTestColumns(
+          this.detectedColumns.map((c) => c.columnName),
+          testResponse.columnNames,
+        );
         this._goToSecondStep();
       },
       error: (error) => {
         console.error('Error al enviar el dataset de test:', error);
+        this._stopLoadingColumns();
         this._notifyError(error, 'No se pudo subir el dataset de test.');
       },
     });
@@ -701,7 +735,13 @@ export class DatasetConfig extends DatasetConfigDirective implements OnInit, OnD
     this._notificationService.showNotification(apiErrorMessage(error, fallback), 'Cerrar', 5000);
   }
 
+  private _stopLoadingColumns(): void {
+    this.isLoadingColumns = false;
+    this._refreshViewAfterCurrentCheck();
+  }
+
   private _goToSecondStep(): void {
+    this.isLoadingColumns = false;
     this.currentStep = 2;
     // Exclusions only make sense for the columns of the dataset just loaded.
     const names = new Set(this.detectedColumns.map((c) => c.columnName));

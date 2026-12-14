@@ -27,6 +27,7 @@ export interface DataQualityWarningDTO {
 
 export interface DataQualityReportDTO {
   rows: number;
+  sampled_rows?: number | null;
   columns: ColumnProfileDTO[];
   warnings: DataQualityWarningDTO[];
   too_small: boolean;
@@ -44,6 +45,8 @@ export type DataQualityWarning = DataQualityWarningDTO;
 
 export interface DataQualityReport {
   rows: number;
+  /** Set when the numbers come from a random sample of a large file. */
+  sampledRows: number | null;
   columns: ColumnProfile[];
   warnings: DataQualityWarning[];
   tooSmall: boolean;

@@ -38,6 +38,19 @@
       (idColumnChanged)="onIdColumnChanged($event)"
     ></lib-dataset-columns-step>
 
+    @if (testFileTargetProblem; as problem) {
+      <p class="test-file-alert test-file-alert--error" role="alert">
+        <mat-icon aria-hidden="true">error</mat-icon>
+        <span>{{ problem }}</span>
+      </p>
+    }
+    @if (testFileMissingColumnsNote; as note) {
+      <p class="test-file-alert" role="status">
+        <mat-icon aria-hidden="true">warning</mat-icon>
+        <span>{{ note }}</span>
+      </p>
+    }
+
     <lib-data-quality
       [report]="dataQualityReport"
       [isLoading]="isLoadingDataQuality"
@@ -80,6 +93,7 @@
       [datasetScope]="datasetScope"
       [datasetCriticality]="datasetCriticality"
       [isSaving]="isSaving"
+      [isLoadingColumns]="isLoadingColumns"
       (previous)="goToPreviousStep()"
       (nextFromFile)="getTableColumns()"
       (nextFromOpenML)="getTableColumnsFromOpenML()"

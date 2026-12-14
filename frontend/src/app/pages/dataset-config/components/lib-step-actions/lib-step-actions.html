@@ -19,11 +19,15 @@
         class="nav-button nav-button--next"
         mat-raised-button
         color="primary"
-        [disabled]="!userFile"
+        [disabled]="!userFile || isLoadingColumns"
         (click)="nextFromFile.emit()"
         type="button"
       >
-        Siguiente <mat-icon>arrow_forward</mat-icon>
+        @if (isLoadingColumns) {
+          Subiendo y leyendo… <mat-icon class="spin">autorenew</mat-icon>
+        } @else {
+          Siguiente <mat-icon>arrow_forward</mat-icon>
+        }
       </button>
     }
     @if (datasetSource === 'two_files') {
@@ -31,11 +35,15 @@
         class="nav-button nav-button--next"
         mat-raised-button
         color="primary"
-        [disabled]="!userFile || !testFile"
+        [disabled]="!userFile || !testFile || isLoadingColumns"
         (click)="nextFromFile.emit()"
         type="button"
       >
-        Siguiente <mat-icon>arrow_forward</mat-icon>
+        @if (isLoadingColumns) {
+          Subiendo y leyendo… <mat-icon class="spin">autorenew</mat-icon>
+        } @else {
+          Siguiente <mat-icon>arrow_forward</mat-icon>
+        }
       </button>
     }
     @if (datasetSource === 'openml') {
@@ -50,6 +58,11 @@
         Siguiente <mat-icon>arrow_forward</mat-icon>
       </button>
     }
+  }
+  @if (isLoadingColumns) {
+    <p class="visually-hidden" role="status">
+      Subiendo y leyendo los archivos. Con archivos grandes puede tardar un poco.
+    </p>
   }
   @if (currentStep === 2) {
     <button
