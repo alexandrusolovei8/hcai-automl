@@ -129,6 +129,34 @@ def _validate_target_column_exists(df: pd.DataFrame, target_col: str) -> None:
         )
 
 
+def _validate_test_file_columns(
+    train_df: pd.DataFrame,
+    test_df: pd.DataFrame,
+    target_col: str,
+    config: TrainingConfig,
+) -> None:
+    """A separate test file must hold the target and every training column."""
+    if target_col not in test_df.columns:
+        raise UserFacingError(
+            f"El archivo de test no tiene la columna objetivo '{target_col}', así "
+            "que no se puede medir el modelo con él. Suele pasar con el test de "
+            "una competición, que no trae las respuestas. Usa la opción "
+            "'Un archivo' con tu archivo de entrenamiento o sube un test que "
+            "incluya esa columna."
+        )
+    excluded = set(config.excluded_columns)
+    missing = [
+        c for c in train_df.columns if c not in test_df.columns and c not in excluded
+    ]
+    if missing:
+        shown = ", ".join(f"'{c}'" for c in missing[:5])
+        more = f" y {len(missing) - 5} más" if len(missing) > 5 else ""
+        raise UserFacingError(
+            f"Al archivo de test le faltan columnas del de entrenamiento: "
+            f"{shown}{more}. Los dos archivos deben tener las mismas columnas."
+        )
+
+
 def experiment_save_path(project_id: int, experiment_id: int) -> Path:
     return (
         BASE_DIR
@@ -201,6 +229,7 @@ def _train_tabular(
         _validate_target_column_exists(train_data, target_col)
         if project.test_file_path:
             test_data = load_dataframe_by_type(project.test_file_path)
+            _validate_test_file_columns(train_data, test_data, target_col, config)
             evaluation = _tabular_evaluation("test_file", len(train_data), None)
         else:
             train_data, test_data = automl.split_tabular(train_data, config, target_col)
