@@ -230,3 +230,20 @@ def profile_dataset(
         "warnings": warnings,
         "too_small": rows < MIN_ROWS_FOR_STATS,
     }
+
+
+def confirm_likely_ids(report: dict, full_column) -> dict:
+    """Re-check "likely ID" warnings of a sampled report on the whole column.
+
+    A share of distinct values is not stable under sampling: a feature with
+    60,000 distinct values in 177,000 rows can be all-distinct in a sample of
+    20,000. ``full_column(name)`` returns the whole column.
+    """
+    kept = []
+    for warning in report["warnings"]:
+        if warning["code"] == "likely_id" and warning["column"] is not None:
+            series = full_column(warning["column"])
+            if not _likely_id(series, len(series)):
+                continue
+        kept.append(warning)
+    return {**report, "warnings": kept}

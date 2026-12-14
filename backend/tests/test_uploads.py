@@ -23,6 +23,7 @@ from sqlalchemy.pool import StaticPool  # noqa: E402
 
 from db import models  # noqa: E402
 from db.database import Base, get_db  # noqa: E402
+from routers import dataset as dataset_router  # noqa: E402
 from routers.dataset import project_router  # noqa: E402
 from services import uploads  # noqa: E402
 from services.auth_utils import create_access_token  # noqa: E402
@@ -202,6 +203,35 @@ class UploadTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200, response.text)
         found = {(w["code"], w["column"]) for w in response.json()["warnings"]}
         self.assertEqual(found, {("likely_id", "client"), ("imbalance", "target")})
+
+    def test_columns_of_a_large_csv_come_from_its_first_rows(self):
+        # A 300 MB CSV used to be parsed whole just to list its columns, which
+        # killed the backend on a 2 GB Docker VM. A broken row far down the
+        # file proves that only the first rows are read now.
+        rows = "".join(f"{i},{i % 2}\n" for i in range(500))
+        content = ("feature,target\n" + rows + "1,2,3,4\n").encode()
+        response = self.upload(self.client_for("alice@example.com"), content)
+        self.assertEqual(response.status_code, 200, response.text)
+        self.assertEqual(response.json()["columns"], ["feature", "target"])
+
+    def test_data_quality_of_a_large_file_uses_a_sample(self):
+        alice = self.client_for("alice@example.com")
+        rows = "".join(f"{i % 7},{i % 2}\n" for i in range(200))
+        name = self.upload(alice, ("feature,target\n" + rows).encode()).json()[
+            "file_path"
+        ]
+        with mock.patch.object(dataset_router, "DATA_QUALITY_MAX_ROWS", 50):
+            response = alice.post("/dataset/data-quality", json={"file_path": name})
+        self.assertEqual(response.status_code, 200, response.text)
+        body = response.json()
+        self.assertEqual(body["rows"], 200)
+        self.assertEqual(body["sampled_rows"], 50)
+
+    def test_data_quality_of_a_small_file_is_not_sampled(self):
+        alice = self.client_for("alice@example.com")
+        name = self.upload(alice).json()["file_path"]
+        body = alice.post("/dataset/data-quality", json={"file_path": name}).json()
+        self.assertIsNone(body["sampled_rows"])
 
     def test_data_quality_rejects_other_users_file(self):
         name = self.upload(self.client_for("alice@example.com")).json()["file_path"]

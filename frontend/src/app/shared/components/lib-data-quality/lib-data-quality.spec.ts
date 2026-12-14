@@ -53,6 +53,13 @@ describe('LibDataQuality', () => {
     expect(element.textContent).toContain('12.000 filas revisadas: 2 avisos.');
   });
 
+  it('says when the report comes from a sample of a large file', () => {
+    const sampled = { ...REPORT, rows: 177024, sampledRows: 20000 };
+    expect(render({ report: sampled }).textContent).toContain(
+      'Muestra al azar de 20.000 de 177.024 filas revisadas: 2 avisos.',
+    );
+  });
+
   it('shows empty values per column only for columns that have them', () => {
     const rows = render({ report: REPORT }).querySelectorAll('.nulls tbody tr');
     expect(rows).toHaveLength(1);

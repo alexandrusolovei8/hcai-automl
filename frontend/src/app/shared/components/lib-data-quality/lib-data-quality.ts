@@ -31,7 +31,10 @@ export class LibDataQuality {
   get summary(): string {
     if (!this.report) return '';
     const count = this.report.warnings.length;
-    const rows = this.report.rows.toLocaleString('es-ES');
+    const total = this.report.rows.toLocaleString('es-ES');
+    const rows = this.report.sampledRows
+      ? `Muestra al azar de ${this.report.sampledRows.toLocaleString('es-ES')} de ${total}`
+      : total;
     if (count === 0) return `${rows} filas revisadas: no hemos encontrado problemas evidentes.`;
     return `${rows} filas revisadas: ${count === 1 ? '1 aviso' : `${count} avisos`}.`;
   }
