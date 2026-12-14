@@ -54,6 +54,7 @@ import { LibExperimentsList } from '../../shared/components/lib-experiments-list
 import { confirmAction } from '../../shared/components/lib-confirm-dialog/lib-confirm-dialog';
 import { LibModelCard } from '../../shared/components/lib-model-card/lib-model-card';
 import { ExperimentDetail } from '../../core/interfaces/experiment.interface';
+import { retryWhileServerRestarts } from '../../core/utils/server-restart-retry';
 import {
   missingTestColumns,
   testFileMissingColumnsNote,
@@ -85,6 +86,8 @@ import {
 })
 export class DatasetConfig extends DatasetConfigDirective implements OnInit, OnDestroy {
   private readonly _trainingPollIntervalMs = 3000;
+  /** True while the status poll waits for a restarting server. */
+  isReconnecting = false;
 
   private _authService = inject(AuthService);
   private _datasetConfigService = inject(DatasetConfigService);
@@ -607,12 +610,22 @@ export class DatasetConfig extends DatasetConfigDirective implements OnInit, OnD
     timer(0, this._trainingPollIntervalMs)
       .pipe(
         switchMap(() => this._datasetConfigService.getTrainingStatus(projectId)),
+        // If the server dies (usually out of memory) Docker restarts it: wait
+        // for it instead of reporting the training as unreachable.
+        retryWhileServerRestarts(() => {
+          this.isReconnecting = true;
+          this._refreshViewAfterCurrentCheck();
+        }),
         takeUntil(this._destroy$),
         takeWhile((status) => this._isTrainingPending(status.status), true),
       )
       .subscribe({
-        next: (status) => this._handleTrainingStatus(status),
+        next: (status) => {
+          this.isReconnecting = false;
+          this._handleTrainingStatus(status);
+        },
         error: (err) => {
+          this.isReconnecting = false;
           console.error('Error consultando el estado del entrenamiento:', err);
           this.trainingErrorMessage = 'No se pudo consultar el estado del entrenamiento.';
           this.trainingStatus = 'failed';
