@@ -18,6 +18,7 @@ from schemas.training import TrainingConfig
 from services import automl
 from services.errors import UserFacingError
 from services.experiments import activate_experiment, main_metric_of
+from services.memory_check import check_memory_for_training
 from services.model_cache import forget_predictor
 
 from .dataset_loader import load_dataframe_by_type, load_from_openml
@@ -36,7 +37,9 @@ MEMORY_TRAINING_ERROR = (
     "filas o columnas."
 )
 INTERRUPTED_TRAINING_ERROR = (
-    "El servidor se reinició mientras se entrenaba este experimento. Vuelve a lanzarlo."
+    "El servidor se reinició mientras se entrenaba este experimento. La causa más "
+    "habitual es que se quedó sin memoria: si el dataset es grande, da más memoria "
+    "a Docker o entrena con menos filas, y vuelve a lanzarlo."
 )
 
 
@@ -374,6 +377,8 @@ def run_experiment_training(experiment_id: int) -> None:
 
         reporter = _ExperimentReporter(db, experiment)
         target_col = _get_target_column(db, project.id)
+        if not project.openml_task_id:
+            check_memory_for_training([project.file_path, project.test_file_path])
         started = time.perf_counter()
         if project.problem_type == "time_series":
             result = _train_time_series(
