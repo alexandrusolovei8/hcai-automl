@@ -1,4 +1,4 @@
-import { GlossaryTermsDTO, GlossaryTerms } from '../../../core/interfaces/glossary.interface';
+import { GlossaryTermsDTO, GlossaryTerms } from '../../interfaces/glossary.interface';
 
 export class GlossaryMapper {
   static toGlossaryTermsDomain(dto: GlossaryTermsDTO): GlossaryTerms {

@@ -19,7 +19,6 @@ import { PredictionDirective } from './prediction.directive';
 import { AuthService } from '../../core/services/auth/auth.service';
 import { MatDialog } from '@angular/material/dialog';
 import { LibShapDialog } from './components/lib-shap-dialog/lib-shap-dialog';
-import { LibGlossaryLegend } from '../../shared/components/lib-glossary-legend/lib-glossary-legend';
 import { DataColumnDefinition } from '../../core/interfaces/column-def.interface';
 import { LibPageHeader } from '../../shared/components/lib-page-header/lib-page-header';
 import { LibPredictionSetupCard } from './components/lib-prediction-setup-card/lib-prediction-setup-card';
@@ -40,7 +39,6 @@ import { ExperimentDetail } from '../../core/interfaces/experiment.interface';
     MatCardModule,
     MatButtonModule,
     MatIconModule,
-    LibGlossaryLegend,
     LibPageHeader,
     LibPredictionSetupCard,
     LibPredictionResults,

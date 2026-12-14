@@ -41,7 +41,6 @@ import {
   TrainingStatus,
 } from '../../core/interfaces/dataset-config.interface';
 import { MetricsResponse } from '../../core/interfaces/prediction.interface';
-import { LibGlossaryLegend } from '../../shared/components/lib-glossary-legend/lib-glossary-legend';
 import { LibPageHeader } from '../../shared/components/lib-page-header/lib-page-header';
 import { LibPageCard } from '../../shared/components/lib-page-card/lib-page-card';
 import { LibDatasetSourceCard } from './components/lib-dataset-source-card/lib-dataset-source-card';
@@ -62,7 +61,6 @@ import { ExperimentDetail } from '../../core/interfaces/experiment.interface';
     MatButtonModule,
     MatIconModule,
     MatProgressBarModule,
-    LibGlossaryLegend,
     LibPageHeader,
     LibPageCard,
     LibDatasetSourceCard,
