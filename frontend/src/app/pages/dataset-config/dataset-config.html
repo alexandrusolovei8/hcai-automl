@@ -122,6 +122,12 @@
               <mat-progress-bar mode="indeterminate"></mat-progress-bar>
             }
             <p class="training-progress-text">{{ trainingProgressText }}</p>
+            @if (isReconnecting) {
+              <p class="training-progress-text">
+                Se ha perdido la conexión con el servidor. Puede que se esté reiniciando (a menudo
+                por falta de memoria); seguimos esperando…
+              </p>
+            }
             @if (isCancelRequested) {
               <p class="training-progress-text">
                 Cancelando: se detendrá antes del siguiente paso…
