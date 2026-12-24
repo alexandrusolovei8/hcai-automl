@@ -37,10 +37,10 @@ def _get_target_entry(db: Session, project_id: int) -> DataDictionary | None:
     )
 
 
-async def _load_upload_dataframe(file: UploadFile) -> pd.DataFrame:
+def _load_upload_dataframe(file: UploadFile) -> pd.DataFrame:
     # Same extension and size checks as dataset uploads; the file is temporary.
     with tempfile.TemporaryDirectory() as tmp_dir:
-        path = await save_upload(file, Path(tmp_dir))
+        path = save_upload(file, Path(tmp_dir))
         try:
             return load_dataframe_by_type(str(path))
         except Exception:

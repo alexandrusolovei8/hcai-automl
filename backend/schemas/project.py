@@ -1,7 +1,7 @@
 from datetime import datetime
-from typing import Any, List, Optional
+from typing import Any, List, Literal, Optional
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 from schemas.dictionary import DataDictionaryCreate
 from schemas.enums import CriticalityEnum, ExperimentStatus, ProjectStatus
@@ -13,13 +13,27 @@ class ProjectBase(BaseModel):
     criticality: CriticalityEnum
 
 
+# What the form offers plus AutoGluon's own names.
+RequestedProblemType = Literal[
+    "classification", "binary", "multiclass", "regression", "time_series"
+]
+
+
 class ProjectCreate(ProjectBase):
-    problem_type: Optional[str] = None
+    name: str = Field(max_length=120)
+    problem_type: Optional[RequestedProblemType] = None
     file_path: str
     test_file_path: Optional[str] = None
     openml_task_id: Optional[int] = None
     dataset_description: Optional[str] = None
     columns: List[DataDictionaryCreate]
+
+    @field_validator("name")
+    @classmethod
+    def name_not_blank(cls, value: str) -> str:
+        if not value.strip():
+            raise ValueError("El nombre del proyecto no puede estar vacío")
+        return value.strip()
 
 
 class DatasetAttributeItem(BaseModel):
@@ -130,8 +144,19 @@ class ProjectOverview(BaseModel):
     criticality: Optional[str] = None
     openml_task_id: Optional[int] = None
     active_experiment_id: Optional[int] = None
+    # A second file was uploaded as the test set (no holdout split).
+    has_test_file: bool = False
     experiments: int
     ready_experiments: int
+
+
+class ActiveTraining(BaseModel):
+    """A training of the user that is queued or running now."""
+
+    project_id: int
+    project_name: str
+    experiment_id: int
+    status: ExperimentStatus
 
 
 class PredictionResponse(BaseModel):

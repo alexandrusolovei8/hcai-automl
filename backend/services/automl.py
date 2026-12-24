@@ -20,6 +20,7 @@ import logging
 from dataclasses import dataclass, field
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 from autogluon.core.callbacks import AbstractCallback
 from autogluon.core.utils import infer_problem_type
@@ -52,7 +53,9 @@ __all__ = [
     "TrainingConfig",
     "fit_tabular",
     "fit_time_series",
+    "resolve_problem_type",
     "split_tabular",
+    "stratification_labels",
     "validate_eval_metric",
 ]
 
@@ -162,11 +165,92 @@ def validate_eval_metric(problem_type: str, eval_metric: str | None) -> None:
         )
 
 
+# A class needs at least this many rows for AutoGluon to learn it (its default
+# ``label_count_threshold``; rarer classes are dropped before training).
+MIN_CLASS_ROWS = 10
+
+
+def resolve_problem_type(target: pd.Series, requested: str | None = None) -> str:
+    """AutoGluon problem type for the user's choice and the target's values.
+
+    The form only offers "classification" or "regression", so classification
+    becomes binary or multiclass from the number of classes. ``None`` lets
+    AutoGluon infer it. A choice the target cannot satisfy is an error for the
+    user, never a silent switch to another problem type.
+    """
+    values = target.dropna()
+    if requested not in ("classification", "binary", "multiclass", "regression"):
+        return infer_problem_type(target, silent=True)
+
+    if values.nunique() < 2:
+        raise UserFacingError(
+            f"La columna objetivo '{target.name}' tiene siempre el mismo valor, así "
+            "que no hay nada que predecir. Elige otra columna objetivo."
+        )
+
+    numeric = pd.api.types.is_numeric_dtype(values) and not pd.api.types.is_bool_dtype(
+        values
+    )
+    if requested == "regression":
+        if not numeric:
+            raise UserFacingError(
+                f"Has elegido regresión, pero la columna objetivo '{target.name}' no "
+                "es numérica. Elige clasificación o revisa el formato de los números "
+                "(por ejemplo, usa punto y no coma para los decimales)."
+            )
+        return "regression"
+
+    if numeric and infer_problem_type(target, silent=True) == "regression":
+        learnable = int((values.value_counts() >= MIN_CLASS_ROWS).sum())
+        if learnable < 2:
+            raise UserFacingError(
+                f"Has elegido clasificación, pero la columna objetivo '{target.name}' "
+                f"tiene {values.nunique()} valores numéricos distintos y casi ninguno "
+                "se repite. Crea el proyecto con el tipo de problema regresión."
+            )
+    return "binary" if values.nunique() == 2 else "multiclass"
+
+
+def stratification_labels(
+    df: pd.DataFrame,
+    config: TrainingConfig,
+    label: str | None,
+    problem_type: str | None = None,
+) -> pd.Series | None:
+    """Classes to stratify the holdout split by, or None when it cannot be done:
+    not a classification, a class with a single row, or fewer rows than classes
+    in one of the two parts."""
+    if label is None or label not in df.columns:
+        return None
+    if resolve_problem_type(df[label], problem_type) not in ("binary", "multiclass"):
+        return None
+    # Rows without a target are their own stratum; text avoids mixed-type sorting.
+    target = df[label]
+    classes = target.astype(object).where(target.notna(), "").astype(str)
+    counts = classes.value_counts()
+    test_rows = int(np.ceil(len(df) * config.test_size))
+    if counts.min() < 2 or min(test_rows, len(df) - test_rows) < len(counts):
+        return None
+    return classes
+
+
 def split_tabular(
-    df: pd.DataFrame, config: TrainingConfig, label: str | None = None
+    df: pd.DataFrame,
+    config: TrainingConfig,
+    label: str | None = None,
+    problem_type: str | None = None,
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Holdout split. The seed makes it the same split on every run."""
-    return train_test_split(df, test_size=config.test_size, random_state=config.seed)
+    """Holdout split. The seed makes it the same split on every run.
+
+    For classification both parts keep the class proportions of the dataset, so
+    a minority class cannot be missing from the test set by bad luck.
+    """
+    return train_test_split(
+        df,
+        test_size=config.test_size,
+        random_state=config.seed,
+        stratify=stratification_labels(df, config, label, problem_type),
+    )
 
 
 class _ProgressCallback(AbstractCallback):
@@ -299,10 +383,13 @@ def fit_tabular(
     config: TrainingConfig,
     save_path: str,
     *,
+    problem_type: str | None = None,
     evaluation: dict | None = None,
     reporter: ProgressReporter | None = None,
     compute_importance: bool = False,
 ) -> FitResult:
+    """Train on tabular data. ``problem_type`` is the user's choice
+    ("classification", "regression", or AutoGluon's names); None infers it."""
     reporter = reporter or ProgressReporter()
     path = Path(save_path)
     path.mkdir(parents=True, exist_ok=True)
@@ -323,7 +410,7 @@ def fit_tabular(
             "Deja al menos una columna además de la objetivo."
         )
 
-    problem_type = infer_problem_type(train_data[label], silent=True)
+    problem_type = resolve_problem_type(train_data[label], problem_type)
     validate_eval_metric(problem_type, config.eval_metric)
 
     sample = train_data.sample(
@@ -348,6 +435,7 @@ def fit_tabular(
     predictor = _fit_or_cancel(
         lambda: TabularPredictor(
             label=label,
+            problem_type=problem_type,
             path=str(path),
             eval_metric=config.eval_metric,
             verbosity=1,

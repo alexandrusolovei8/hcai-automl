@@ -1,5 +1,7 @@
 from pydantic import BaseModel
 
+from schemas.enums import ExperienceLevelEnum
+
 
 class UserBase(BaseModel):
     name: str
@@ -10,7 +12,12 @@ class UserBase(BaseModel):
 
 
 class UserCreate(UserBase):
+    experience_level: ExperienceLevelEnum
     password: str
+
+
+class ExperienceLevelUpdate(BaseModel):
+    experience_level: ExperienceLevelEnum
 
 
 class UserResponse(UserBase):

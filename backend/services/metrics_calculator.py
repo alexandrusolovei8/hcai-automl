@@ -47,7 +47,7 @@ def _to_jsonable(value):
 
 
 def _write_json(path: Path, data: dict):
-    with open(path, "w") as f:
+    with open(path, "w", encoding="utf-8") as f:
         json.dump(_to_jsonable(data), f, allow_nan=False)
 
 

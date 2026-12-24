@@ -33,6 +33,7 @@ from services.auth_utils import create_access_token  # noqa: E402
 
 # (method, path template, request kwargs) for every endpoint that takes a project id.
 PROJECT_ROUTES = [
+    ("DELETE", "/dataset/{project_id}", {}),
     ("POST", "/dataset/{project_id}/train", {}),
     ("GET", "/dataset/{project_id}/status", {}),
     ("GET", "/dataset/{project_id}/experiments", {}),
@@ -49,6 +50,8 @@ PROJECT_ROUTES = [
         "/datasets/{project_id}/predict-batch",
         {"files": {"file": ("input.csv", b"feature\n1\n", "text/csv")}},
     ),
+    ("GET", "/datasets/{project_id}/input-schema", {}),
+    ("POST", "/datasets/{project_id}/predict-one", {"json": {"feature": 1}}),
     ("POST", "/datasets/predict/explain/{project_id}", {"json": {"feature": 1}}),
     ("GET", "/datasets/predict/explain/{project_id}/cost", {}),
     ("GET", "/datasets/predict/get-data-dictionary/{project_id}", {}),
@@ -125,12 +128,13 @@ class ProjectOwnershipTests(unittest.TestCase):
         return client
 
     def test_every_project_route_is_covered(self):
-        paths = {
-            route.path
+        routes = {
+            (method, route.path)
             for route in self.app.routes
             if "{project_id}" in getattr(route, "path", "")
+            for method in route.methods
         }
-        self.assertEqual(paths, {path for _, path, _ in PROJECT_ROUTES})
+        self.assertEqual(routes, {(method, path) for method, path, _ in PROJECT_ROUTES})
 
     def test_other_user_gets_404_on_every_project_route(self):
         bob = self.client_for("bob@example.com")
@@ -161,7 +165,8 @@ class ProjectOwnershipTests(unittest.TestCase):
         self.assertEqual([p["id"] for p in response.json()], [self.project_id])
 
         bob = self.client_for("bob@example.com")
-        self.assertEqual(bob.get("/datasets/ready-models").status_code, 404)
+        empty = bob.get("/datasets/ready-models")
+        self.assertEqual((empty.status_code, empty.json()), (200, []))
 
     def test_save_configuration_sets_owner(self):
         bob = self.client_for("bob@example.com")

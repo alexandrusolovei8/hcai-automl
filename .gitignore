@@ -24,6 +24,8 @@ backend/uploads/
 *.xlsx
 *.pkl
 *.joblib
+# ...except the bundled synthetic examples (backend/sample_datasets/generate.py)
+!backend/sample_datasets/*.csv
 
 # Node / Angular
 node_modules/

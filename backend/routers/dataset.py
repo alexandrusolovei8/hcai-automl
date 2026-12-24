@@ -17,6 +17,7 @@ import db.models as models
 from db.database import get_db
 from db.models import ProjectContext, User
 from schemas import (
+    ActiveTraining,
     ColumnUploadResponse,
     ExperimentDetail,
     ExperimentStatus,
@@ -31,7 +32,9 @@ from schemas import (
     TrainingStatusResponse,
 )
 from schemas.data_quality import DataQualityReport, DataQualityRequest, GroupAnalysis
+from schemas.sample_dataset import SampleDatasetLoaded, SampleDatasetSummary
 from services import experiments as experiment_service
+from services import sample_datasets
 from services.auth_utils import get_current_user
 from services.automl import (
     EVAL_METRICS,
@@ -49,6 +52,7 @@ from services.dataset_loader import (
 )
 from services.dataset_training import run_experiment_training
 from services.project_access import get_owned_project
+from services.projects import delete_project
 from services.uploads import resolve_user_dataset, save_upload, user_datasets_dir
 
 logger = logging.getLogger(__name__)
@@ -68,7 +72,7 @@ OPENML_ERROR = (
 # Start a new experiment (training run) of the project. The body is optional:
 # without it the defaults reproduce the original training configuration.
 @project_router.post("/{project_id}/train", response_model=TrainingStartResponse)
-async def start_training(
+def start_training(
     project_id: int,
     background_tasks: BackgroundTasks,
     config: TrainingConfig | None = Body(default=None),
@@ -215,6 +219,40 @@ def list_my_projects(
     return [experiment_service.project_overview(db, p) for p in projects]
 
 
+# Trainings queued or running now, for the indicator in the navigation bar.
+@project_router.get("/active-trainings", response_model=list[ActiveTraining])
+def list_active_trainings(
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    return experiment_service.running_trainings(db, current_user.id)
+
+
+# Delete a project with its experiments, trained models and uploaded files.
+@project_router.delete("/{project_id}", status_code=204)
+def delete_my_project(
+    project_id: int,
+    db: Session = Depends(get_db),
+    project: ProjectContext = Depends(get_owned_project),
+):
+    delete_project(db, project)
+
+
+# Bundled example datasets, to try the app without a file.
+@project_router.get("/samples", response_model=list[SampleDatasetSummary])
+def list_sample_datasets(current_user: User = Depends(get_current_user)):
+    return [
+        SampleDatasetSummary.model_validate(sample, from_attributes=True)
+        for sample in sample_datasets.list_samples()
+    ]
+
+
+# Copy an example into the caller's uploads and return the project form filled in.
+@project_router.post("/samples/{key}/load", response_model=SampleDatasetLoaded)
+def load_sample_dataset(key: str, current_user: User = Depends(get_current_user)):
+    return sample_datasets.load_sample(current_user, key)
+
+
 # Choices for the training configuration form (the UI does not hard-code them).
 @project_router.get("/training-options")
 def get_training_options(current_user: User = Depends(get_current_user)):
@@ -235,11 +273,11 @@ def get_training_options(current_user: User = Depends(get_current_user)):
 # Upload a dataset and return its columns. The response's file_path is only the
 # stored file name; /save-configuration maps it back to the caller's folder.
 @project_router.post("/get-columns", response_model=ColumnUploadResponse)
-async def get_columns_from_dataset(
+def get_columns_from_dataset(
     file: UploadFile = File(...),
     current_user: User = Depends(get_current_user),
 ):
-    path = await save_upload(file, user_datasets_dir(current_user))
+    path = save_upload(file, user_datasets_dir(current_user))
 
     try:
         columns = load_column_names(str(path))

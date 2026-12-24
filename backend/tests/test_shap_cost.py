@@ -10,6 +10,7 @@ from services.shap_service import (  # noqa: E402
     SHAP_BACKGROUND,
     estimate_shap_seconds,
     shap_cost,
+    time_model,
 )
 
 
@@ -75,3 +76,28 @@ def test_uses_the_model_with_best_validation_score(tmp_path):
 def test_runs_without_timings_have_no_estimate(tmp_path):
     cost = shap_cost(str(tmp_path))
     assert cost == {"estimated_seconds": None, "slow": False, "reasons": []}
+
+
+def test_timing_of_the_loaded_model_beats_the_leaderboard(tmp_path):
+    write_model(
+        tmp_path, "WeightedEnsemble_L2", pred_time=2.0, test_rows=100, n_features=10
+    )
+    assert shap_cost(str(tmp_path))["slow"] is True
+    cost = shap_cost(str(tmp_path), row_seconds=0.00001)
+    assert cost["slow"] is False and cost["estimated_seconds"] == 1.0
+
+
+def test_model_is_timed_once_on_a_batch_without_the_target(tmp_path):
+    (tmp_path / "train_sample.csv").write_text("x,y\n1,0\n2,1\n")
+    batches = []
+
+    class Predictor:
+        label = "y"
+
+        def predict(self, df):
+            assert list(df.columns) == ["x"]
+            batches.append(len(df))
+
+    assert time_model(str(tmp_path), Predictor()) > 0
+    time_model(str(tmp_path), Predictor())
+    assert batches == [1, 1000]

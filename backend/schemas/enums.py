@@ -7,6 +7,14 @@ class CriticalityEnum(str, enum.Enum):
     HIGH = "high"
 
 
+class ExperienceLevelEnum(str, enum.Enum):
+    """How much the interface explains and shows (values stored in the database)."""
+
+    LOW = "Bajo"
+    MEDIUM = "Medio"
+    HIGH = "Alto"
+
+
 class ProjectStatus(str, enum.Enum):
     PENDING = "pending"
     TRAINING = "training"

@@ -160,17 +160,30 @@ def _validate_test_file_columns(
         )
 
 
+def project_models_dir(project_id: int) -> Path:
+    return BASE_DIR / "user_models" / f"project_{project_id}"
+
+
 def experiment_save_path(project_id: int, experiment_id: int) -> Path:
-    return (
-        BASE_DIR
-        / "user_models"
-        / f"project_{project_id}"
-        / f"experiment_{experiment_id}"
-    )
+    return project_models_dir(project_id) / f"experiment_{experiment_id}"
 
 
-def _tabular_evaluation(source: str, train_rows: int, test_size: float | None) -> dict:
-    return {"source": source, "train_rows": int(train_rows), "test_fraction": test_size}
+def _tabular_evaluation(
+    source: str,
+    train_rows: int,
+    test_size: float | None,
+    stratified: bool | None = None,
+) -> dict:
+    evaluation = {
+        "source": source,
+        "train_rows": int(train_rows),
+        "test_fraction": test_size,
+    }
+    # Two runs with the same seed but a different split method were graded on
+    # different rows; the comparison screen needs to know.
+    if stratified is not None:
+        evaluation["stratified"] = stratified
+    return evaluation
 
 
 def _load_openml_tabular_data(project: ProjectContext, target_col: str):
@@ -235,9 +248,17 @@ def _train_tabular(
             _validate_test_file_columns(train_data, test_data, target_col, config)
             evaluation = _tabular_evaluation("test_file", len(train_data), None)
         else:
-            train_data, test_data = automl.split_tabular(train_data, config, target_col)
+            stratified = (
+                automl.stratification_labels(
+                    train_data, config, target_col, project.problem_type
+                )
+                is not None
+            )
+            train_data, test_data = automl.split_tabular(
+                train_data, config, target_col, project.problem_type
+            )
             evaluation = _tabular_evaluation(
-                "holdout", len(train_data), config.test_size
+                "holdout", len(train_data), config.test_size, stratified
             )
 
     return automl.fit_tabular(
@@ -246,6 +267,7 @@ def _train_tabular(
         target_col,
         config,
         str(save_path),
+        problem_type=project.problem_type,
         evaluation=evaluation,
         reporter=reporter,
         compute_importance=True,

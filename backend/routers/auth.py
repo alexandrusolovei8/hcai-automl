@@ -3,7 +3,7 @@ from sqlalchemy.orm import Session
 
 import db.models as models
 from db.database import get_db
-from schemas import LoginRequest, UserCreate, UserResponse
+from schemas import ExperienceLevelUpdate, LoginRequest, UserCreate, UserResponse
 from schemas.api_token import ApiTokenCreate, ApiTokenCreated, ApiTokenResponse
 from services import api_tokens, auth_utils
 from services.auth_utils import get_current_user, get_session_user
@@ -26,7 +26,7 @@ def create_user(user: UserCreate, response: Response, db: Session = Depends(get_
         age=user.age,
         email=user.email,
         hashed_pwd=auth_utils.get_password(user.password),
-        experience_level=user.experience_level,
+        experience_level=user.experience_level.value,
     )
 
     db.add(new_user)
@@ -34,7 +34,7 @@ def create_user(user: UserCreate, response: Response, db: Session = Depends(get_
     db.refresh(new_user)
 
     token = auth_utils.create_access_token(
-        {"sub": user.email, "exp_level": user.experience_level}
+        {"sub": user.email, "exp_level": user.experience_level.value}
     )
 
     auth_utils.set_auth_cookie(response, token)
@@ -43,7 +43,7 @@ def create_user(user: UserCreate, response: Response, db: Session = Depends(get_
 
 
 @auth_router.post("/login", response_model=UserResponse)
-async def login(data: LoginRequest, response: Response, db: Session = Depends(get_db)):
+def login(data: LoginRequest, response: Response, db: Session = Depends(get_db)):
 
     user = db.query(models.User).filter(models.User.email == data.email).first()
     if not user or not auth_utils.verify_password(data.password, user.hashed_pwd):
@@ -61,6 +61,25 @@ async def login(data: LoginRequest, response: Response, db: Session = Depends(ge
 
 @auth_router.get("/me", response_model=UserResponse)
 async def me(current_user: models.User = Depends(get_current_user)):
+    return current_user
+
+
+# Switch how much the interface explains. Browser session only: it also renews
+# the cookie, whose token carries the level.
+@auth_router.patch("/me", response_model=UserResponse)
+def update_experience_level(
+    data: ExperienceLevelUpdate,
+    response: Response,
+    db: Session = Depends(get_db),
+    current_user: models.User = Depends(get_session_user),
+):
+    current_user.experience_level = data.experience_level.value
+    db.commit()
+    db.refresh(current_user)
+    token = auth_utils.create_access_token(
+        {"sub": current_user.email, "exp_level": current_user.experience_level}
+    )
+    auth_utils.set_auth_cookie(response, token)
     return current_user
 
 

@@ -1,7 +1,7 @@
 import json
 import logging
 from pathlib import Path
-from typing import List
+from typing import Any, List
 
 import pandas as pd
 from autogluon.tabular import TabularPredictor
@@ -15,10 +15,13 @@ from schemas import ProjectReadyResponse
 from schemas.project import (
     BatchPredictionResponse,
 )
+from schemas.what_if import InputSchema, SinglePrediction
+from services import what_if
 from services.auth_utils import get_current_user
 from services.dataset_loader import (
     _extract_attribute_descriptions,
 )
+from services.errors import UserFacingError
 from services.input_checks import load_feature_ranges, out_of_range
 from services.model_cache import load_cached_predictor
 from services.prediction import (
@@ -32,7 +35,7 @@ from services.prediction import (
     _project_ready,
 )
 from services.project_access import get_owned_project, require_model
-from services.shap_service import explain_tabular_prediction, shap_cost
+from services.shap_service import explain_tabular_prediction, shap_cost, time_model
 from services.timeseries_service import build_timeseries_input
 
 logger = logging.getLogger(__name__)
@@ -90,7 +93,7 @@ def _predict_timeseries_batch(
 
 # Endpoint para obtener todos los modelos listos para predecir
 @prediction_router.get("/ready-models", response_model=List[ProjectReadyResponse])
-async def get_ready_models(
+def get_ready_models(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):
@@ -103,11 +106,8 @@ async def get_ready_models(
         .all()
     )
 
-    if not ready_models:
-        raise HTTPException(
-            status_code=404, detail="No hay modelos listos para predecir"
-        )
-
+    # No models yet is a normal state for a new user, not an error: the page
+    # answers an empty list with an invitation to train the first one.
     response = []
     for project in ready_models:
         dataset_attributes = _extract_attribute_descriptions(
@@ -148,7 +148,7 @@ def get_model_metrics(
     if not metrics_path.exists():
         raise HTTPException(status_code=404, detail="Archivo de métricas no encontrado")
 
-    with open(metrics_path, "r") as f:
+    with open(metrics_path, encoding="utf-8") as f:
         metrics_data = json.load(f)
 
     return metrics_data
@@ -165,9 +165,13 @@ def get_best_model(
 
     try:
         if _is_time_series_problem(project.problem_type):
-            predictor = TimeSeriesPredictor.load(project.model_path)
+            predictor = load_cached_predictor(
+                project_id, project.model_path, TimeSeriesPredictor
+            )
         else:
-            predictor = TabularPredictor.load(project.model_path)
+            predictor = load_cached_predictor(
+                project_id, project.model_path, TabularPredictor
+            )
 
         if hasattr(predictor, "get_model_best"):
             best_model = predictor.get_model_best()
@@ -201,7 +205,7 @@ def get_feature_importance(
             status_code=404, detail="Archivo de importancia de variables no encontrado"
         )
 
-    with open(fi_path, "r") as f:
+    with open(fi_path, encoding="utf-8") as f:
         fi_data = json.load(f)
 
     return fi_data
@@ -211,14 +215,14 @@ def get_feature_importance(
 @prediction_router.post(
     "/{project_id}/predict-batch", response_model=BatchPredictionResponse
 )
-async def make_batch_prediction(
+def make_batch_prediction(
     project_id: int,
     file: UploadFile = File(...),
     db: Session = Depends(get_db),
     project: ProjectContext = Depends(get_owned_project),
 ):
     require_model(project)
-    df_input = await _load_upload_dataframe(file)
+    df_input = _load_upload_dataframe(file)
     target_col = _get_target_entry(db, project_id)
 
     try:
@@ -245,6 +249,66 @@ async def make_batch_prediction(
         )
 
 
+def _what_if_fields(db: Session, project: ProjectContext) -> list[dict[str, Any]]:
+    require_model(project)
+    if _is_time_series_problem(project.problem_type):
+        raise HTTPException(
+            status_code=400,
+            detail="El simulador no está disponible para series temporales.",
+        )
+    entries = (
+        db.query(DataDictionary).filter(DataDictionary.project_id == project.id).all()
+    )
+    label = next((e.column_name for e in entries if e.is_target), None)
+    descriptions = {e.column_name: e.user_description for e in entries}
+    try:
+        return what_if.input_fields(project.model_path, label, descriptions)
+    except FileNotFoundError:
+        logger.exception("No training sample for project %s", project.id)
+        raise HTTPException(
+            status_code=404,
+            detail=(
+                "Este modelo no guardó los datos que necesita el simulador. "
+                "Entrénalo otra vez para usarlo."
+            ),
+        )
+
+
+# Inputs of the model with their types and typical values: the What-If form.
+@prediction_router.get("/{project_id}/input-schema", response_model=InputSchema)
+def get_input_schema(
+    project_id: int,
+    db: Session = Depends(get_db),
+    project: ProjectContext = Depends(get_owned_project),
+):
+    return {"project_id": project_id, "fields": _what_if_fields(db, project)}
+
+
+# Prediction for one hand-written row. The explanation is a separate request
+# (/predict/explain), so the answer shows at once and SHAP can take its time.
+@prediction_router.post("/{project_id}/predict-one", response_model=SinglePrediction)
+def predict_single_row(
+    project_id: int,
+    row_data: dict[str, Any] = Body(...),
+    db: Session = Depends(get_db),
+    project: ProjectContext = Depends(get_owned_project),
+):
+    fields = _what_if_fields(db, project)
+    try:
+        row = what_if.build_row(row_data, fields)
+        predictor = load_cached_predictor(
+            project_id, project.model_path, TabularPredictor
+        )
+        return what_if.predict_row(predictor, row, project.model_path)
+    except UserFacingError as error:
+        raise HTTPException(status_code=400, detail=str(error))
+    except Exception:
+        logger.exception("Single prediction failed for project %s", project_id)
+        raise HTTPException(
+            status_code=500, detail="No se pudo calcular la predicción."
+        )
+
+
 # How long one SHAP explanation will take with the active model, asked before
 # computing one so the UI can warn first.
 @prediction_router.get("/predict/explain/{project_id}/cost")
@@ -254,16 +318,26 @@ def get_explanation_cost(
 ):
     if _is_time_series_problem(project.problem_type) or not project.model_path:
         return {"estimated_seconds": None, "slow": False, "reasons": []}
-    return shap_cost(project.model_path)
+    row_seconds = None
+    try:
+        predictor = load_cached_predictor(
+            project_id, project.model_path, TabularPredictor
+        )
+        row_seconds = time_model(project.model_path, predictor)
+    except Exception:
+        # Only an estimate: fall back to the timings stored at training.
+        logger.exception("Could not time the model of project %s", project_id)
+    return shap_cost(project.model_path, row_seconds)
 
 
 # Endpoint para explicar una predicción individual usando SHAP
 @prediction_router.post("/predict/explain/{project_id}")
-async def explain_single_prediction(
+def explain_single_prediction(
     project_id: int,
     row_data: dict = Body(...),
     project: ProjectContext = Depends(get_owned_project),
 ):
+    require_model(project)
 
     try:
         if _is_time_series_problem(project.problem_type):
@@ -288,7 +362,7 @@ async def explain_single_prediction(
 
 # Endpoint para obtener el diccionario de datos de un proyecto
 @prediction_router.get("/predict/get-data-dictionary/{project_id}")
-async def get_data_dictionary(
+def get_data_dictionary(
     project_id: int,
     db: Session = Depends(get_db),
     project: ProjectContext = Depends(get_owned_project),

@@ -1,11 +1,13 @@
 from schemas.dictionary import DataDictionaryCreate, DataDictionaryResponse
 from schemas.enums import (
     CriticalityEnum,
+    ExperienceLevelEnum,
     ExperimentStatus,
     ProblemTypeEnum,
     ProjectStatus,
 )
 from schemas.project import (
+    ActiveTraining,
     BatchPredictionResponse,
     BatchPredictionRow,
     ColumnUploadResponse,
@@ -25,6 +27,7 @@ from schemas.project import (
 )
 from schemas.training import TrainingConfig
 from schemas.user import (
+    ExperienceLevelUpdate,
     LoginRequest,
     UserBase,
     UserCreate,
@@ -34,6 +37,7 @@ from schemas.user import (
 __all__ = [
     # Common
     "CriticalityEnum",
+    "ExperienceLevelEnum",
     "ProjectStatus",
     "ExperimentStatus",
     "ProblemTypeEnum",
@@ -43,7 +47,7 @@ __all__ = [
     "UserCreate",
     "UserResponse",
     "LoginRequest",
-    "LoginResponse",
+    "ExperienceLevelUpdate",
     # Dictionary
     "DataDictionaryCreate",
     "DataDictionaryResponse",
@@ -61,6 +65,7 @@ __all__ = [
     "ExperimentSummary",
     "ExperimentDetail",
     "ProjectOverview",
+    "ActiveTraining",
     "PredictionResponse",
     "BatchPredictionResponse",
     "BatchPredictionRow",

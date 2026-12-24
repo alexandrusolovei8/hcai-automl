@@ -5,7 +5,8 @@ FROM python:3.10-slim
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1 \
-    PIP_DISABLE_PIP_VERSION_CHECK=1
+    PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    OPENML_CACHE_DIR=/home/app/.openml
 
 # libgomp: OpenMP runtime that LightGBM and XGBoost need.
 RUN apt-get update \
@@ -21,11 +22,12 @@ RUN pip install --extra-index-url https://download.pytorch.org/whl/cpu -r requir
 
 COPY . .
 
-# Run as a normal user. user_models / user_datasets are volumes in docker-compose;
-# creating them here gives the volumes the right owner on first use.
+# Run as a normal user. user_models, user_datasets and the OpenML cache are
+# volumes in docker-compose; creating them here gives the volumes the right owner
+# on first use (Docker would create a missing mount point as root).
 RUN useradd --create-home --uid 1000 app \
-    && mkdir -p user_models user_datasets \
-    && chown -R app:app /app
+    && mkdir -p user_models user_datasets /home/app/.openml \
+    && chown -R app:app /app /home/app/.openml
 USER app
 
 EXPOSE 8000

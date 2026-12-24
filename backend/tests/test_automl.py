@@ -10,6 +10,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 import pytest
 
@@ -118,6 +119,90 @@ class AutomlUnitTests(unittest.TestCase):
         self.assertEqual(list(a_test.index), list(b_test.index))
         self.assertNotEqual(list(a_test.index), list(c_test.index))
         self.assertEqual((len(a_test), len(d_test)), (20, 30))
+
+    def test_problem_type_follows_the_users_choice(self):
+        ratings = pd.Series([1, 2, 3, 4, 5] * 20, name="nota")
+        self.assertEqual(
+            automl.resolve_problem_type(ratings, "regression"), "regression"
+        )
+        self.assertEqual(
+            automl.resolve_problem_type(ratings, "classification"), "multiclass"
+        )
+        flag = pd.Series(["sí", "no"] * 20, name="impago")
+        self.assertEqual(automl.resolve_problem_type(flag, "classification"), "binary")
+        # No choice stored (OpenML, old projects): inferred as before.
+        self.assertEqual(automl.resolve_problem_type(flag, None), "binary")
+
+    def test_impossible_problem_type_is_explained(self):
+        text = pd.Series(["a", "b", "c"] * 10, name="tipo")
+        with self.assertRaises(UserFacingError) as ctx:
+            automl.resolve_problem_type(text, "regression")
+        self.assertIn("no es numérica", str(ctx.exception))
+
+        prices = pd.Series([i * 1.37 for i in range(200)], name="precio")
+        with self.assertRaises(UserFacingError) as ctx:
+            automl.resolve_problem_type(prices, "classification")
+        self.assertIn("regresión", str(ctx.exception))
+
+        constant = pd.Series([1] * 30, name="fijo")
+        with self.assertRaises(UserFacingError):
+            automl.resolve_problem_type(constant, "classification")
+
+    def test_predictor_receives_the_chosen_problem_type(self):
+        df = pd.DataFrame({"x": range(100), "y": [1, 2, 3, 4, 5] * 20})
+
+        class Stop(Exception):
+            pass
+
+        for chosen, expected in (
+            ("regression", "regression"),
+            ("classification", "multiclass"),
+        ):
+            with (
+                self.subTest(chosen=chosen),
+                tempfile.TemporaryDirectory() as tmp,
+                mock.patch.object(
+                    automl, "TabularPredictor", side_effect=Stop
+                ) as predictor,
+            ):
+                with self.assertRaises(Stop):
+                    automl.fit_tabular(
+                        df, df, "y", TrainingConfig(), tmp, problem_type=chosen
+                    )
+                self.assertEqual(predictor.call_args.kwargs["problem_type"], expected)
+
+    def test_classification_split_keeps_class_proportions(self):
+        df = pd.DataFrame({"x": range(200), "y": ["raro"] * 10 + ["normal"] * 190})
+        for seed in range(5):
+            train, test = automl.split_tabular(
+                df, TrainingConfig(seed=seed), "y", "classification"
+            )
+            self.assertEqual((test["y"] == "raro").sum(), 2)
+            self.assertEqual((train["y"] == "raro").sum(), 8)
+
+    def test_split_falls_back_when_it_cannot_stratify(self):
+        config = TrainingConfig(seed=3)
+        single = pd.DataFrame(
+            {"x": range(50), "y": ["único"] + ["a", "b"] * 24 + ["a"]}
+        )
+        many = pd.DataFrame({"x": range(40), "y": [f"c{i // 2}" for i in range(40)]})
+        price = pd.DataFrame({"x": range(50), "y": [i * 1.5 for i in range(50)]})
+        for df, chosen in (
+            (single, "classification"),  # a class with one row
+            (many, "classification"),  # more classes than test rows
+            (price, "regression"),
+        ):
+            with self.subTest(chosen=chosen, classes=df["y"].nunique()):
+                self.assertIsNone(automl.stratification_labels(df, config, "y", chosen))
+                train, test = automl.split_tabular(df, config, "y", chosen)
+                _, plain = automl.split_tabular(df, config)
+                self.assertEqual(len(train) + len(test), len(df))
+                self.assertEqual(list(test.index), list(plain.index))
+
+    def test_rows_without_target_do_not_break_the_split(self):
+        df = pd.DataFrame({"x": range(60), "y": [1.0, 0.0] * 28 + [None] * 4})
+        train, test = automl.split_tabular(df, TrainingConfig(), "y", "classification")
+        self.assertEqual(len(train) + len(test), 60)
 
     def test_excluding_every_feature_is_refused(self):
         df = pd.DataFrame({"x": range(20), "y": [0, 1] * 10})

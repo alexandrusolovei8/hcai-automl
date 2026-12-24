@@ -10,3 +10,6 @@ uploads/
 .env
 *.csv
 *.xlsx
+
+# Bundled example datasets (see sample_datasets/generate.py)
+!sample_datasets/*.csv
