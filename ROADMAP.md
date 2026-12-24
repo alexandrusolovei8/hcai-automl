@@ -4,7 +4,7 @@ From bachelor's thesis (defended version, old repo `TFG-AutoML`) to portfolio pi
 clean history: a human-centred AutoML web app
 (FastAPI + AutoGluon + PostgreSQL, Angular + Material) with explainability, model comparison and bias analysis.
 
-Execution order: **M0 → M1 → M2 → M3 → M4 → M5 → M6 (AutoML MCP server) → Portfolio**.
+Execution order: **M0 → M1 → M2 → M3 → M4 → M5 → M6 (AutoML MCP server) → M7 → Portfolio**.
 Sources: the improvement proposal ("Propuesta de mejoras: plataforma AutoML") built from the three heuristic
 evaluations (HCAI matrix question ids in brackets, e.g. [13.29]) and a read of this code.
 
@@ -112,11 +112,23 @@ learned in `hanzi-srs` are reused, not repeated for their own sake.
 **Claude Code:** MCP — building one, not only using one. It makes sense because the app is already an API whose natural client is an agent; the server reuses the API's validation and ownership checks instead of touching the DB.
 **SE concept:** Adapter over a public API (ports & adapters), API tokens for machine clients, least privilege.
 
+## M7 — Try it in a minute, ask "what if?"
+
+- [x] Expertise level fixed (six right answers gave Medio, never Alto) and switchable from the account menu (`PATCH /auth/me`)
+- [x] What-if simulator: `GET /datasets/{id}/input-schema` + `POST /datasets/{id}/predict-one`, live prediction and SHAP explanation of one hand-written row
+- [x] Three bundled synthetic datasets that fill in the training form with one click (`backend/sample_datasets/`)
+- [x] Model card download (Markdown), project deletion, training indicator in the navigation bar
+- [x] The chosen problem type reaches AutoGluon; stratified holdout split for classification (benchmark: every task within noise); ML endpoints are plain `def`, so they no longer block the event loop; LRU model cache
+- [x] Expired sessions (401) go back to login and return to the same page; Spanish locale, landing page, login, register and 404
+- [ ] Known gap: with `lightning` 2.6 AutoGluon 1.4 cannot reload one of its deep time-series models (`torch.load` with `weights_only`), so it skips that model and trains the rest. Pinning `lightning` below 2.6 is the likely fix, not tested yet
+
 ## Portfolio
 
-- [ ] README in English: one-paragraph pitch, GIF of the main flow, screenshots, architecture diagram, `docker compose up` quick start, benchmark table, "What the expert evaluation changed" (before / after), "How I used Claude Code" (CLAUDE.md, hooks, `benchmark` skill, `ml-reviewer` subagent, Playwright MCP, AutoML MCP server — and what was left out on purpose)
+- [x] README: English summary, Spanish guide, architecture diagram, Docker quick start
+- [ ] README, still to add: GIF of the main flow, screenshots, benchmark table, "What the expert evaluation changed" (before / after), "How I used Claude Code" (CLAUDE.md, hooks, `benchmark` skill, `ml-reviewer` subagent, Playwright MCP, AutoML MCP server — and what was left out on purpose)
 - [ ] `docs/decisions/` — short ADRs: AutoGluon vs alternatives, experiments model, ownership dependency, MCP over the API instead of the DB
-- [ ] Link to the thesis (PDF) and the `v1.0-tfg` tag of the old repo; LICENSE
+- [x] LICENSE (MIT)
+- [ ] Link to the thesis (PDF) and the `v1.0-tfg` tag of the old repo
 - [ ] Optional: `anthropics/claude-code-action` PR review, only if it is not already shown in `hanzi-srs`
 
 ---
