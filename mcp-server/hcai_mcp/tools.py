@@ -108,9 +108,14 @@ def _same_test_set(a: dict, b: dict) -> bool:
     ea, eb = a.get("evaluation") or {}, b.get("evaluation") or {}
     keys = ("source", "rows", "test_fraction")
     same_eval = all(ea.get(k) == eb.get(k) for k in keys)
-    # A holdout split depends on the seed too.
+    # A holdout split depends on the seed too, and on whether it was stratified
+    # (runs from before stratified splits do not say, which means they were not).
     if ea.get("source") == "holdout":
-        same_eval = same_eval and a["config"].get("seed") == b["config"].get("seed")
+        same_eval = (
+            same_eval
+            and a["config"].get("seed") == b["config"].get("seed")
+            and bool(ea.get("stratified")) == bool(eb.get("stratified"))
+        )
     return same_eval
 
 

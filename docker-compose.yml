@@ -26,6 +26,7 @@ services:
       # Served over plain http on localhost; set to true behind HTTPS.
       COOKIE_SECURE: ${COOKIE_SECURE:-false}
       MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-500}
+      MODEL_CACHE_SIZE: ${MODEL_CACHE_SIZE:-4}
     volumes:
       - models:/app/user_models
       - datasets:/app/user_datasets

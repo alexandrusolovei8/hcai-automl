@@ -1,0 +1,901 @@
+superficie_m2,habitaciones,banos,planta,antiguedad,ascensor,terraza,barrio,estado,distancia_centro_km,precio_eur
+99,3,1,2,26,sí,sí,Centro,bueno,1.2,356000
+74,3,1,8,18,sí,no,Las Lomas,a reformar,5.8,107000
+42,2,2,0,42,sí,sí,Ensanche,a reformar,1.0,120000
+92,4,1,8,70,sí,no,Puerto,bueno,3.0,245000
+69,3,1,4,24,no,no,Centro,bueno,0.4,210000
+123,5,2,6,47,no,no,Las Lomas,reformado,6.0,210000
+75,3,1,6,50,sí,no,Puerto,bueno,2.7,188000
+68,2,1,3,21,sí,sí,Centro,bueno,0.4,266000
+73,2,1,4,80,no,no,Ensanche,a reformar,2.4,156000
+80,3,1,6,29,sí,sí,Ensanche,bueno,1.7,290000
+147,5,2,2,26,sí,no,Universidad,bueno,4.1,342000
+51,2,1,9,13,sí,no,Ensanche,bueno,2.2,162000
+41,2,1,4,37,sí,no,Puerto,bueno,2.6,115000
+125,5,2,8,64,sí,no,Universidad,reformado,3.2,338000
+91,3,1,0,41,sí,no,Puerto,bueno,2.7,231000
+109,4,2,2,12,no,no,Centro,reformado,0.3,416000
+59,1,1,2,61,no,no,Las Lomas,bueno,6.5,104000
+58,2,1,2,29,sí,no,Ensanche,a reformar,2.0,162000
+46,2,1,3,33,no,sí,Puerto,reformado,2.8,119000
+102,3,2,1,29,sí,no,Universidad,bueno,4.4,231000
+81,3,1,9,45,no,sí,Universidad,a reformar,3.9,147000
+120,4,2,2,21,sí,no,Las Lomas,bueno,6.8,228000
+58,2,1,8,93,sí,no,Ensanche,bueno,1.2,160000
+97,5,1,0,62,sí,no,Las Lomas,obra nueva,6.0,230000
+112,3,2,8,16,no,no,Puerto,bueno,3.9,291000
+76,2,1,3,44,sí,no,Universidad,bueno,4.2,181000
+73,3,1,0,31,sí,sí,Universidad,bueno,3.5,171000
+88,4,1,6,47,sí,sí,Ensanche,reformado,2.4,313000
+124,5,2,1,117,no,no,Universidad,bueno,3.7,227000
+98,4,2,0,31,sí,sí,Universidad,reformado,4.7,279000
+136,4,2,7,37,sí,no,Las Lomas,bueno,5.9,281000
+75,3,1,6,24,sí,sí,Universidad,a reformar,3.5,147000
+97,3,2,9,43,sí,no,Universidad,reformado,4.2,273000
+101,3,1,5,41,sí,no,Las Lomas,obra nueva,6.8,219000
+127,4,1,2,29,no,no,Centro,a reformar,1.5,336000
+55,1,1,4,29,sí,no,Puerto,bueno,3.2,165000
+117,4,2,3,120,no,sí,Puerto,bueno,2.6,288000
+143,5,3,5,35,sí,sí,Las Lomas,a reformar,6.5,216000
+63,3,1,2,26,sí,no,Puerto,bueno,3.4,152000
+29,1,1,2,44,sí,sí,Puerto,bueno,2.9,84000
+185,6,3,8,46,sí,sí,Las Lomas,bueno,6.2,377000
+103,4,2,2,52,sí,no,Universidad,reformado,3.7,276000
+90,2,2,6,28,sí,no,Centro,bueno,1.0,335000
+161,5,3,6,46,sí,no,Las Lomas,bueno,7.1,289000
+148,6,3,6,29,sí,no,Ensanche,bueno,1.4,510000
+45,1,1,7,21,sí,no,Centro,bueno,1.6,157000
+105,4,2,9,42,sí,sí,Ensanche,a reformar,2.7,285000
+92,4,1,5,21,sí,no,Las Lomas,reformado,5.9,178000
+76,3,2,2,27,sí,no,Ensanche,reformado,2.5,288000
+83,2,1,4,16,sí,no,Universidad,reformado,3.8,219000
+128,4,2,4,58,no,no,Ensanche,bueno,0.9,347000
+77,4,1,5,17,sí,sí,Las Lomas,obra nueva,6.0,178000
+136,5,3,5,34,sí,no,Universidad,a reformar,4.0,277000
+86,2,1,2,32,sí,sí,Centro,reformado,0.3,377000
+97,4,2,5,48,no,no,Puerto,bueno,3.3,213000
+43,2,1,9,13,no,no,Las Lomas,reformado,6.6,81000
+88,4,2,1,62,no,no,Puerto,reformado,2.8,236000
+123,5,1,1,41,sí,sí,Puerto,bueno,2.2,331000
+50,2,1,9,67,no,sí,Las Lomas,bueno,6.7,74000
+89,4,1,6,24,sí,no,Universidad,a reformar,3.7,180000
+59,1,1,9,12,no,sí,Universidad,reformado,3.7,146000
+88,3,2,9,34,sí,no,Puerto,a reformar,2.8,190000
+122,4,1,2,8,sí,no,Centro,a reformar,1.3,374000
+101,4,1,4,21,sí,no,Centro,a reformar,0.8,309000
+103,4,1,7,61,no,sí,Ensanche,a reformar,1.8,211000
+86,3,2,4,31,sí,no,Centro,a reformar,0.7,275000
+116,5,1,3,56,no,no,Ensanche,a reformar,1.4,216000
+110,4,1,8,25,sí,no,Puerto,bueno,3.2,289000
+84,4,2,2,91,no,no,Universidad,reformado,3.2,191000
+92,3,1,1,85,no,sí,Puerto,bueno,2.6,237000
+54,2,1,3,50,no,sí,Ensanche,a reformar,2.4,121000
+154,4,2,2,42,no,no,Puerto,reformado,3.0,458000
+100,3,2,8,22,sí,no,Ensanche,a reformar,1.9,266000
+75,4,1,8,9,sí,no,Puerto,reformado,2.4,237000
+58,1,1,7,9,no,no,Universidad,bueno,3.4,124000
+122,4,2,1,49,sí,sí,Puerto,bueno,2.3,345000
+74,3,1,5,48,sí,sí,Las Lomas,reformado,6.5,141000
+95,4,2,6,41,sí,sí,Universidad,reformado,3.1,261000
+55,3,1,8,36,sí,no,Universidad,bueno,4.8,146000
+83,4,1,6,44,sí,no,Ensanche,bueno,1.8,239000
+60,2,1,0,11,sí,no,Universidad,reformado,3.2,192000
+119,4,1,9,32,no,no,Ensanche,reformado,2.7,335000
+109,5,1,8,38,sí,no,Ensanche,reformado,1.1,374000
+84,3,1,4,55,sí,no,Las Lomas,a reformar,6.9,125000
+65,1,1,9,31,sí,no,Las Lomas,bueno,7.2,108000
+43,2,1,2,19,sí,no,Centro,a reformar,0.4,137000
+133,4,2,5,44,sí,no,Universidad,a reformar,3.5,238000
+113,4,2,5,38,sí,no,Universidad,a reformar,3.6,210000
+85,3,2,6,9,sí,no,Universidad,reformado,3.8,288000
+81,3,2,7,9,sí,no,Centro,bueno,0.6,321000
+107,4,1,8,37,sí,no,Puerto,bueno,2.9,279000
+100,3,1,7,7,sí,no,Las Lomas,reformado,5.9,220000
+123,6,2,0,36,sí,sí,Ensanche,reformado,1.3,420000
+59,1,1,7,10,sí,no,Centro,obra nueva,0.3,277000
+144,6,2,6,47,no,no,Ensanche,bueno,2.5,355000
+109,4,2,7,14,sí,no,Universidad,reformado,3.6,321000
+119,4,2,6,29,sí,no,Ensanche,a reformar,1.6,286000
+51,2,1,7,27,sí,sí,Universidad,bueno,4.4,136000
+54,3,1,5,37,sí,sí,Las Lomas,a reformar,6.4,87000
+92,3,1,5,50,sí,no,Universidad,reformado,3.7,228000
+40,1,1,0,14,no,sí,Puerto,reformado,2.9,143000
+114,4,2,6,13,sí,no,Ensanche,reformado,1.9,484000
+120,4,1,2,13,sí,sí,Las Lomas,bueno,6.2,250000
+87,4,1,3,20,sí,no,Centro,reformado,0.7,363000
+138,5,2,3,27,sí,no,Ensanche,a reformar,1.3,328000
+92,3,1,1,49,sí,no,Ensanche,a reformar,2.9,190000
+56,3,1,3,10,sí,no,Centro,reformado,0.6,241000
+61,3,1,5,75,no,no,Las Lomas,reformado,6.2,89000
+70,3,1,4,14,sí,no,Las Lomas,bueno,5.4,144000
+92,3,1,2,23,sí,sí,Centro,obra nueva,0.9,415000
+38,1,1,2,60,no,no,Ensanche,a reformar,2.1,86000
+120,5,2,7,10,sí,no,Las Lomas,a reformar,7.0,182000
+178,7,3,7,25,sí,no,Puerto,a reformar,2.9,401000
+98,4,2,1,65,sí,no,Ensanche,reformado,1.7,359000
+111,4,2,8,62,no,no,Centro,bueno,0.9,323000
+113,4,2,3,13,sí,no,Centro,bueno,1.1,415000
+81,2,1,3,22,sí,sí,Puerto,bueno,3.3,243000
+128,4,2,5,46,sí,no,Las Lomas,bueno,6.2,220000
+193,7,4,6,57,no,sí,Ensanche,obra nueva,2.0,728000
+52,2,1,2,24,sí,no,Las Lomas,a reformar,6.3,82000
+61,2,1,2,53,no,no,Ensanche,bueno,2.2,196000
+95,4,1,9,55,no,sí,Ensanche,bueno,1.7,298000
+76,2,1,3,41,sí,sí,Ensanche,bueno,1.9,226000
+95,4,2,1,50,sí,sí,Puerto,a reformar,3.3,198000
+88,4,1,1,68,no,no,Universidad,bueno,4.0,193000
+109,4,1,3,38,sí,no,Las Lomas,bueno,7.2,197000
+129,4,2,4,2,sí,sí,Puerto,reformado,2.6,406000
+141,5,2,9,33,sí,no,Ensanche,bueno,2.2,473000
+108,3,1,7,46,sí,no,Universidad,bueno,4.4,250000
+124,5,2,4,41,sí,no,Universidad,a reformar,3.7,215000
+93,3,1,2,73,no,no,Puerto,reformado,2.6,268000
+80,3,1,1,56,no,sí,Las Lomas,bueno,7.0,122000
+136,4,2,5,7,sí,no,Las Lomas,bueno,7.0,274000
+65,2,1,2,27,sí,no,Centro,reformado,0.1,291000
+94,3,2,4,38,sí,sí,Universidad,a reformar,3.8,217000
+103,4,1,7,46,sí,no,Universidad,a reformar,4.3,199000
+108,4,2,2,94,sí,no,Puerto,reformado,3.3,269000
+98,3,2,4,33,no,no,Las Lomas,bueno,7.1,163000
+72,3,1,0,40,sí,no,Ensanche,reformado,2.3,256000
+51,2,1,4,26,no,no,Centro,bueno,0.5,202000
+78,3,1,2,102,sí,no,Universidad,reformado,4.3,194000
+113,4,2,8,44,sí,no,Las Lomas,a reformar,7.0,164000
+74,2,2,6,14,sí,sí,Las Lomas,bueno,5.8,168000
+106,3,2,8,9,sí,sí,Ensanche,bueno,1.7,352000
+119,4,1,9,41,no,no,Ensanche,obra nueva,1.9,381000
+131,5,2,5,7,sí,no,Centro,reformado,0.5,604000
+85,3,1,8,72,no,no,Puerto,bueno,3.0,180000
+69,3,1,7,27,sí,sí,Ensanche,reformado,2.6,273000
+147,7,3,8,58,no,sí,Centro,bueno,1.1,449000
+77,3,1,0,33,sí,no,Centro,bueno,1.2,305000
+60,2,1,1,30,sí,sí,Las Lomas,a reformar,6.7,83000
+128,5,2,5,34,sí,no,Puerto,obra nueva,3.6,445000
+99,2,1,7,25,sí,no,Universidad,bueno,3.9,215000
+149,5,2,4,46,sí,sí,Centro,reformado,1.1,620000
+75,3,1,2,30,sí,no,Puerto,obra nueva,3.3,269000
+103,3,2,2,19,sí,sí,Las Lomas,a reformar,6.3,146000
+105,3,1,7,28,no,sí,Universidad,bueno,3.8,249000
+113,4,2,2,15,no,no,Ensanche,reformado,2.0,429000
+53,2,2,3,44,sí,sí,Universidad,reformado,4.2,166000
+76,2,2,7,10,sí,no,Centro,reformado,0.3,319000
+127,5,1,9,11,sí,sí,Universidad,obra nueva,3.3,431000
+130,5,3,4,18,sí,no,Puerto,bueno,3.1,355000
+92,4,1,8,38,sí,no,Las Lomas,reformado,6.8,182000
+137,5,2,0,31,sí,sí,Las Lomas,obra nueva,6.9,308000
+107,4,1,8,30,sí,sí,Universidad,a reformar,3.6,187000
+137,6,2,1,60,sí,no,Ensanche,bueno,2.1,384000
+92,4,2,7,51,no,sí,Puerto,bueno,2.4,240000
+80,3,1,8,14,no,sí,Las Lomas,bueno,6.3,148000
+95,4,2,2,22,sí,no,Puerto,bueno,2.5,258000
+52,2,1,7,36,sí,sí,Ensanche,reformado,1.6,183000
+63,3,1,9,11,sí,sí,Ensanche,bueno,0.7,188000
+186,7,3,2,33,sí,sí,Puerto,bueno,2.2,563000
+122,5,2,2,26,sí,no,Puerto,bueno,2.8,327000
+60,3,1,0,34,sí,no,Ensanche,a reformar,2.1,139000
+82,3,1,2,69,sí,no,Las Lomas,bueno,6.8,136000
+119,4,2,5,47,sí,no,Centro,reformado,0.8,496000
+76,3,1,5,40,sí,no,Puerto,bueno,2.2,181000
+137,4,2,4,35,sí,no,Las Lomas,bueno,6.7,254000
+113,4,1,6,37,sí,sí,Las Lomas,bueno,6.9,221000
+88,3,1,3,44,sí,no,Puerto,bueno,3.5,250000
+67,2,1,6,60,no,sí,Ensanche,reformado,2.0,204000
+100,4,1,2,42,no,no,Ensanche,bueno,1.7,272000
+133,5,2,1,73,no,sí,Ensanche,reformado,1.6,464000
+58,2,1,1,59,sí,sí,Centro,reformado,0.4,219000
+109,4,2,5,40,sí,no,Puerto,obra nueva,2.5,353000
+167,7,2,6,71,no,sí,Universidad,bueno,3.7,350000
+68,3,1,5,74,no,no,Universidad,bueno,4.1,133000
+57,1,1,1,4,sí,sí,Universidad,a reformar,4.3,122000
+74,3,1,7,17,no,no,Puerto,bueno,2.1,176000
+57,2,1,8,9,sí,no,Universidad,reformado,3.6,154000
+70,2,2,8,77,sí,no,Ensanche,reformado,1.6,220000
+44,1,1,1,21,sí,sí,Universidad,a reformar,3.1,87000
+98,3,1,3,28,sí,no,Centro,bueno,1.0,375000
+143,5,2,6,69,sí,no,Ensanche,bueno,2.1,468000
+81,3,1,2,68,no,no,Ensanche,bueno,1.8,220000
+94,3,2,0,34,sí,sí,Puerto,a reformar,2.9,235000
+99,3,2,0,12,sí,sí,Centro,bueno,0.7,439000
+135,6,2,9,13,sí,sí,Puerto,bueno,2.7,395000
+79,1,1,7,30,sí,no,Centro,bueno,1.3,296000
+44,1,1,7,58,no,no,Universidad,bueno,4.2,90000
+81,1,2,9,45,sí,sí,Centro,reformado,0.8,373000
+167,6,3,7,48,sí,no,Ensanche,a reformar,1.7,430000
+115,3,2,6,35,sí,no,Centro,bueno,1.1,402000
+58,2,1,6,25,sí,no,Universidad,bueno,3.8,125000
+106,3,2,2,58,sí,sí,Centro,obra nueva,0.3,520000
+90,4,1,2,31,sí,no,Ensanche,a reformar,1.3,242000
+60,3,1,2,112,no,no,Ensanche,bueno,1.2,151000
+88,3,1,8,9,sí,no,Ensanche,obra nueva,1.4,358000
+78,4,1,1,57,sí,sí,Puerto,a reformar,2.6,151000
+174,7,3,4,55,no,no,Puerto,a reformar,2.4,330000
+36,1,1,4,19,sí,no,Puerto,a reformar,2.7,85000
+63,2,1,1,88,no,sí,Puerto,bueno,3.4,161000
+71,2,1,7,70,no,no,Las Lomas,obra nueva,6.3,136000
+87,3,1,4,27,no,no,Universidad,bueno,3.5,185000
+61,3,1,8,23,sí,no,Centro,a reformar,0.6,192000
+88,3,1,1,26,sí,no,Centro,bueno,1.0,346000
+120,4,3,1,21,sí,no,Las Lomas,bueno,6.4,238000
+94,3,2,4,33,sí,sí,Ensanche,reformado,2.0,348000
+174,7,3,3,38,sí,no,Las Lomas,bueno,6.9,323000
+55,2,1,6,27,sí,no,Puerto,obra nueva,2.9,205000
+97,4,1,3,50,no,no,Centro,reformado,0.6,299000
+77,3,1,9,36,sí,no,Ensanche,reformado,1.6,264000
+116,4,2,5,41,sí,no,Universidad,bueno,4.0,259000
+62,3,1,5,44,no,no,Las Lomas,reformado,7.3,104000
+95,4,2,4,35,sí,no,Las Lomas,reformado,6.4,222000
+145,5,3,0,32,sí,sí,Universidad,reformado,4.2,442000
+92,3,1,5,41,sí,no,Las Lomas,reformado,5.8,197000
+70,3,1,1,56,sí,no,Ensanche,a reformar,1.5,180000
+88,3,2,1,24,sí,sí,Centro,bueno,1.2,383000
+189,7,3,0,58,sí,sí,Centro,bueno,0.3,655000
+89,3,1,2,12,no,sí,Ensanche,obra nueva,2.1,410000
+66,2,1,3,24,sí,no,Universidad,reformado,3.6,177000
+93,4,1,5,11,no,no,Las Lomas,bueno,7.7,179000
+109,5,2,4,24,sí,no,Universidad,a reformar,3.1,220000
+66,2,1,1,9,sí,sí,Ensanche,bueno,2.3,227000
+114,4,2,3,40,sí,no,Las Lomas,reformado,6.7,262000
+61,3,1,2,27,sí,no,Centro,bueno,0.9,218000
+142,5,3,7,75,no,sí,Centro,obra nueva,1.2,552000
+71,3,1,4,22,sí,no,Universidad,bueno,3.7,195000
+135,5,2,1,24,no,no,Ensanche,bueno,2.6,411000
+73,2,1,8,6,sí,no,Las Lomas,bueno,6.1,124000
+111,5,1,5,22,sí,sí,Las Lomas,bueno,7.4,239000
+71,2,1,4,19,sí,no,Centro,reformado,0.3,322000
+97,3,2,8,53,no,sí,Centro,reformado,0.6,330000
+94,3,1,8,25,sí,sí,Las Lomas,bueno,6.7,205000
+105,3,2,4,76,no,no,Ensanche,reformado,1.8,305000
+108,4,2,2,45,sí,sí,Centro,bueno,0.6,409000
+65,1,1,4,95,no,sí,Ensanche,bueno,1.9,159000
+78,3,1,0,21,sí,sí,Puerto,reformado,2.4,271000
+73,2,1,9,20,sí,no,Centro,bueno,1.1,276000
+109,3,2,3,51,sí,sí,Las Lomas,obra nueva,6.1,240000
+159,6,2,4,17,sí,no,Universidad,obra nueva,4.0,445000
+106,4,2,4,31,sí,sí,Centro,bueno,1.2,450000
+50,1,1,5,51,no,no,Universidad,bueno,3.7,92000
+106,4,1,7,46,sí,no,Puerto,bueno,3.1,272000
+89,3,1,9,26,sí,sí,Las Lomas,reformado,6.1,222000
+100,4,1,5,47,sí,no,Ensanche,bueno,2.0,306000
+97,3,2,4,28,sí,sí,Puerto,bueno,2.7,268000
+49,1,1,4,60,no,no,Puerto,bueno,2.6,109000
+57,2,1,3,10,sí,sí,Ensanche,bueno,1.7,207000
+77,4,2,8,35,sí,sí,Puerto,reformado,2.8,229000
+94,3,1,3,35,no,no,Universidad,bueno,4.3,203000
+98,3,1,9,27,sí,sí,Ensanche,obra nueva,1.0,441000
+68,3,2,3,67,no,sí,Universidad,bueno,3.9,151000
+92,3,2,2,33,sí,sí,Universidad,reformado,4.1,267000
+73,2,1,7,56,sí,no,Centro,bueno,0.8,229000
+101,3,1,9,58,no,no,Las Lomas,bueno,6.9,153000
+145,4,2,0,22,no,sí,Puerto,bueno,3.1,433000
+104,5,1,6,43,no,no,Ensanche,bueno,2.4,283000
+149,6,2,3,50,sí,no,Universidad,bueno,4.1,380000
+60,2,1,2,33,sí,sí,Centro,a reformar,0.9,181000
+42,1,1,1,22,no,no,Las Lomas,reformado,7.2,98000
+90,4,2,9,10,sí,no,Puerto,a reformar,3.0,201000
+125,5,2,0,20,sí,no,Las Lomas,bueno,6.6,200000
+97,3,2,4,57,sí,sí,Centro,bueno,1.3,410000
+104,4,2,9,63,no,no,Universidad,bueno,4.6,200000
+110,3,1,6,50,no,no,Ensanche,bueno,2.5,272000
+28,1,1,9,33,sí,no,Centro,obra nueva,0.7,137000
+104,3,2,8,29,sí,sí,Las Lomas,bueno,7.0,202000
+62,2,1,2,46,sí,no,Las Lomas,bueno,6.0,124000
+76,4,1,2,9,sí,sí,Las Lomas,reformado,6.6,175000
+64,2,1,5,40,sí,sí,Las Lomas,a reformar,6.1,97000
+38,2,1,4,34,sí,sí,Universidad,bueno,4.7,105000
+71,2,1,7,5,sí,no,Ensanche,obra nueva,1.5,316000
+113,4,2,2,42,no,no,Las Lomas,reformado,6.4,249000
+83,2,1,6,44,no,no,Puerto,a reformar,3.0,165000
+75,1,1,3,32,no,no,Ensanche,bueno,1.6,227000
+98,4,2,2,19,no,no,Centro,bueno,0.7,389000
+78,3,1,9,32,sí,no,Centro,bueno,1.0,278000
+66,2,1,9,27,sí,sí,Universidad,bueno,5.2,163000
+32,1,1,6,26,sí,no,Ensanche,bueno,2.5,123000
+91,3,1,3,38,sí,sí,Centro,a reformar,1.3,260000
+74,3,1,7,5,sí,no,Ensanche,bueno,1.7,247000
+70,3,1,4,87,no,sí,Puerto,bueno,2.4,145000
+82,3,2,8,12,sí,no,Las Lomas,obra nueva,5.9,186000
+79,3,1,3,23,sí,no,Ensanche,obra nueva,2.1,362000
+103,3,2,0,5,sí,no,Universidad,bueno,3.5,271000
+95,3,2,7,32,sí,sí,Universidad,reformado,4.7,236000
+122,3,2,5,23,sí,sí,Ensanche,bueno,2.5,382000
+163,6,2,7,43,sí,no,Las Lomas,bueno,6.4,293000
+73,3,2,1,24,no,no,Universidad,reformado,3.3,216000
+82,4,1,5,64,sí,no,Centro,a reformar,1.3,234000
+111,2,1,0,59,no,no,Las Lomas,reformado,6.6,235000
+112,4,2,2,64,no,no,Universidad,obra nueva,4.4,320000
+58,1,1,9,18,sí,sí,Puerto,a reformar,2.2,121000
+69,2,1,5,47,sí,no,Puerto,bueno,2.6,183000
+78,2,1,6,53,sí,no,Las Lomas,bueno,7.0,121000
+61,4,1,9,13,sí,sí,Ensanche,reformado,1.2,257000
+95,4,1,0,55,sí,sí,Las Lomas,a reformar,5.8,150000
+62,2,1,8,54,sí,sí,Ensanche,bueno,1.5,206000
+82,3,1,5,48,sí,no,Universidad,reformado,4.4,208000
+100,2,2,9,50,sí,no,Universidad,a reformar,3.9,178000
+81,3,1,4,62,no,sí,Puerto,bueno,3.3,181000
+80,3,2,1,24,sí,sí,Ensanche,bueno,1.5,275000
+79,3,1,5,85,sí,sí,Puerto,obra nueva,3.1,237000
+71,2,2,9,52,no,no,Centro,a reformar,1.3,178000
+104,3,2,7,24,sí,sí,Universidad,bueno,4.0,240000
+137,6,2,0,32,sí,no,Puerto,reformado,3.2,432000
+104,3,2,8,43,sí,no,Ensanche,reformado,1.2,375000
+66,2,1,0,25,sí,no,Universidad,a reformar,3.7,136000
+66,3,2,7,14,sí,no,Ensanche,bueno,2.0,220000
+184,7,3,2,21,no,sí,Centro,bueno,0.8,755000
+121,4,2,8,54,sí,no,Puerto,obra nueva,2.7,369000
+109,4,2,7,32,sí,sí,Ensanche,reformado,2.1,396000
+32,2,1,8,34,sí,sí,Ensanche,reformado,2.1,114000
+137,6,1,9,36,sí,sí,Centro,reformado,0.6,581000
+162,5,2,2,9,sí,no,Puerto,reformado,2.9,521000
+162,6,3,8,43,sí,sí,Centro,reformado,1.8,617000
+56,3,1,9,8,sí,sí,Ensanche,bueno,1.5,214000
+154,5,2,6,23,sí,no,Ensanche,a reformar,2.1,371000
+98,4,1,2,44,sí,no,Las Lomas,a reformar,6.0,145000
+39,1,1,6,70,sí,no,Universidad,obra nueva,3.5,120000
+163,6,2,7,20,no,sí,Puerto,reformado,3.0,528000
+105,3,1,2,13,no,sí,Universidad,bueno,4.0,256000
+82,3,1,5,31,sí,no,Puerto,a reformar,2.7,172000
+119,4,2,6,53,no,sí,Centro,obra nueva,0.7,493000
+77,3,2,4,74,no,no,Puerto,bueno,1.9,164000
+75,3,2,7,15,sí,no,Centro,a reformar,0.4,210000
+169,6,3,4,28,sí,no,Las Lomas,bueno,5.4,376000
+115,3,2,5,8,sí,no,Ensanche,reformado,1.9,406000
+125,3,2,5,40,sí,no,Puerto,a reformar,3.2,254000
+77,3,2,3,5,sí,sí,Puerto,a reformar,3.1,199000
+84,4,1,7,70,no,sí,Centro,a reformar,0.8,205000
+129,5,2,3,37,sí,no,Puerto,obra nueva,3.6,476000
+49,2,1,1,67,no,no,Ensanche,reformado,2.0,142000
+119,3,2,2,18,no,sí,Centro,bueno,1.2,484000
+72,3,1,0,36,sí,no,Puerto,reformado,3.0,213000
+78,4,1,7,15,no,no,Las Lomas,bueno,6.5,124000
+45,1,1,8,34,no,no,Universidad,bueno,4.5,105000
+140,4,2,5,73,no,sí,Universidad,reformado,3.7,336000
+140,4,2,4,24,sí,no,Puerto,bueno,3.0,413000
+44,1,1,9,12,no,no,Centro,a reformar,1.0,128000
+165,6,3,4,50,sí,no,Puerto,reformado,3.1,529000
+73,3,1,3,26,sí,no,Ensanche,reformado,1.4,289000
+99,4,2,0,62,sí,no,Centro,bueno,0.5,348000
+64,3,1,3,30,sí,sí,Las Lomas,reformado,6.5,152000
+117,4,1,0,15,no,no,Universidad,bueno,3.5,274000
+66,2,1,6,19,sí,no,Ensanche,a reformar,1.4,180000
+58,2,1,3,25,sí,sí,Las Lomas,reformado,6.4,122000
+129,5,2,0,21,sí,sí,Centro,bueno,1.0,444000
+113,5,1,1,70,sí,no,Las Lomas,obra nueva,6.3,255000
+85,3,1,6,32,sí,no,Ensanche,reformado,2.1,306000
+52,2,1,1,38,sí,sí,Puerto,reformado,2.7,157000
+132,6,2,9,19,sí,no,Ensanche,a reformar,1.4,369000
+112,4,1,6,23,sí,sí,Ensanche,bueno,2.3,423000
+132,6,1,9,47,sí,no,Las Lomas,bueno,6.4,272000
+36,1,1,6,38,sí,sí,Ensanche,reformado,1.9,142000
+109,4,2,1,14,sí,no,Las Lomas,bueno,6.0,224000
+82,4,1,7,59,sí,sí,Las Lomas,reformado,6.9,170000
+83,3,1,2,29,sí,no,Universidad,reformado,3.1,198000
+73,3,2,3,18,sí,sí,Universidad,reformado,3.4,229000
+120,4,2,6,57,no,no,Ensanche,reformado,2.6,343000
+98,3,1,5,29,sí,sí,Puerto,bueno,3.0,237000
+52,2,1,7,60,sí,sí,Ensanche,obra nueva,1.3,206000
+178,6,3,3,59,no,no,Las Lomas,a reformar,7.5,234000
+82,3,1,9,29,sí,no,Las Lomas,bueno,5.9,157000
+98,4,1,6,29,no,sí,Las Lomas,bueno,6.5,171000
+115,5,2,9,42,no,no,Centro,a reformar,1.0,279000
+81,3,1,9,25,sí,no,Ensanche,reformado,1.8,298000
+43,1,1,6,57,sí,no,Las Lomas,bueno,7.1,76000
+70,2,1,7,28,sí,no,Universidad,reformado,3.7,196000
+55,2,1,5,31,sí,sí,Centro,reformado,1.8,219000
+92,3,1,4,31,sí,no,Las Lomas,bueno,7.1,168000
+227,7,3,8,10,sí,no,Universidad,reformado,3.5,669000
+119,5,2,6,37,sí,no,Ensanche,a reformar,2.1,317000
+108,4,2,9,45,no,no,Universidad,bueno,4.4,236000
+99,4,2,8,14,no,sí,Ensanche,reformado,1.4,313000
+62,2,1,5,37,sí,no,Ensanche,bueno,1.1,186000
+144,6,1,5,33,sí,no,Centro,reformado,0.1,524000
+152,6,3,5,22,sí,sí,Las Lomas,bueno,6.7,352000
+182,6,3,8,17,sí,sí,Universidad,reformado,3.9,595000
+97,3,1,8,30,sí,sí,Puerto,a reformar,2.3,233000
+135,5,2,2,16,no,no,Puerto,a reformar,2.9,322000
+113,4,1,1,26,sí,no,Ensanche,bueno,1.8,409000
+78,3,1,7,27,sí,no,Ensanche,bueno,1.9,262000
+109,3,2,5,40,sí,no,Las Lomas,obra nueva,6.5,244000
+76,3,1,6,10,sí,sí,Puerto,bueno,2.9,234000
+48,2,1,1,17,sí,sí,Las Lomas,reformado,6.2,109000
+120,4,2,2,54,no,sí,Las Lomas,bueno,7.2,224000
+94,3,2,7,45,sí,sí,Puerto,bueno,3.3,263000
+67,2,2,9,26,sí,sí,Universidad,bueno,3.6,168000
+118,3,1,2,26,sí,no,Puerto,reformado,2.8,389000
+115,4,1,0,25,sí,sí,Las Lomas,reformado,6.3,271000
+77,4,2,5,66,no,no,Ensanche,a reformar,1.9,154000
+38,2,1,2,17,sí,no,Ensanche,reformado,2.1,149000
+70,3,1,9,33,sí,no,Puerto,a reformar,3.1,166000
+72,3,1,3,25,sí,sí,Puerto,a reformar,2.0,157000
+103,4,2,6,67,sí,no,Puerto,bueno,3.0,239000
+127,4,2,0,67,no,no,Las Lomas,bueno,6.4,244000
+73,1,1,1,38,sí,no,Puerto,bueno,2.9,218000
+105,4,1,7,64,no,no,Puerto,reformado,3.5,254000
+131,4,2,1,66,sí,no,Las Lomas,bueno,6.5,211000
+86,4,1,4,37,sí,no,Ensanche,a reformar,2.0,230000
+97,3,1,9,68,sí,no,Centro,reformado,1.0,356000
+55,2,1,3,33,sí,no,Las Lomas,obra nueva,6.1,148000
+98,3,2,9,49,sí,sí,Las Lomas,bueno,6.2,178000
+88,4,1,0,57,sí,no,Centro,a reformar,0.8,245000
+124,5,1,6,16,sí,no,Centro,bueno,0.3,467000
+77,3,1,7,42,sí,sí,Centro,a reformar,1.0,247000
+111,5,1,3,37,no,no,Centro,obra nueva,1.6,432000
+60,3,1,6,11,sí,no,Centro,bueno,0.1,242000
+86,3,2,6,31,no,no,Las Lomas,obra nueva,7.5,196000
+117,4,3,5,13,sí,sí,Las Lomas,reformado,5.7,303000
+61,1,1,0,45,no,no,Las Lomas,bueno,6.6,108000
+112,4,2,5,18,sí,no,Centro,bueno,1.7,394000
+109,4,2,6,33,sí,sí,Puerto,bueno,2.6,303000
+108,4,2,2,13,sí,no,Puerto,bueno,2.5,319000
+150,6,3,5,71,no,no,Universidad,obra nueva,4.5,393000
+74,3,1,4,36,sí,sí,Centro,a reformar,0.5,195000
+109,5,1,5,48,sí,sí,Ensanche,reformado,2.0,405000
+148,5,2,6,25,sí,no,Puerto,bueno,3.1,451000
+152,5,2,6,80,sí,sí,Universidad,bueno,3.8,343000
+91,4,2,7,15,sí,no,Universidad,a reformar,4.3,192000
+68,3,2,0,16,sí,no,Ensanche,bueno,2.0,236000
+53,2,1,6,46,no,no,Ensanche,a reformar,1.6,112000
+98,2,2,3,50,no,no,Centro,bueno,0.4,309000
+88,3,1,8,20,sí,sí,Las Lomas,a reformar,6.0,144000
+117,4,2,2,26,sí,no,Universidad,a reformar,5.0,214000
+79,4,1,5,89,no,no,Las Lomas,bueno,6.6,118000
+67,3,1,2,47,sí,no,Universidad,a reformar,3.7,118000
+37,2,1,5,36,sí,no,Puerto,obra nueva,3.0,155000
+94,4,1,3,30,sí,no,Centro,a reformar,0.1,253000
+77,1,1,8,29,sí,no,Las Lomas,reformado,5.4,172000
+52,2,1,4,22,sí,no,Ensanche,a reformar,2.0,127000
+97,3,2,2,76,no,no,Centro,obra nueva,0.6,394000
+137,4,2,6,50,sí,no,Las Lomas,bueno,6.8,249000
+61,2,1,1,78,no,sí,Las Lomas,a reformar,5.6,94000
+67,3,1,5,20,sí,no,Universidad,reformado,4.0,209000
+55,2,1,8,8,sí,sí,Ensanche,bueno,1.5,178000
+39,1,1,7,52,no,no,Puerto,bueno,3.0,99000
+161,6,2,8,36,sí,sí,Las Lomas,bueno,6.5,308000
+37,1,1,3,38,sí,sí,Las Lomas,reformado,5.9,79000
+89,3,2,0,35,sí,no,Universidad,bueno,3.1,221000
+89,2,1,4,42,no,no,Puerto,bueno,2.4,193000
+85,3,2,8,8,sí,sí,Centro,bueno,0.7,388000
+102,2,2,9,21,sí,sí,Ensanche,obra nueva,2.2,497000
+85,3,2,5,30,sí,no,Puerto,bueno,3.4,271000
+72,2,2,5,32,sí,no,Ensanche,reformado,2.3,270000
+51,1,1,7,17,sí,no,Ensanche,bueno,2.0,175000
+121,5,2,6,47,sí,no,Las Lomas,reformado,7.4,258000
+47,2,1,3,53,sí,no,Universidad,obra nueva,4.0,136000
+115,5,1,5,28,sí,no,Ensanche,bueno,2.6,348000
+61,2,1,1,30,sí,no,Las Lomas,bueno,7.0,113000
+123,6,2,6,56,no,no,Universidad,bueno,3.6,258000
+206,7,3,4,17,sí,sí,Universidad,bueno,3.5,511000
+52,2,1,1,54,no,no,Centro,bueno,0.3,184000
+93,3,1,2,28,sí,sí,Las Lomas,obra nueva,6.0,229000
+114,3,1,4,30,sí,sí,Universidad,reformado,3.4,294000
+54,2,1,3,45,sí,no,Ensanche,obra nueva,1.7,215000
+58,2,1,4,27,sí,no,Ensanche,bueno,1.7,225000
+105,4,1,5,13,no,no,Las Lomas,bueno,6.4,188000
+84,4,1,3,38,no,sí,Puerto,bueno,2.9,206000
+80,4,2,7,25,sí,no,Puerto,bueno,3.3,209000
+79,3,2,2,37,sí,no,Centro,bueno,0.1,284000
+92,4,1,5,31,sí,no,Universidad,a reformar,4.3,196000
+70,2,1,7,46,sí,no,Las Lomas,bueno,6.8,111000
+74,2,1,6,16,no,sí,Universidad,a reformar,3.8,133000
+118,5,2,9,49,sí,sí,Ensanche,obra nueva,1.7,524000
+86,4,2,5,77,no,no,Puerto,bueno,2.4,189000
+115,4,1,4,10,sí,no,Puerto,obra nueva,3.3,410000
+96,3,2,2,47,sí,sí,Las Lomas,a reformar,5.7,141000
+40,1,1,1,58,sí,no,Ensanche,a reformar,2.4,107000
+113,5,2,8,19,sí,no,Ensanche,bueno,1.4,367000
+86,3,2,6,32,sí,sí,Las Lomas,bueno,6.2,180000
+141,5,2,1,24,no,no,Centro,reformado,1.1,534000
+84,3,1,9,50,sí,no,Ensanche,bueno,1.2,268000
+120,3,2,3,73,sí,sí,Universidad,a reformar,3.7,244000
+54,3,1,9,30,no,no,Puerto,bueno,2.5,139000
+105,4,2,5,71,sí,sí,Las Lomas,a reformar,6.6,150000
+164,5,2,6,26,sí,sí,Las Lomas,bueno,6.6,336000
+98,4,1,1,20,no,no,Universidad,bueno,3.1,242000
+80,3,1,6,93,no,sí,Puerto,bueno,3.6,178000
+154,6,3,7,83,sí,no,Ensanche,bueno,1.3,490000
+42,1,1,6,19,sí,no,Universidad,bueno,3.2,104000
+108,5,2,6,36,sí,sí,Ensanche,obra nueva,1.5,419000
+134,5,2,5,29,sí,no,Universidad,a reformar,4.1,246000
+83,4,2,3,68,sí,no,Universidad,bueno,3.5,200000
+100,3,2,9,26,sí,no,Puerto,bueno,3.6,304000
+73,1,2,6,22,sí,no,Centro,bueno,1.2,251000
+110,5,1,6,86,sí,no,Universidad,bueno,4.7,222000
+88,2,1,0,25,no,sí,Universidad,bueno,4.1,238000
+70,3,1,1,31,sí,no,Universidad,bueno,3.0,165000
+134,4,2,3,47,sí,no,Centro,bueno,0.7,568000
+88,3,1,2,38,sí,sí,Universidad,bueno,4.5,205000
+80,2,1,5,21,no,no,Puerto,bueno,2.7,176000
+126,5,2,9,22,sí,no,Ensanche,bueno,1.6,422000
+82,4,1,1,45,sí,no,Las Lomas,bueno,6.5,146000
+89,3,1,5,80,sí,sí,Las Lomas,reformado,6.2,180000
+80,4,1,5,34,sí,sí,Centro,bueno,0.8,306000
+86,4,1,9,40,no,no,Universidad,bueno,3.7,183000
+98,3,1,9,33,no,no,Centro,reformado,0.6,328000
+77,3,1,5,34,sí,no,Las Lomas,bueno,7.2,139000
+109,4,1,8,33,sí,no,Ensanche,bueno,1.7,305000
+99,3,2,9,38,sí,no,Las Lomas,obra nueva,6.1,233000
+60,3,1,8,13,sí,sí,Ensanche,bueno,1.9,193000
+72,3,1,1,24,sí,no,Universidad,bueno,3.8,186000
+79,3,2,2,32,no,sí,Universidad,bueno,3.7,241000
+77,3,1,2,51,no,no,Universidad,obra nueva,4.1,225000
+63,3,1,1,16,sí,no,Las Lomas,bueno,5.9,124000
+110,5,2,0,22,sí,no,Ensanche,bueno,2.6,344000
+54,2,1,2,26,sí,sí,Las Lomas,reformado,6.1,135000
+106,4,2,9,31,sí,no,Puerto,reformado,2.6,354000
+120,3,1,4,31,sí,no,Ensanche,bueno,2.0,406000
+62,2,1,0,38,sí,no,Centro,reformado,0.8,269000
+108,2,2,5,119,no,no,Universidad,bueno,4.2,197000
+101,3,2,1,26,sí,no,Las Lomas,bueno,6.9,214000
+35,1,1,8,19,sí,no,Puerto,reformado,3.3,110000
+59,2,1,5,74,no,no,Las Lomas,bueno,6.7,88000
+79,2,1,5,31,sí,no,Las Lomas,bueno,7.9,165000
+151,6,2,9,41,sí,sí,Ensanche,reformado,1.5,599000
+97,4,2,6,13,sí,no,Ensanche,reformado,2.3,404000
+174,6,3,9,14,sí,no,Centro,a reformar,0.9,568000
+97,4,2,7,22,no,no,Universidad,reformado,3.7,241000
+90,4,1,1,26,sí,sí,Puerto,bueno,3.0,256000
+78,2,1,4,55,sí,no,Puerto,reformado,2.7,223000
+103,3,2,7,48,sí,sí,Ensanche,reformado,1.8,380000
+99,5,1,6,38,sí,no,Centro,bueno,0.1,363000
+64,3,1,5,40,no,no,Universidad,bueno,3.5,125000
+74,3,2,5,10,sí,no,Ensanche,obra nueva,1.4,311000
+82,2,2,9,120,sí,sí,Universidad,reformado,3.9,221000
+70,4,2,5,41,sí,no,Ensanche,reformado,1.4,268000
+105,4,2,4,60,sí,sí,Ensanche,a reformar,2.1,258000
+69,3,1,4,42,sí,sí,Centro,obra nueva,0.9,324000
+60,2,1,4,45,no,no,Universidad,bueno,3.8,125000
+69,2,2,8,59,no,no,Centro,bueno,0.9,210000
+124,4,2,5,20,sí,no,Centro,reformado,0.9,540000
+90,3,2,8,17,sí,no,Universidad,bueno,3.8,203000
+30,1,1,9,60,no,no,Ensanche,a reformar,2.5,66000
+86,3,2,6,34,sí,no,Ensanche,reformado,1.8,291000
+61,1,1,5,46,sí,no,Universidad,a reformar,2.9,112000
+48,2,1,3,48,sí,sí,Las Lomas,bueno,6.5,83000
+68,3,1,6,53,sí,no,Las Lomas,bueno,6.2,115000
+58,2,1,7,58,no,sí,Puerto,reformado,2.5,163000
+80,3,2,3,17,sí,no,Centro,obra nueva,0.7,388000
+139,6,2,8,36,sí,no,Ensanche,bueno,2.7,481000
+63,1,1,5,27,sí,sí,Ensanche,bueno,1.6,208000
+63,2,1,4,60,no,sí,Centro,reformado,1.0,235000
+150,6,2,2,51,sí,sí,Las Lomas,a reformar,6.1,230000
+128,5,2,3,37,sí,sí,Las Lomas,bueno,6.8,250000
+82,2,1,4,7,sí,sí,Las Lomas,reformado,6.1,177000
+117,4,2,0,18,sí,sí,Ensanche,bueno,1.1,337000
+80,3,1,4,44,sí,no,Las Lomas,a reformar,6.9,126000
+118,4,2,3,42,sí,no,Ensanche,bueno,1.2,323000
+126,5,1,9,61,sí,no,Ensanche,reformado,2.0,420000
+102,3,2,5,40,sí,no,Las Lomas,reformado,6.8,222000
+99,3,1,6,14,no,no,Universidad,bueno,3.8,229000
+76,2,2,4,28,no,no,Puerto,bueno,2.9,191000
+129,4,2,7,72,sí,no,Ensanche,bueno,1.8,371000
+90,3,2,8,5,no,no,Ensanche,bueno,2.0,267000
+122,5,2,0,23,no,no,Puerto,reformado,3.7,366000
+193,7,3,9,61,no,sí,Las Lomas,obra nueva,6.4,418000
+67,3,1,6,16,sí,no,Centro,bueno,0.8,276000
+127,4,2,9,35,sí,sí,Las Lomas,reformado,6.3,286000
+104,4,2,9,54,sí,no,Centro,a reformar,0.4,313000
+88,3,1,6,46,sí,no,Universidad,reformado,3.7,209000
+164,5,2,1,14,sí,no,Universidad,bueno,4.2,401000
+85,4,1,9,74,no,no,Puerto,reformado,2.7,198000
+108,5,2,1,16,sí,sí,Las Lomas,bueno,7.1,218000
+79,2,1,4,34,sí,sí,Puerto,reformado,2.0,271000
+103,3,1,8,29,sí,sí,Universidad,a reformar,4.2,209000
+84,3,2,6,30,sí,no,Centro,obra nueva,0.8,443000
+94,2,1,9,9,sí,no,Universidad,bueno,3.0,240000
+104,3,2,7,28,sí,sí,Puerto,bueno,2.6,306000
+79,2,1,7,12,sí,no,Universidad,reformado,4.1,230000
+52,1,2,2,8,sí,sí,Ensanche,reformado,2.2,196000
+143,5,2,7,72,no,sí,Ensanche,reformado,2.2,432000
+115,5,2,6,21,sí,no,Ensanche,a reformar,1.8,295000
+95,3,1,6,118,no,no,Centro,reformado,0.9,288000
+158,5,2,9,34,no,sí,Universidad,bueno,4.2,350000
+71,2,2,9,5,no,no,Universidad,reformado,3.5,175000
+50,3,1,3,31,sí,no,Centro,bueno,0.6,202000
+98,4,2,0,70,no,no,Centro,reformado,1.6,347000
+106,3,1,2,36,sí,no,Las Lomas,a reformar,6.8,180000
+130,5,2,2,37,sí,sí,Centro,bueno,0.3,487000
+83,3,2,9,25,sí,no,Universidad,bueno,3.9,228000
+85,2,1,7,12,sí,no,Universidad,reformado,4.5,257000
+122,5,1,0,44,sí,sí,Universidad,obra nueva,4.4,412000
+113,4,2,0,16,sí,no,Puerto,reformado,2.6,361000
+93,3,2,1,28,sí,no,Puerto,reformado,2.7,296000
+113,4,1,2,36,sí,sí,Universidad,a reformar,4.6,241000
+103,3,1,8,18,sí,no,Universidad,a reformar,4.6,210000
+81,3,1,6,33,sí,no,Centro,bueno,0.7,301000
+81,3,1,6,65,sí,no,Centro,a reformar,0.3,224000
+69,2,1,8,42,sí,sí,Puerto,a reformar,2.9,164000
+62,2,1,7,53,no,no,Las Lomas,reformado,6.7,121000
+114,4,2,9,48,sí,sí,Universidad,bueno,3.9,289000
+74,3,2,4,76,no,no,Universidad,bueno,3.8,145000
+63,2,1,4,35,sí,no,Ensanche,reformado,3.1,215000
+75,1,1,0,120,sí,no,Universidad,bueno,4.0,141000
+75,2,1,1,32,sí,no,Centro,bueno,0.8,306000
+88,3,1,9,44,sí,no,Las Lomas,obra nueva,6.9,209000
+111,4,1,9,72,no,sí,Ensanche,obra nueva,2.2,344000
+54,2,1,5,87,no,no,Puerto,reformado,3.3,125000
+68,3,2,9,75,no,sí,Puerto,a reformar,3.1,117000
+97,4,2,9,34,sí,no,Las Lomas,bueno,5.3,197000
+69,2,2,8,2,sí,sí,Puerto,bueno,2.3,225000
+78,3,1,8,20,sí,sí,Universidad,a reformar,3.9,157000
+134,4,2,4,25,sí,sí,Universidad,bueno,3.9,367000
+58,2,1,2,39,sí,sí,Ensanche,bueno,1.6,199000
+127,5,2,8,28,sí,no,Centro,obra nueva,0.8,599000
+108,4,2,8,49,sí,no,Ensanche,a reformar,1.9,265000
+74,4,1,6,42,sí,no,Ensanche,bueno,2.8,229000
+109,4,2,3,9,sí,no,Las Lomas,bueno,6.3,221000
+112,4,3,5,29,sí,no,Universidad,a reformar,4.2,232000
+129,4,1,2,87,no,no,Centro,bueno,0.1,401000
+75,3,1,3,14,sí,no,Las Lomas,bueno,7.1,162000
+129,4,1,6,21,sí,no,Las Lomas,bueno,5.9,250000
+100,4,2,1,19,sí,no,Centro,bueno,1.6,441000
+101,5,2,9,23,sí,no,Puerto,bueno,3.5,284000
+72,2,1,9,36,sí,sí,Las Lomas,reformado,6.6,157000
+170,6,3,9,30,sí,no,Puerto,bueno,2.8,452000
+113,4,2,8,44,no,sí,Centro,bueno,0.8,324000
+118,5,1,6,29,sí,no,Ensanche,bueno,2.0,377000
+72,3,1,3,65,no,sí,Ensanche,a reformar,1.6,182000
+103,4,1,1,11,sí,sí,Universidad,bueno,4.0,268000
+69,2,1,9,53,no,sí,Ensanche,reformado,2.0,205000
+93,4,1,5,25,sí,no,Ensanche,reformado,1.9,340000
+72,3,1,3,27,sí,no,Ensanche,reformado,2.0,281000
+79,3,1,3,70,sí,sí,Universidad,bueno,4.4,188000
+106,3,2,6,21,sí,no,Puerto,bueno,4.0,274000
+109,4,2,0,51,no,sí,Puerto,obra nueva,2.2,362000
+89,3,2,7,59,no,no,Universidad,bueno,4.0,165000
+96,4,1,6,35,sí,no,Ensanche,a reformar,2.2,259000
+49,2,1,0,8,sí,sí,Ensanche,reformado,2.0,208000
+180,6,3,8,82,no,no,Las Lomas,reformado,6.8,320000
+93,2,2,9,8,sí,sí,Las Lomas,a reformar,5.8,157000
+148,6,3,8,15,sí,no,Las Lomas,reformado,5.9,297000
+129,4,2,9,17,no,no,Puerto,bueno,2.8,354000
+86,4,1,4,30,sí,no,Ensanche,bueno,1.9,284000
+55,3,1,3,46,sí,sí,Las Lomas,bueno,7.3,115000
+116,5,2,2,42,no,no,Ensanche,bueno,1.7,340000
+122,5,1,1,36,sí,no,Centro,bueno,0.8,428000
+84,3,1,9,44,sí,no,Las Lomas,bueno,7.1,168000
+57,2,1,7,45,sí,sí,Universidad,reformado,3.3,154000
+123,5,2,6,80,no,no,Universidad,bueno,4.3,252000
+57,2,1,7,36,sí,sí,Puerto,reformado,2.1,175000
+111,4,2,7,7,sí,no,Puerto,bueno,2.8,322000
+133,5,2,5,75,no,no,Puerto,bueno,2.9,304000
+65,1,1,7,56,sí,no,Puerto,bueno,2.3,169000
+77,3,1,1,120,no,sí,Universidad,a reformar,4.6,136000
+114,4,2,7,104,no,no,Centro,bueno,1.0,314000
+48,3,1,3,94,sí,no,Ensanche,reformado,1.7,162000
+52,2,1,4,35,sí,no,Universidad,reformado,4.0,144000
+96,4,1,2,52,no,no,Las Lomas,a reformar,7.0,139000
+69,3,1,3,22,sí,sí,Puerto,bueno,1.9,211000
+101,4,2,7,29,sí,no,Ensanche,a reformar,2.3,263000
+115,5,1,4,49,sí,sí,Centro,obra nueva,0.8,430000
+77,2,2,8,62,sí,sí,Universidad,obra nueva,4.1,199000
+118,5,2,2,17,sí,no,Las Lomas,a reformar,6.7,193000
+61,2,1,1,31,sí,sí,Ensanche,reformado,1.0,238000
+142,4,2,2,23,no,sí,Las Lomas,bueno,6.9,283000
+42,1,1,2,14,sí,no,Universidad,bueno,4.0,105000
+81,3,1,9,35,sí,no,Puerto,a reformar,4.0,175000
+102,4,1,4,55,no,no,Centro,a reformar,1.3,276000
+119,4,2,8,39,no,no,Las Lomas,a reformar,6.7,137000
+140,4,3,1,27,sí,no,Ensanche,bueno,2.1,463000
+69,2,1,3,27,sí,no,Ensanche,bueno,1.9,215000
+103,4,1,6,63,sí,no,Centro,bueno,1.0,315000
+50,1,1,1,69,no,sí,Ensanche,bueno,2.2,144000
+95,3,2,3,62,no,no,Universidad,bueno,3.2,185000
+127,4,2,3,11,no,sí,Ensanche,reformado,1.3,482000
+49,2,1,8,44,no,no,Universidad,bueno,4.2,110000
+111,4,1,2,17,sí,no,Puerto,obra nueva,2.6,454000
+162,6,2,9,120,no,sí,Ensanche,bueno,1.5,473000
+125,4,2,6,61,no,sí,Ensanche,bueno,1.7,338000
+63,3,1,4,19,sí,no,Universidad,reformado,4.1,189000
+111,4,2,3,40,no,no,Las Lomas,bueno,5.9,186000
+71,3,1,0,23,sí,no,Puerto,a reformar,3.1,150000
+57,3,1,7,13,sí,no,Universidad,obra nueva,3.7,178000
+121,4,2,9,22,sí,no,Ensanche,obra nueva,2.1,564000
+57,2,1,2,13,sí,no,Centro,obra nueva,0.9,271000
+91,3,1,3,51,no,sí,Las Lomas,bueno,6.9,172000
+46,1,1,2,11,sí,sí,Centro,reformado,1.0,218000
+82,2,1,9,39,sí,no,Ensanche,a reformar,2.1,204000
+137,5,2,8,21,sí,no,Centro,reformado,1.0,578000
+109,5,2,7,4,sí,no,Puerto,reformado,2.3,306000
+91,3,2,9,58,no,no,Las Lomas,bueno,6.5,142000
+97,4,2,6,64,no,no,Centro,bueno,0.9,296000
+77,3,2,3,64,sí,no,Ensanche,reformado,2.5,239000
+46,2,2,9,27,sí,sí,Ensanche,a reformar,2.0,140000
+162,5,3,5,37,sí,no,Centro,reformado,1.6,700000
+105,5,2,5,47,sí,sí,Las Lomas,reformado,6.6,223000
+34,2,1,5,98,sí,no,Universidad,reformado,3.7,85000
+150,5,3,7,52,sí,sí,Centro,a reformar,0.9,441000
+91,3,2,6,37,sí,sí,Universidad,reformado,3.2,237000
+118,5,1,6,15,sí,no,Las Lomas,bueno,5.9,228000
+100,3,2,9,46,sí,sí,Puerto,a reformar,2.7,218000
+69,2,1,2,12,no,no,Las Lomas,bueno,7.1,129000
+89,3,1,2,41,sí,sí,Las Lomas,reformado,6.0,168000
+130,4,2,9,14,sí,no,Centro,obra nueva,2.1,751000
+149,5,3,8,28,no,sí,Ensanche,reformado,1.7,490000
+64,2,1,0,28,sí,no,Universidad,bueno,4.6,148000
+118,4,2,6,63,no,sí,Ensanche,reformado,2.1,394000
+93,3,1,2,43,no,sí,Centro,bueno,1.0,322000
+60,2,1,6,41,sí,no,Las Lomas,bueno,6.4,106000
+87,3,2,4,118,sí,sí,Centro,a reformar,1.0,253000
+79,3,1,3,85,no,no,Ensanche,obra nueva,2.2,241000
+100,3,2,6,31,sí,sí,Universidad,reformado,3.8,261000
+114,4,2,9,42,sí,no,Universidad,reformado,3.7,335000
+78,1,1,4,26,sí,sí,Universidad,reformado,3.8,218000
+70,4,1,6,67,sí,sí,Universidad,a reformar,4.1,138000
+93,3,2,8,20,sí,no,Puerto,bueno,3.2,286000
+85,3,1,9,36,sí,sí,Centro,bueno,0.1,331000
+99,4,1,6,7,sí,sí,Ensanche,reformado,2.9,375000
+99,3,1,8,29,sí,no,Universidad,bueno,3.4,223000
+48,2,1,0,41,sí,sí,Puerto,reformado,2.5,143000
+143,5,3,9,50,no,no,Centro,obra nueva,0.3,629000
+127,5,2,0,11,sí,no,Las Lomas,a reformar,6.3,214000
+118,4,2,3,39,sí,no,Puerto,bueno,4.0,366000
+79,3,1,5,27,sí,no,Ensanche,reformado,0.8,294000
+141,5,2,5,22,no,sí,Centro,a reformar,0.6,429000
+148,6,3,7,26,sí,sí,Centro,bueno,0.6,578000
+112,3,1,8,55,no,sí,Las Lomas,reformado,6.2,230000
+112,3,2,8,20,sí,sí,Universidad,bueno,4.6,302000
+121,4,1,6,26,sí,no,Ensanche,a reformar,2.0,296000
+118,4,2,2,25,sí,no,Puerto,a reformar,2.7,278000
+117,4,1,6,13,sí,sí,Ensanche,reformado,1.6,445000
+66,3,1,1,65,sí,no,Universidad,bueno,4.3,166000
+94,4,1,3,46,sí,no,Las Lomas,bueno,6.3,150000
+237,7,4,3,35,sí,no,Puerto,a reformar,3.4,487000
+95,3,1,4,120,sí,no,Ensanche,reformado,1.6,319000
+45,2,1,5,74,sí,no,Puerto,obra nueva,3.0,119000
+97,3,2,8,27,sí,no,Ensanche,bueno,1.8,326000
+41,1,1,4,30,sí,sí,Ensanche,bueno,2.3,134000
+98,3,1,0,27,sí,no,Centro,bueno,0.6,363000
+135,5,2,4,41,sí,no,Ensanche,reformado,3.0,484000
+111,5,2,6,46,sí,no,Centro,reformado,1.0,388000
+81,3,2,8,42,sí,no,Puerto,a reformar,2.8,200000
+115,3,2,7,22,sí,no,Centro,a reformar,1.1,321000
+111,4,2,8,30,sí,sí,Centro,reformado,1.3,579000
+72,3,1,2,40,sí,sí,Ensanche,reformado,1.8,272000
+84,3,1,0,24,sí,sí,Las Lomas,a reformar,6.2,146000
+113,5,2,2,54,no,sí,Ensanche,bueno,2.0,337000
+53,3,1,0,51,no,no,Universidad,a reformar,3.7,94000
+106,5,1,3,55,no,no,Puerto,bueno,2.9,235000
+80,2,2,4,15,sí,sí,Centro,reformado,1.0,374000
+84,3,2,8,10,sí,no,Universidad,bueno,3.8,224000
+98,4,2,7,13,sí,sí,Puerto,a reformar,2.8,250000
+99,4,1,3,30,sí,no,Centro,reformado,1.8,418000
+137,5,2,1,20,sí,sí,Puerto,reformado,3.4,505000
+92,4,1,1,68,no,no,Puerto,reformado,2.4,256000
+54,3,1,6,71,no,no,Puerto,a reformar,3.2,84000
+107,4,2,5,77,no,no,Las Lomas,reformado,6.6,189000
+164,7,3,6,20,sí,sí,Ensanche,bueno,1.9,500000
+116,4,2,8,46,sí,sí,Ensanche,bueno,1.4,400000
+63,3,1,6,20,sí,sí,Ensanche,bueno,2.0,198000
+170,6,3,5,51,no,no,Las Lomas,reformado,6.6,310000
+90,3,2,8,31,sí,no,Puerto,reformado,3.5,271000
+111,4,1,5,27,sí,sí,Puerto,reformado,2.3,361000
+65,3,1,1,22,sí,no,Ensanche,reformado,2.7,249000
+139,5,2,9,68,no,sí,Centro,obra nueva,0.1,569000
+62,3,1,8,73,no,no,Ensanche,reformado,2.7,207000
+166,7,3,8,37,sí,sí,Centro,reformado,0.5,764000
+78,3,1,7,91,no,sí,Ensanche,bueno,1.8,208000
+107,5,1,6,69,no,no,Las Lomas,reformado,5.4,186000
+110,5,1,9,77,no,sí,Ensanche,bueno,2.5,248000
+89,3,1,1,54,sí,no,Las Lomas,reformado,6.7,161000
+94,4,1,1,47,sí,no,Centro,bueno,1.1,309000
+86,2,1,8,34,no,sí,Universidad,reformado,4.2,194000
+95,2,1,6,8,sí,no,Puerto,a reformar,2.3,235000
+79,2,1,7,103,no,no,Ensanche,reformado,1.6,209000
+76,3,1,3,92,no,no,Puerto,reformado,2.0,185000
+48,2,1,7,26,sí,no,Centro,bueno,0.8,181000
+85,2,1,4,18,sí,no,Puerto,reformado,2.6,284000
+75,3,1,7,27,no,no,Universidad,a reformar,3.9,139000
+101,4,1,9,60,no,sí,Ensanche,reformado,1.5,317000
+71,2,1,5,21,no,sí,Puerto,reformado,2.7,181000
+76,3,2,2,81,no,sí,Universidad,bueno,3.6,162000
+94,4,2,8,20,sí,no,Puerto,bueno,2.8,288000
+62,2,1,9,21,sí,no,Universidad,obra nueva,3.9,190000
+85,4,2,4,70,no,sí,Ensanche,obra nueva,1.8,297000
+136,5,2,1,113,no,no,Centro,a reformar,0.1,353000
+63,3,1,2,23,sí,no,Centro,bueno,0.8,260000
+213,7,2,1,10,sí,no,Ensanche,reformado,2.0,912000
+118,4,2,6,19,sí,sí,Las Lomas,reformado,6.9,260000
+83,2,1,5,52,sí,no,Las Lomas,bueno,6.9,151000
+99,4,1,6,28,sí,no,Las Lomas,reformado,6.6,227000
+32,2,1,4,41,sí,no,Ensanche,bueno,1.7,112000
+68,2,1,3,31,sí,no,Universidad,bueno,4.3,170000
+65,2,1,8,73,no,no,Universidad,a reformar,3.9,91000
+157,6,3,2,45,sí,sí,Centro,bueno,0.1,555000
+75,2,1,5,45,sí,no,Las Lomas,a reformar,6.0,117000
+83,3,2,8,27,no,no,Centro,bueno,0.5,259000
+80,2,2,9,8,sí,sí,Las Lomas,bueno,6.6,172000
+79,4,2,5,20,sí,no,Las Lomas,obra nueva,6.7,215000
+74,4,1,4,31,sí,no,Centro,bueno,1.3,284000
+92,4,1,4,45,sí,sí,Las Lomas,reformado,6.8,213000
+69,2,1,8,14,sí,no,Puerto,a reformar,2.9,161000
+72,3,1,1,18,sí,no,Universidad,bueno,3.7,171000
+62,2,1,8,30,sí,no,Las Lomas,bueno,6.6,130000
+113,3,2,6,58,sí,no,Puerto,obra nueva,2.7,347000
+113,3,2,3,62,no,sí,Ensanche,bueno,1.2,326000
+189,6,3,5,6,no,no,Puerto,reformado,3.0,552000
+61,3,1,8,22,no,no,Universidad,a reformar,3.5,99000
+60,3,1,1,31,sí,sí,Centro,reformado,1.5,286000
+207,7,3,6,23,sí,no,Puerto,bueno,2.2,617000
+42,1,1,1,83,sí,no,Ensanche,bueno,1.9,130000
+70,2,1,0,42,sí,no,Puerto,obra nueva,3.3,207000
+106,3,2,5,5,sí,no,Las Lomas,reformado,6.8,241000
+103,3,1,5,78,sí,no,Puerto,bueno,2.8,253000
+51,2,1,6,86,no,no,Ensanche,bueno,1.5,117000
+116,4,2,0,27,sí,sí,Centro,bueno,0.8,450000
+104,4,2,2,24,sí,no,Centro,bueno,0.2,413000
+120,4,2,0,48,sí,sí,Universidad,a reformar,3.8,261000
+115,4,2,7,37,sí,no,Universidad,reformado,3.8,273000
+90,4,1,3,14,sí,no,Puerto,bueno,2.5,226000
+56,2,1,7,50,sí,sí,Universidad,bueno,3.9,137000
+171,7,2,1,31,sí,sí,Ensanche,bueno,1.5,636000
+42,1,1,3,85,no,no,Universidad,bueno,3.2,76000
+74,3,1,5,57,no,no,Ensanche,a reformar,1.4,161000
+88,2,1,1,41,no,no,Universidad,bueno,4.4,200000
+40,1,1,8,24,sí,sí,Puerto,obra nueva,2.9,139000
+130,4,3,7,26,sí,no,Ensanche,bueno,2.5,429000
+96,3,1,1,12,no,no,Centro,obra nueva,1.2,495000
+72,3,1,7,52,sí,sí,Las Lomas,reformado,5.7,162000
+72,1,1,5,26,sí,sí,Puerto,reformado,3.4,269000
+105,5,2,4,32,sí,no,Las Lomas,bueno,6.7,182000
+56,3,1,4,52,sí,no,Ensanche,reformado,1.3,198000
+91,3,1,6,7,sí,sí,Ensanche,bueno,2.0,358000
+111,3,3,0,12,sí,no,Universidad,bueno,3.2,322000
+86,3,2,7,30,no,no,Centro,obra nueva,1.2,373000
+163,5,2,6,52,no,sí,Ensanche,obra nueva,2.4,557000
+82,4,2,5,31,sí,no,Puerto,bueno,2.6,189000
+60,3,1,5,73,no,no,Las Lomas,reformado,6.3,102000
+72,2,2,4,17,sí,no,Puerto,bueno,3.1,193000
+80,3,1,7,46,sí,no,Centro,a reformar,0.8,245000
+61,3,1,2,33,sí,sí,Universidad,bueno,3.8,155000
+120,4,3,2,29,sí,sí,Las Lomas,bueno,6.7,264000
+80,2,1,7,10,sí,sí,Puerto,bueno,3.0,278000
+94,4,2,2,73,no,sí,Las Lomas,bueno,5.9,174000
+107,4,1,9,20,sí,no,Universidad,a reformar,4.1,179000
+76,3,2,4,25,sí,no,Centro,obra nueva,0.2,372000
+107,5,1,7,14,no,no,Universidad,bueno,2.8,222000
+92,3,1,4,34,sí,no,Puerto,bueno,2.5,245000
+129,5,2,2,53,sí,no,Ensanche,bueno,2.1,370000
+44,1,1,6,48,sí,no,Las Lomas,bueno,6.6,78000
+124,5,2,7,35,sí,no,Puerto,a reformar,2.4,267000
+129,5,2,6,74,no,no,Las Lomas,a reformar,6.5,145000
+108,4,1,9,34,sí,no,Centro,bueno,0.2,431000
+70,3,2,3,11,sí,no,Ensanche,a reformar,1.3,213000
+111,3,2,6,48,sí,no,Centro,a reformar,1.0,298000
+115,4,2,6,18,sí,no,Centro,reformado,1.8,494000
+113,3,1,6,7,no,sí,Ensanche,a reformar,2.2,279000
+98,4,2,4,22,no,sí,Puerto,bueno,3.2,256000
+78,2,1,0,18,sí,no,Universidad,a reformar,4.1,175000
+39,1,1,0,17,sí,no,Ensanche,reformado,3.0,153000
+73,2,1,4,45,sí,sí,Ensanche,reformado,1.3,263000
+142,6,2,5,32,sí,no,Centro,bueno,1.8,456000
+126,5,2,5,47,sí,no,Ensanche,bueno,2.4,365000
+45,1,1,5,62,no,no,Universidad,bueno,3.7,82000
+98,3,1,1,61,no,sí,Centro,bueno,0.7,385000
+76,3,1,5,88,no,no,Ensanche,obra nueva,1.0,225000
+131,4,3,0,28,sí,sí,Centro,bueno,1.0,556000
+120,4,2,2,61,sí,no,Puerto,bueno,3.3,318000
+88,3,1,9,14,sí,no,Universidad,bueno,4.0,222000
+94,4,1,0,49,sí,sí,Ensanche,bueno,2.4,271000
+44,2,1,1,15,no,no,Las Lomas,a reformar,6.6,75000
+153,7,3,1,50,sí,sí,Las Lomas,reformado,6.6,340000
+109,3,1,1,109,no,no,Ensanche,a reformar,1.9,220000
+75,2,1,2,41,sí,no,Ensanche,a reformar,1.8,176000
+171,6,3,1,66,no,sí,Puerto,a reformar,3.7,354000
+96,3,2,9,13,sí,sí,Puerto,a reformar,2.8,233000
+127,4,2,8,29,sí,no,Puerto,bueno,1.8,335000
+110,4,1,7,58,sí,no,Centro,reformado,0.7,405000
+78,3,1,0,44,sí,no,Centro,reformado,1.3,315000
+179,6,3,1,26,no,no,Ensanche,bueno,2.2,621000
+118,4,1,3,108,no,no,Ensanche,a reformar,1.6,213000
+110,5,2,7,53,no,no,Centro,a reformar,0.5,268000
+137,4,3,4,57,sí,no,Centro,bueno,0.8,504000
+40,2,1,1,30,sí,no,Universidad,a reformar,3.7,76000
+105,4,2,9,13,sí,no,Las Lomas,a reformar,7.3,195000
+107,3,2,1,37,sí,no,Universidad,bueno,4.2,260000
+81,3,1,0,19,sí,sí,Puerto,obra nueva,3.0,295000
+65,3,1,2,43,no,sí,Puerto,reformado,3.0,199000
+116,3,2,3,47,sí,sí,Ensanche,reformado,1.4,444000
+90,4,1,4,104,sí,no,Puerto,bueno,2.9,215000
+78,3,1,8,33,sí,sí,Las Lomas,reformado,5.7,179000
+101,5,2,3,50,sí,no,Puerto,reformado,3.8,277000
+94,3,1,7,23,sí,sí,Universidad,reformado,4.9,279000
+119,4,2,1,35,no,sí,Centro,reformado,1.7,514000

@@ -1,0 +1,55 @@
+<p class="intro">
+  Sube un archivo con una fila por caso y el modelo responderá a todas. No hace falta que incluya la
+  columna que quieres predecir.
+</p>
+
+<lib-expected-columns [dictionaryData]="dictionaryData"></lib-expected-columns>
+
+@if (openmlTaskId) {
+  <div class="openml">
+    <p>
+      ¿No tienes un archivo a mano? Descarga el conjunto de test oficial de OpenML y súbelo aquí.
+    </p>
+    <button
+      mat-stroked-button
+      color="primary"
+      type="button"
+      [disabled]="isDownloadingTest"
+      (click)="downloadOpenmlTest.emit()"
+    >
+      <mat-icon>download</mat-icon>
+      {{ isDownloadingTest ? 'Descargando de OpenML…' : 'Descargar test de OpenML' }}
+    </button>
+  </div>
+}
+
+<lib-file-uploader
+  label="Archivo con los casos"
+  accept=".csv,.json,.xml,.arff"
+  [currentFile]="selectedFile"
+  [disabled]="isPredicting"
+  (fileSelected)="fileSelected.emit($event)"
+></lib-file-uploader>
+
+@if (errorMessage) {
+  <p class="failure" role="alert">{{ errorMessage }}</p>
+}
+
+<div class="actions">
+  @if (isPredicting) {
+    <span class="progress" role="status">
+      <mat-progress-spinner mode="indeterminate" diameter="22"></mat-progress-spinner>
+      Calculando las predicciones…
+    </span>
+  }
+  <button
+    mat-flat-button
+    color="primary"
+    type="button"
+    [disabled]="!selectedFile || isPredicting"
+    (click)="predict.emit()"
+  >
+    <mat-icon>play_arrow</mat-icon>
+    Ejecutar predicción
+  </button>
+</div>

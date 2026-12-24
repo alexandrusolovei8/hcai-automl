@@ -32,6 +32,7 @@ export class MetricsMapper {
       testFraction: dto.test_fraction ?? null,
       predictionLength: dto.prediction_length ?? null,
       fromTestFile: dto.test_file ?? false,
+      stratified: dto.stratified ?? false,
     };
   }
 }

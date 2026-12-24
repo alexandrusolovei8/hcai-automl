@@ -128,6 +128,7 @@ export class ExperimentMapper {
       criticality: dto.criticality,
       openmlTaskId: dto.openml_task_id,
       activeExperimentId: dto.active_experiment_id,
+      hasTestFile: dto.has_test_file ?? false,
       experiments: dto.experiments,
       readyExperiments: dto.ready_experiments,
     };

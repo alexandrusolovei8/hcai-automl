@@ -5,18 +5,18 @@
  * The fallbacks (light values) apply where styles are not loaded, e.g. tests.
  */
 const FALLBACK = {
-  'chart-1': '#3f51b5',
-  'chart-2': '#c2570c',
-  'chart-3': '#0f8a68',
-  'chart-reference': '#757575',
-  'chart-positive': '#d6004a',
-  'chart-negative': '#0072c6',
-  'chart-grid': '#e5e7eb',
-  'chart-axis': '#000000',
-  'chart-text': '#444444',
-  'color-success': '#15803d',
+  'chart-1': '#4338ca',
+  'chart-2': '#b45309',
+  'chart-3': '#0f766e',
+  'chart-reference': '#64748b',
+  'chart-positive': '#c2410c',
+  'chart-negative': '#0369a1',
+  'chart-grid': '#e2e8f0',
+  'chart-axis': '#334155',
+  'chart-text': '#475569',
+  'color-success': '#047857',
   'alert-text': '#b91c1c',
-  'primary-color': '#3f51b5',
+  'primary-color': '#4338ca',
 } as const;
 
 export type ThemeColor = keyof typeof FALLBACK;

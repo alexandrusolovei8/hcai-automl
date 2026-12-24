@@ -1,0 +1,1001 @@
+edad,sexo,ingresos_mensuales,antiguedad_laboral,vivienda,historial_crediticio,ahorros,finalidad,importe,duracion_meses,impago
+44,hombre,2240,8,propia,bueno,730,estudios,6800,60,no
+51,hombre,2100,1,propia,bueno,1500,coche,4200,12,no
+19,hombre,3650,1,familiar,malo,1210,coche,28900,36,sí
+42,hombre,1630,7,alquiler,bueno,1340,consumo,2700,36,no
+40,hombre,2240,5,alquiler,sin historial,420,negocio,2900,48,no
+53,mujer,1840,0,alquiler,bueno,10770,coche,10600,60,sí
+41,mujer,1510,1,alquiler,bueno,360,consumo,21100,24,no
+47,hombre,2830,14,familiar,sin historial,1570,estudios,8300,36,no
+45,mujer,2390,9,alquiler,bueno,7010,reforma,14000,18,no
+53,mujer,2030,8,propia,bueno,1930,reforma,2000,18,no
+37,hombre,2010,13,propia,regular,620,negocio,5300,24,no
+59,mujer,1580,7,alquiler,regular,400,reforma,2200,60,no
+34,mujer,1320,16,alquiler,bueno,1520,estudios,12200,36,no
+48,mujer,1510,14,propia,malo,810,negocio,2700,48,no
+46,mujer,1330,2,propia,malo,2560,coche,3200,48,no
+76,hombre,1280,2,propia,sin historial,370,consumo,10200,24,no
+33,hombre,2330,4,alquiler,bueno,5300,reforma,14600,72,no
+49,hombre,3040,2,alquiler,bueno,2300,reforma,6600,12,no
+38,hombre,1610,12,propia,sin historial,2510,negocio,10600,72,no
+30,hombre,2140,1,alquiler,bueno,11260,estudios,10400,12,no
+51,mujer,1210,5,alquiler,bueno,1180,reforma,6400,24,no
+26,hombre,1870,8,familiar,malo,840,negocio,3600,60,sí
+32,hombre,1570,5,propia,bueno,1040,consumo,10600,48,no
+41,mujer,2100,2,familiar,regular,1590,consumo,10900,24,sí
+53,hombre,1560,4,alquiler,bueno,1790,consumo,13100,72,no
+50,hombre,2810,1,alquiler,sin historial,740,coche,9000,12,no
+44,mujer,1580,4,propia,regular,180,reforma,3400,48,sí
+23,hombre,1590,5,alquiler,sin historial,1020,estudios,11500,36,sí
+34,hombre,1270,4,alquiler,sin historial,3080,coche,7300,18,sí
+36,hombre,2200,5,propia,bueno,2350,negocio,5400,72,no
+29,mujer,2340,2,propia,regular,8430,reforma,6100,60,no
+21,hombre,2170,3,alquiler,bueno,20880,coche,4700,12,no
+42,hombre,4630,8,alquiler,sin historial,4970,coche,13100,12,no
+50,hombre,3400,6,propia,bueno,10500,coche,2900,12,no
+35,hombre,1850,7,propia,bueno,5010,reforma,3800,24,no
+53,mujer,1510,3,propia,sin historial,15550,estudios,5900,24,no
+25,hombre,2430,7,familiar,bueno,18420,estudios,20900,60,no
+29,mujer,1210,1,familiar,sin historial,6260,coche,14500,48,sí
+42,hombre,2960,0,propia,bueno,4660,coche,2500,12,no
+34,hombre,2330,7,propia,bueno,1560,consumo,17600,36,no
+49,mujer,1910,5,propia,regular,1900,coche,17600,60,sí
+46,hombre,2510,2,propia,bueno,1330,estudios,3400,72,no
+35,hombre,4030,17,familiar,bueno,4210,estudios,1400,24,no
+26,mujer,1900,7,alquiler,bueno,840,estudios,7000,12,no
+34,hombre,1910,4,propia,malo,1590,consumo,15200,18,sí
+47,hombre,3570,9,propia,bueno,120,estudios,20600,24,no
+50,mujer,2380,1,propia,bueno,15800,consumo,4200,36,no
+34,hombre,1750,3,alquiler,bueno,1530,consumo,22900,24,sí
+21,hombre,1930,1,alquiler,bueno,3450,coche,1700,12,no
+25,hombre,2070,1,alquiler,sin historial,11490,coche,5800,24,no
+46,hombre,2380,9,propia,sin historial,2870,reforma,5600,24,no
+35,hombre,1220,4,familiar,bueno,11310,reforma,15500,36,no
+35,mujer,1020,5,propia,bueno,450,estudios,17000,12,sí
+29,hombre,1400,2,alquiler,bueno,35480,coche,13600,60,no
+28,mujer,1150,1,familiar,regular,7370,coche,3000,24,sí
+52,hombre,1530,2,propia,bueno,2570,reforma,12800,24,no
+46,hombre,2460,2,familiar,malo,11050,negocio,10200,72,sí
+32,hombre,1910,6,propia,regular,490,negocio,2500,60,no
+41,mujer,1940,8,alquiler,regular,1410,consumo,1900,12,sí
+43,hombre,1740,25,propia,regular,11310,coche,14400,18,sí
+66,hombre,1880,13,propia,bueno,210,reforma,6500,12,no
+28,mujer,2260,10,propia,bueno,3910,consumo,3200,36,no
+43,hombre,2580,9,propia,bueno,3780,negocio,6400,24,no
+52,hombre,1440,0,propia,sin historial,21230,estudios,9300,24,no
+63,mujer,1760,1,propia,bueno,300,estudios,6900,36,no
+32,hombre,4490,5,alquiler,sin historial,13790,coche,2700,36,no
+35,hombre,1980,4,propia,sin historial,1020,consumo,25000,12,no
+49,hombre,1480,1,propia,malo,1170,estudios,14100,12,sí
+23,hombre,1820,2,familiar,regular,460,estudios,5900,60,no
+44,hombre,2140,8,familiar,bueno,540,estudios,6100,72,no
+73,mujer,1610,3,propia,bueno,3240,reforma,9300,60,no
+46,hombre,2050,8,propia,bueno,530,coche,3500,72,sí
+19,mujer,970,1,alquiler,malo,4860,negocio,9000,36,sí
+30,mujer,1200,3,alquiler,bueno,900,estudios,3100,60,no
+32,mujer,1650,5,propia,bueno,470,coche,7000,72,no
+56,mujer,1580,2,alquiler,bueno,1060,reforma,3400,72,no
+38,mujer,1450,6,propia,bueno,2990,consumo,3500,18,no
+21,mujer,1590,3,propia,regular,1430,reforma,21400,18,sí
+39,hombre,2140,9,alquiler,malo,2080,reforma,7600,24,sí
+42,hombre,2800,6,alquiler,bueno,4610,estudios,8400,36,no
+33,hombre,2010,8,alquiler,bueno,7320,consumo,2000,72,no
+28,hombre,2280,3,propia,bueno,1380,negocio,5000,24,no
+76,hombre,1610,3,propia,bueno,570,consumo,9900,60,no
+52,mujer,2050,1,propia,malo,2190,coche,8300,72,no
+54,hombre,2260,3,propia,regular,3510,consumo,1800,72,no
+38,mujer,2380,5,propia,bueno,350,consumo,8400,18,no
+32,hombre,2560,3,alquiler,bueno,690,estudios,9300,18,no
+34,hombre,2380,0,alquiler,bueno,840,estudios,16900,18,no
+25,hombre,1830,0,alquiler,sin historial,1560,coche,4800,60,no
+65,hombre,2130,2,propia,bueno,800,reforma,1700,48,no
+38,hombre,2870,1,propia,regular,4670,coche,3800,24,no
+60,hombre,1570,4,alquiler,bueno,290,coche,3600,12,no
+35,hombre,1610,5,propia,bueno,300,consumo,11800,36,no
+46,hombre,2150,5,familiar,regular,1340,coche,1300,60,no
+42,hombre,2250,1,propia,regular,1620,estudios,5500,36,sí
+24,hombre,1520,6,alquiler,bueno,350,reforma,18500,18,sí
+68,hombre,2160,14,familiar,bueno,960,reforma,7400,48,no
+35,hombre,1970,6,alquiler,bueno,1230,reforma,13100,48,no
+27,hombre,930,5,alquiler,regular,1250,reforma,2500,48,sí
+49,hombre,1770,1,alquiler,sin historial,2400,estudios,2600,72,no
+40,hombre,1790,0,propia,bueno,900,consumo,18700,24,no
+45,mujer,1710,8,alquiler,bueno,11770,reforma,7800,48,no
+41,mujer,3130,15,familiar,sin historial,3590,consumo,7800,60,no
+19,mujer,1050,1,familiar,bueno,760,negocio,3500,18,no
+30,hombre,1390,0,propia,regular,2240,estudios,7800,18,sí
+29,hombre,860,7,propia,sin historial,2320,coche,3500,12,no
+54,hombre,1670,4,alquiler,bueno,8580,coche,15900,24,no
+40,mujer,1410,0,alquiler,malo,970,consumo,43200,12,sí
+47,mujer,1410,3,propia,bueno,5020,estudios,10000,60,no
+36,mujer,2530,2,propia,bueno,2100,reforma,4900,12,sí
+48,mujer,2350,4,propia,bueno,11970,consumo,1400,48,no
+38,hombre,2110,7,propia,bueno,9410,reforma,2500,48,no
+37,mujer,1510,4,propia,sin historial,2530,consumo,20100,72,sí
+42,mujer,2550,6,propia,bueno,1460,reforma,3800,24,no
+41,hombre,2000,5,propia,bueno,3670,consumo,5800,24,no
+78,mujer,1200,0,familiar,bueno,1610,coche,11200,18,sí
+29,hombre,1230,11,propia,sin historial,15010,coche,19200,36,sí
+23,mujer,1490,5,propia,regular,2200,negocio,6400,18,sí
+44,mujer,2180,0,propia,sin historial,1230,coche,5600,12,no
+31,hombre,4560,2,propia,regular,1150,consumo,7700,72,no
+19,mujer,1700,1,familiar,bueno,470,negocio,4900,48,no
+27,hombre,1440,1,familiar,bueno,3900,coche,5000,12,no
+78,mujer,1040,0,propia,bueno,750,coche,9600,48,sí
+29,mujer,2100,4,propia,sin historial,7460,consumo,8300,24,sí
+20,mujer,860,1,propia,bueno,420,estudios,29300,18,sí
+76,mujer,2190,8,propia,regular,2330,consumo,9800,36,no
+27,hombre,2680,4,propia,bueno,7940,coche,15500,60,no
+78,hombre,2290,2,propia,bueno,150,consumo,3700,12,sí
+35,hombre,1920,8,propia,bueno,22510,estudios,10300,24,no
+68,hombre,2510,7,alquiler,bueno,1200,negocio,4600,72,no
+37,hombre,2400,17,propia,bueno,2370,reforma,9500,24,no
+46,hombre,1440,1,propia,sin historial,3970,coche,11500,12,sí
+38,hombre,3860,1,propia,bueno,4780,consumo,7600,36,sí
+37,hombre,1680,1,propia,sin historial,2780,consumo,35100,48,no
+43,mujer,2260,3,propia,bueno,6610,reforma,18500,72,no
+47,hombre,1000,11,propia,bueno,3730,consumo,15800,48,no
+42,mujer,3070,19,propia,bueno,16530,coche,12000,12,no
+41,hombre,3430,5,propia,bueno,3740,coche,23100,60,no
+31,hombre,2140,10,alquiler,malo,21110,coche,2900,60,no
+39,hombre,2810,21,familiar,bueno,5890,reforma,17900,48,no
+65,hombre,2350,0,propia,regular,230,coche,3800,72,sí
+30,hombre,1750,12,propia,bueno,45860,reforma,5100,60,no
+44,hombre,2380,2,alquiler,bueno,1000,coche,10600,18,no
+58,hombre,1400,0,alquiler,sin historial,12020,negocio,16300,24,sí
+47,hombre,1570,3,propia,bueno,2060,consumo,3500,36,no
+54,hombre,3290,17,propia,bueno,7140,negocio,5300,36,no
+27,hombre,2820,3,propia,regular,870,coche,7800,48,no
+44,mujer,1340,4,alquiler,bueno,4230,negocio,6500,48,no
+36,hombre,1480,2,propia,bueno,1470,coche,12800,12,no
+37,mujer,1280,0,propia,sin historial,13290,negocio,60000,36,sí
+63,mujer,2470,14,propia,sin historial,3380,estudios,9600,12,no
+37,mujer,1230,5,propia,regular,6140,reforma,4500,36,no
+44,mujer,1870,0,propia,sin historial,150,coche,3200,24,no
+20,hombre,2570,2,alquiler,sin historial,1800,consumo,5900,18,no
+68,hombre,1880,2,alquiler,malo,3270,consumo,4000,72,no
+53,hombre,2790,0,propia,malo,2610,negocio,9900,18,sí
+39,mujer,1520,3,propia,bueno,6330,consumo,9800,12,no
+36,mujer,1750,11,alquiler,bueno,1290,consumo,5400,24,no
+48,hombre,1600,13,propia,regular,2120,coche,26600,60,no
+58,mujer,2560,7,propia,bueno,8250,negocio,4500,12,no
+68,hombre,1550,6,propia,bueno,130,reforma,6800,36,no
+52,hombre,2210,2,alquiler,bueno,4050,reforma,11100,24,no
+41,mujer,1610,1,alquiler,malo,1340,coche,13100,72,sí
+55,hombre,1490,10,familiar,malo,670,consumo,16800,12,sí
+51,mujer,1360,3,alquiler,bueno,2990,negocio,9700,12,sí
+41,mujer,3120,16,propia,sin historial,8720,coche,14500,36,sí
+51,hombre,2160,5,propia,bueno,6950,reforma,4800,18,no
+51,hombre,1470,8,propia,bueno,1700,reforma,13300,48,no
+39,hombre,2270,6,alquiler,regular,5720,negocio,13200,18,sí
+33,mujer,1630,4,alquiler,sin historial,5660,consumo,19600,36,no
+49,hombre,7060,0,propia,sin historial,1800,reforma,2500,12,no
+28,mujer,1840,1,familiar,regular,870,reforma,4100,48,no
+26,mujer,1440,1,propia,bueno,930,estudios,12500,36,no
+44,hombre,3260,0,propia,regular,5460,reforma,1300,12,no
+49,hombre,970,1,propia,sin historial,1900,estudios,10100,18,sí
+44,mujer,1800,5,familiar,regular,570,coche,14600,12,sí
+46,mujer,3600,5,familiar,sin historial,260,coche,5000,12,sí
+19,hombre,1840,1,propia,sin historial,5420,reforma,5500,48,sí
+48,hombre,1010,1,familiar,bueno,1040,consumo,3600,24,no
+63,hombre,1830,9,familiar,bueno,2970,reforma,5200,60,no
+52,mujer,2860,1,alquiler,bueno,8850,coche,5300,18,no
+52,hombre,2190,0,alquiler,sin historial,420,negocio,4700,60,sí
+43,mujer,1250,3,propia,sin historial,1890,consumo,4500,48,no
+44,hombre,1490,1,alquiler,regular,1630,reforma,6100,48,no
+38,mujer,1430,5,alquiler,bueno,3150,coche,6100,60,no
+45,hombre,2510,15,alquiler,bueno,8840,negocio,24800,48,no
+27,hombre,3230,3,propia,regular,410,reforma,5700,60,sí
+63,mujer,2770,15,alquiler,sin historial,3960,negocio,9200,60,no
+30,mujer,2010,3,familiar,regular,6890,coche,5000,36,no
+52,hombre,1150,0,propia,bueno,1600,coche,5000,60,no
+61,hombre,1460,14,familiar,bueno,1690,reforma,2400,60,no
+52,hombre,2420,4,propia,sin historial,3300,negocio,2600,60,no
+78,hombre,1400,12,propia,regular,3020,reforma,3300,48,no
+19,hombre,1770,1,propia,bueno,4020,coche,8300,12,no
+34,mujer,1940,5,alquiler,bueno,3920,reforma,14800,36,no
+60,hombre,1230,0,alquiler,malo,620,negocio,2300,12,sí
+25,mujer,1240,6,propia,bueno,6560,coche,5100,12,sí
+30,hombre,1900,3,alquiler,malo,8100,negocio,3000,24,sí
+47,hombre,2520,10,propia,regular,2500,negocio,6200,36,sí
+41,mujer,2580,6,propia,malo,330,reforma,14800,36,sí
+46,hombre,2530,6,familiar,malo,1740,consumo,5500,72,no
+42,mujer,1750,3,alquiler,malo,2520,consumo,7100,60,sí
+43,hombre,1560,6,alquiler,sin historial,510,reforma,18900,24,sí
+31,mujer,1260,8,alquiler,regular,1300,coche,9900,24,sí
+43,mujer,1430,4,familiar,regular,370,reforma,4500,48,no
+35,mujer,2150,11,propia,bueno,4140,coche,8100,18,no
+36,hombre,2200,2,propia,bueno,2440,estudios,4300,72,no
+52,hombre,940,4,propia,malo,280,consumo,9600,60,no
+25,hombre,1540,6,alquiler,bueno,3050,consumo,10200,48,no
+19,hombre,3030,1,alquiler,bueno,1870,reforma,3000,18,no
+51,hombre,1980,1,alquiler,bueno,3710,reforma,8200,48,no
+43,hombre,1130,1,propia,sin historial,1250,coche,6800,60,no
+61,hombre,4760,5,propia,regular,760,estudios,10400,12,no
+30,hombre,1920,2,alquiler,sin historial,790,coche,12600,18,sí
+39,hombre,2200,0,familiar,regular,1050,consumo,10000,36,no
+41,hombre,2320,5,propia,regular,2040,consumo,6000,24,sí
+32,hombre,1670,1,propia,bueno,2390,coche,13400,48,no
+29,mujer,1480,11,propia,regular,1590,negocio,4200,24,sí
+52,hombre,4280,1,propia,sin historial,1200,estudios,3100,72,no
+24,hombre,2910,6,propia,regular,1310,consumo,900,24,no
+27,hombre,2730,6,propia,malo,40510,reforma,7000,24,sí
+38,mujer,2030,0,alquiler,sin historial,790,coche,4300,12,sí
+54,hombre,1360,3,propia,regular,1020,estudios,9500,18,sí
+33,mujer,2880,10,propia,bueno,104050,coche,2000,18,no
+32,mujer,1210,1,propia,bueno,3310,estudios,4800,60,sí
+37,hombre,2200,4,familiar,regular,380,coche,10000,24,sí
+45,mujer,1100,10,propia,bueno,5490,negocio,3800,18,no
+35,mujer,770,1,propia,bueno,670,consumo,9600,24,sí
+56,hombre,2190,2,propia,bueno,5950,coche,5100,36,no
+57,hombre,1420,1,alquiler,bueno,1550,reforma,7200,60,no
+38,mujer,1080,14,familiar,regular,1180,negocio,10800,72,no
+73,mujer,2030,1,propia,sin historial,13780,coche,13600,12,sí
+41,hombre,4650,18,propia,bueno,3940,estudios,7800,60,no
+56,hombre,3290,3,propia,bueno,6420,negocio,4300,24,no
+45,hombre,1920,9,alquiler,regular,3370,reforma,5400,60,sí
+44,hombre,2080,8,familiar,bueno,1170,consumo,11100,12,no
+22,mujer,2380,4,propia,bueno,4160,estudios,3800,48,sí
+27,hombre,2980,3,propia,bueno,8530,estudios,6500,72,no
+36,mujer,1540,5,alquiler,bueno,2350,coche,5700,12,sí
+57,mujer,1700,2,alquiler,malo,17360,coche,6900,60,no
+45,mujer,1960,6,propia,bueno,5540,coche,3800,12,no
+36,mujer,2020,0,propia,bueno,2580,consumo,2200,72,sí
+49,mujer,1550,0,propia,regular,2700,consumo,10300,60,sí
+56,mujer,1580,1,alquiler,bueno,2360,consumo,13700,72,no
+40,mujer,2780,1,alquiler,bueno,450,coche,2300,72,sí
+43,hombre,3050,2,alquiler,bueno,1790,estudios,9300,24,no
+41,hombre,2500,10,alquiler,sin historial,2610,consumo,14800,24,no
+39,hombre,4110,21,propia,regular,1210,negocio,10800,48,sí
+30,mujer,1430,1,propia,regular,3000,coche,5600,18,sí
+29,mujer,3030,0,propia,malo,2050,consumo,4000,24,sí
+49,hombre,2360,1,familiar,regular,5060,coche,7700,12,no
+56,hombre,6740,7,alquiler,bueno,4430,coche,8600,72,no
+36,hombre,1430,10,propia,bueno,2440,consumo,7800,18,no
+36,mujer,1320,3,propia,bueno,390,reforma,6500,24,no
+20,hombre,2270,2,alquiler,malo,17130,reforma,3600,36,no
+19,hombre,2230,1,alquiler,regular,1690,estudios,9700,24,sí
+61,mujer,3580,7,alquiler,bueno,1810,consumo,10000,60,no
+31,mujer,1380,5,propia,regular,1320,coche,8400,72,no
+78,hombre,2680,0,familiar,regular,1110,negocio,7900,48,no
+33,hombre,3290,15,alquiler,malo,12740,reforma,21800,60,no
+22,mujer,2200,3,alquiler,regular,10540,coche,4900,12,sí
+41,mujer,1220,4,alquiler,bueno,3410,reforma,16900,72,no
+52,mujer,2810,1,familiar,bueno,1760,estudios,4600,12,no
+50,hombre,3030,0,familiar,bueno,4200,coche,15100,12,no
+53,hombre,2390,0,alquiler,bueno,2180,reforma,16300,12,no
+28,hombre,2140,4,propia,malo,1590,estudios,6100,18,no
+61,mujer,1780,0,propia,bueno,3000,estudios,21600,60,no
+62,hombre,2240,18,alquiler,bueno,1180,negocio,9900,24,no
+63,hombre,2510,4,alquiler,bueno,2700,consumo,4100,60,no
+43,mujer,1740,4,propia,bueno,2550,reforma,5700,24,no
+35,mujer,1430,11,propia,bueno,4120,reforma,15300,12,no
+34,mujer,1190,4,familiar,sin historial,950,reforma,13400,36,sí
+22,hombre,1450,1,familiar,regular,4690,estudios,3700,18,sí
+33,hombre,2200,6,familiar,bueno,670,coche,6700,24,no
+19,hombre,1880,0,propia,bueno,1010,reforma,8400,36,no
+21,hombre,2080,1,alquiler,bueno,1060,coche,5300,60,no
+43,hombre,2410,5,alquiler,bueno,550,reforma,33900,48,no
+37,hombre,1500,0,propia,regular,6760,consumo,8500,18,no
+43,mujer,2960,5,propia,regular,620,estudios,7000,60,no
+50,mujer,1740,12,familiar,sin historial,860,reforma,15900,48,sí
+45,mujer,1960,26,propia,malo,9010,estudios,5800,18,no
+44,hombre,2480,9,alquiler,regular,1010,negocio,14100,60,no
+39,hombre,970,1,alquiler,bueno,1590,reforma,2500,60,no
+31,hombre,1450,2,alquiler,bueno,590,reforma,5500,48,no
+25,hombre,2800,2,propia,bueno,5430,negocio,14500,24,no
+33,hombre,1030,2,alquiler,regular,5520,coche,20300,24,sí
+39,hombre,3040,6,propia,bueno,4850,estudios,4400,36,no
+41,mujer,3140,11,alquiler,bueno,3810,estudios,4100,18,no
+53,hombre,1720,3,propia,regular,2180,negocio,10600,24,sí
+38,mujer,1830,0,alquiler,regular,1070,consumo,4900,12,sí
+48,hombre,2950,2,alquiler,bueno,750,consumo,6200,18,no
+23,hombre,1680,4,propia,regular,9390,estudios,13000,60,sí
+44,hombre,2670,1,propia,sin historial,5000,coche,5100,12,no
+42,hombre,1540,3,alquiler,regular,870,estudios,2000,36,sí
+61,hombre,1810,10,propia,bueno,2100,consumo,3100,36,no
+37,mujer,1250,2,propia,sin historial,1390,consumo,7400,12,sí
+36,hombre,2250,4,propia,malo,520,consumo,2200,60,sí
+50,hombre,3040,4,familiar,bueno,2470,coche,6000,72,no
+26,hombre,1950,8,alquiler,sin historial,1210,negocio,3000,48,no
+43,hombre,1240,3,propia,bueno,640,consumo,21300,48,sí
+25,mujer,1190,5,familiar,bueno,340,negocio,30000,18,no
+70,hombre,2250,2,propia,sin historial,310,negocio,3700,60,no
+34,mujer,3360,3,propia,bueno,1280,estudios,8700,60,no
+25,hombre,2360,7,propia,regular,1800,estudios,3900,36,no
+33,hombre,1730,4,propia,regular,700,coche,6000,48,sí
+43,mujer,2670,22,propia,sin historial,4360,coche,23700,72,no
+47,mujer,1560,3,alquiler,bueno,1850,consumo,5400,48,no
+60,hombre,1650,0,propia,regular,3990,consumo,6100,18,no
+32,hombre,1340,1,alquiler,sin historial,1600,consumo,4000,24,sí
+51,hombre,3250,0,propia,bueno,780,reforma,15400,18,no
+21,hombre,790,3,propia,sin historial,2290,coche,900,24,no
+27,hombre,2680,5,propia,bueno,440,coche,5500,72,no
+24,mujer,1390,1,alquiler,bueno,3820,consumo,7100,18,sí
+30,hombre,1780,7,alquiler,regular,650,negocio,4800,72,no
+50,mujer,3330,10,propia,malo,6010,consumo,12900,18,sí
+32,hombre,1560,5,propia,bueno,1330,reforma,16000,36,no
+34,mujer,1330,3,propia,bueno,7150,estudios,2900,36,no
+44,mujer,1600,2,alquiler,bueno,520,consumo,28600,12,no
+47,hombre,2250,1,propia,sin historial,890,coche,2900,18,no
+35,hombre,1690,4,alquiler,regular,3160,consumo,16900,24,no
+27,hombre,1160,5,propia,bueno,8140,estudios,8100,12,no
+66,mujer,1260,4,propia,malo,14760,coche,5300,60,sí
+35,hombre,3180,4,alquiler,bueno,2100,coche,5600,36,no
+36,hombre,2350,18,propia,sin historial,18130,consumo,7200,60,no
+37,hombre,2610,16,propia,bueno,1410,negocio,8400,72,no
+48,mujer,1550,3,familiar,bueno,7470,negocio,4000,24,no
+23,hombre,1520,2,propia,regular,650,consumo,6300,60,no
+75,hombre,4610,46,propia,regular,3310,reforma,4400,12,no
+35,mujer,1540,1,propia,bueno,120,consumo,3300,36,no
+49,hombre,1760,7,propia,bueno,520,consumo,4300,48,no
+25,mujer,2630,7,alquiler,bueno,3500,coche,3500,36,no
+42,hombre,1440,0,propia,regular,410,negocio,5600,60,sí
+70,hombre,1890,17,familiar,sin historial,3340,reforma,9700,72,no
+67,mujer,1730,4,alquiler,sin historial,5930,reforma,7900,24,sí
+48,mujer,1770,6,familiar,sin historial,1090,reforma,26500,18,sí
+29,mujer,1830,1,alquiler,bueno,620,consumo,1700,48,no
+59,hombre,4630,19,familiar,bueno,1130,coche,9900,72,no
+21,hombre,2230,3,alquiler,sin historial,630,reforma,7400,72,no
+29,hombre,900,6,propia,bueno,1770,negocio,12500,60,no
+39,hombre,2200,2,propia,bueno,2260,coche,11700,18,no
+22,hombre,2020,4,alquiler,sin historial,1380,consumo,6600,18,no
+33,hombre,2090,7,propia,malo,14900,consumo,8200,48,sí
+51,hombre,2570,22,alquiler,bueno,840,coche,4500,24,no
+31,hombre,1900,1,propia,bueno,10610,coche,10900,48,no
+52,hombre,1950,4,alquiler,bueno,570,consumo,2200,72,no
+78,hombre,2440,2,propia,bueno,2180,coche,12100,36,no
+45,mujer,1370,2,familiar,regular,8260,coche,7200,24,no
+52,mujer,1510,17,propia,bueno,7770,consumo,5300,72,no
+59,hombre,6020,1,propia,bueno,1210,consumo,6300,36,no
+34,mujer,1470,10,alquiler,malo,3890,negocio,6600,48,sí
+52,mujer,2140,20,alquiler,regular,3310,estudios,17000,12,no
+34,hombre,1080,0,alquiler,regular,1050,consumo,60000,36,sí
+44,hombre,2030,2,familiar,bueno,4180,negocio,16200,24,no
+54,hombre,1400,3,propia,sin historial,18680,negocio,5100,12,no
+30,hombre,1630,1,alquiler,regular,3520,consumo,11000,18,no
+19,mujer,2430,0,propia,bueno,3940,negocio,11400,48,no
+29,mujer,2000,2,alquiler,regular,4480,estudios,4000,18,no
+57,hombre,2380,1,propia,regular,350,reforma,3200,12,no
+27,mujer,990,7,propia,bueno,3470,estudios,7000,12,sí
+56,hombre,3970,7,alquiler,bueno,590,estudios,12400,12,no
+29,mujer,1190,7,alquiler,bueno,980,reforma,2600,36,sí
+37,mujer,3270,16,propia,bueno,26750,reforma,4600,36,no
+40,hombre,2820,1,familiar,bueno,1470,consumo,10600,48,no
+27,hombre,2460,4,alquiler,regular,820,reforma,7500,48,no
+37,mujer,1270,4,propia,bueno,7970,coche,18400,36,no
+22,mujer,1820,4,alquiler,regular,640,coche,2900,72,sí
+35,hombre,1610,1,propia,bueno,1170,coche,33800,18,sí
+39,hombre,2100,8,propia,regular,8950,consumo,2700,48,no
+19,hombre,1750,1,alquiler,bueno,2100,reforma,2000,12,no
+29,hombre,900,1,propia,regular,310,coche,7100,60,sí
+44,mujer,2640,6,propia,regular,3840,consumo,3500,24,sí
+26,mujer,1720,6,alquiler,bueno,1240,coche,7100,24,no
+46,mujer,1780,19,propia,bueno,12680,coche,7000,12,no
+48,mujer,1340,1,alquiler,regular,970,consumo,6500,36,no
+44,mujer,1940,3,alquiler,bueno,7050,estudios,4200,24,no
+51,hombre,1660,14,propia,regular,16830,consumo,9700,72,no
+22,hombre,890,4,alquiler,malo,720,consumo,6000,18,sí
+55,hombre,2420,9,propia,regular,1580,consumo,15000,24,sí
+28,hombre,2340,1,alquiler,bueno,3190,coche,6500,72,no
+41,mujer,1520,0,propia,bueno,710,consumo,3900,60,no
+70,mujer,1140,4,familiar,malo,2760,negocio,2400,60,sí
+35,mujer,1730,2,propia,bueno,1530,coche,6600,36,no
+40,hombre,1240,7,alquiler,sin historial,1490,consumo,3200,72,no
+28,hombre,1510,10,propia,sin historial,2120,reforma,3000,18,no
+69,hombre,1760,15,propia,regular,2180,consumo,10300,60,no
+29,hombre,2860,11,propia,bueno,2430,estudios,2300,48,no
+49,hombre,1810,7,alquiler,bueno,970,estudios,18400,24,no
+59,hombre,1630,1,familiar,bueno,1030,coche,8100,18,sí
+51,hombre,4040,2,propia,regular,1730,consumo,7100,36,no
+45,mujer,1980,5,propia,bueno,1890,estudios,3700,12,no
+41,hombre,2540,17,propia,regular,1180,coche,12100,60,sí
+25,hombre,1650,0,propia,regular,2950,coche,7300,18,sí
+68,mujer,1500,9,familiar,malo,230,consumo,4700,24,no
+43,hombre,870,2,familiar,regular,830,coche,8300,18,sí
+40,mujer,2380,1,familiar,bueno,1430,estudios,2500,36,no
+27,mujer,1960,1,propia,bueno,720,negocio,2500,24,no
+41,hombre,1840,3,propia,sin historial,14120,coche,3500,18,no
+39,mujer,1880,15,alquiler,malo,2040,estudios,9200,72,sí
+69,mujer,2320,7,propia,bueno,2470,coche,7300,60,no
+40,mujer,1150,11,alquiler,bueno,1120,consumo,14500,24,sí
+40,mujer,1440,6,propia,regular,1960,consumo,4000,12,no
+27,mujer,1150,4,propia,sin historial,460,coche,10700,60,no
+31,mujer,3490,13,familiar,regular,1630,estudios,6800,48,no
+47,hombre,2890,11,propia,sin historial,650,estudios,4000,36,no
+20,mujer,750,2,familiar,bueno,1430,consumo,9400,48,no
+55,mujer,920,0,propia,bueno,90,reforma,7000,12,sí
+55,mujer,1550,0,propia,bueno,520,estudios,4900,36,no
+29,mujer,1500,6,propia,bueno,11580,consumo,7500,18,sí
+45,hombre,1460,14,propia,malo,5410,coche,6700,48,no
+60,mujer,3600,8,alquiler,bueno,9730,estudios,6600,72,no
+38,mujer,1840,0,propia,bueno,10560,coche,5600,36,no
+36,hombre,2450,8,alquiler,regular,4480,estudios,3100,48,no
+37,hombre,1680,10,familiar,regular,1160,reforma,7700,48,no
+43,hombre,3050,25,propia,sin historial,580,consumo,4400,72,no
+32,hombre,1640,0,propia,malo,7910,reforma,3800,12,no
+35,hombre,1730,1,propia,sin historial,2160,coche,6300,24,sí
+44,hombre,2660,12,alquiler,bueno,39850,consumo,11800,18,no
+34,hombre,1180,7,alquiler,bueno,1290,consumo,8300,60,no
+26,mujer,3070,3,propia,regular,21320,negocio,5200,36,sí
+20,mujer,1800,2,alquiler,sin historial,1660,negocio,5100,60,sí
+40,mujer,2770,5,propia,sin historial,9930,coche,11100,36,sí
+59,mujer,1420,15,propia,regular,15310,negocio,1500,72,no
+45,mujer,1410,12,propia,sin historial,590,coche,12300,60,no
+26,mujer,1140,4,familiar,bueno,1120,coche,2200,12,no
+31,mujer,1890,4,propia,regular,580,consumo,2900,72,no
+36,hombre,2020,3,propia,bueno,460,negocio,5200,72,sí
+70,mujer,1480,5,propia,bueno,4450,coche,30000,12,sí
+72,hombre,1490,9,alquiler,bueno,1580,coche,21800,24,no
+69,hombre,1350,8,propia,malo,2130,consumo,11600,72,no
+42,hombre,2150,13,propia,bueno,3900,coche,9200,60,no
+78,mujer,1500,6,propia,sin historial,220,coche,2200,36,no
+31,mujer,1390,6,alquiler,bueno,9360,coche,8100,36,no
+35,hombre,3510,4,propia,bueno,1310,coche,5100,12,no
+53,mujer,1870,13,familiar,malo,3790,reforma,4300,36,no
+44,hombre,3650,26,propia,bueno,4210,consumo,8100,48,no
+45,mujer,1400,3,propia,sin historial,10350,reforma,5400,24,sí
+19,mujer,1820,1,familiar,bueno,1760,estudios,12900,24,no
+28,mujer,1620,1,alquiler,sin historial,160,negocio,2100,60,sí
+39,mujer,970,5,propia,bueno,2140,estudios,7700,36,no
+31,hombre,3470,9,alquiler,malo,2540,negocio,4100,18,sí
+24,hombre,1850,2,alquiler,regular,580,negocio,5600,24,sí
+32,mujer,2260,4,propia,sin historial,2390,estudios,8900,36,no
+44,mujer,1670,20,alquiler,bueno,1300,negocio,3500,18,no
+51,hombre,1790,0,alquiler,sin historial,400,consumo,8200,36,sí
+19,hombre,1390,1,propia,sin historial,4470,negocio,6400,72,sí
+40,hombre,3520,22,alquiler,bueno,1020,consumo,4800,60,no
+38,hombre,2290,7,propia,bueno,1230,coche,5400,18,no
+43,hombre,2320,6,propia,regular,1150,negocio,6600,36,sí
+27,hombre,3250,3,familiar,malo,8800,negocio,4500,36,no
+27,mujer,2730,9,alquiler,bueno,1900,coche,7400,48,no
+59,hombre,2700,7,alquiler,malo,2200,consumo,6100,60,no
+19,hombre,1130,1,alquiler,bueno,1180,reforma,4900,36,no
+30,hombre,1550,4,alquiler,bueno,3480,coche,20600,24,no
+35,hombre,1450,7,propia,regular,10090,consumo,9600,48,no
+36,mujer,2160,0,familiar,sin historial,4350,coche,5700,12,sí
+31,hombre,2070,2,alquiler,bueno,4560,reforma,8100,48,no
+47,mujer,1070,5,alquiler,regular,4140,reforma,3800,72,sí
+45,mujer,1630,5,propia,bueno,380,consumo,5500,48,no
+38,hombre,1170,4,propia,regular,700,reforma,6000,36,no
+32,mujer,1890,13,propia,bueno,1560,negocio,3300,60,no
+37,mujer,1030,7,propia,regular,840,consumo,9400,36,sí
+41,hombre,2460,6,propia,sin historial,560,estudios,5300,36,no
+31,hombre,2480,13,alquiler,sin historial,210,consumo,5800,60,no
+48,mujer,3640,12,familiar,bueno,400,consumo,5100,18,no
+55,mujer,2590,15,propia,regular,1470,reforma,50200,60,no
+63,hombre,1860,11,propia,sin historial,1840,consumo,4800,48,sí
+61,hombre,2770,8,alquiler,regular,770,estudios,1900,36,sí
+36,hombre,1320,9,propia,bueno,2200,coche,2600,12,no
+42,mujer,1200,3,familiar,bueno,1190,coche,12000,60,no
+38,hombre,2180,1,propia,bueno,7400,estudios,17500,18,no
+38,hombre,1010,8,propia,sin historial,1650,coche,4700,72,no
+37,mujer,1630,1,propia,malo,4610,estudios,16800,60,no
+40,mujer,1240,6,familiar,bueno,2550,reforma,11900,24,no
+58,mujer,1700,0,propia,regular,370,estudios,6500,36,sí
+44,hombre,1390,6,alquiler,bueno,1790,coche,6200,12,no
+26,hombre,2260,1,propia,bueno,450,consumo,8200,36,sí
+54,mujer,1710,3,propia,bueno,1760,reforma,13000,12,no
+43,mujer,2830,2,familiar,malo,820,coche,9500,72,sí
+47,hombre,1990,4,propia,regular,3160,reforma,4700,48,sí
+44,mujer,1290,3,propia,bueno,400,reforma,6500,18,sí
+45,hombre,1750,1,alquiler,bueno,2030,estudios,26600,60,no
+45,hombre,1160,1,familiar,bueno,3970,estudios,8600,12,no
+21,hombre,2220,0,propia,bueno,5940,coche,12900,36,no
+47,hombre,2470,4,propia,bueno,800,consumo,10400,12,no
+31,hombre,4880,1,familiar,bueno,2040,reforma,8800,12,no
+34,mujer,1330,2,alquiler,regular,2490,coche,7900,18,no
+40,hombre,1760,2,alquiler,malo,12790,consumo,13100,24,no
+66,hombre,1590,3,alquiler,malo,340,negocio,11700,60,sí
+28,hombre,2170,5,alquiler,regular,670,negocio,8700,72,no
+39,hombre,2240,2,propia,bueno,57840,reforma,4700,60,no
+37,hombre,1930,3,propia,regular,1440,reforma,9400,60,sí
+54,hombre,3490,28,alquiler,sin historial,210,estudios,7000,36,no
+36,hombre,1750,11,alquiler,bueno,990,coche,6000,24,sí
+43,mujer,2710,15,familiar,bueno,70,coche,41800,18,sí
+28,mujer,2070,3,alquiler,sin historial,2670,consumo,2700,72,no
+57,hombre,1940,2,propia,malo,5280,negocio,13700,36,sí
+24,mujer,1540,4,propia,regular,670,reforma,4200,36,sí
+46,mujer,4180,3,alquiler,bueno,1140,coche,8000,12,sí
+43,mujer,1460,12,propia,bueno,6050,negocio,38900,36,no
+45,mujer,2120,13,alquiler,regular,240,coche,3900,48,no
+24,mujer,1360,6,alquiler,bueno,410,coche,4600,36,no
+36,mujer,3310,4,propia,regular,1520,coche,7200,48,no
+53,mujer,2360,3,alquiler,malo,810,negocio,4200,60,sí
+69,hombre,1580,5,alquiler,bueno,1400,negocio,13000,12,no
+38,mujer,2010,1,familiar,bueno,440,coche,5200,72,no
+51,mujer,2110,14,propia,bueno,2580,coche,11200,60,no
+42,mujer,1390,2,alquiler,sin historial,1670,estudios,3100,24,no
+39,hombre,2580,2,propia,bueno,3860,estudios,2300,60,sí
+35,hombre,2580,17,alquiler,sin historial,2540,negocio,6300,12,no
+40,hombre,2420,16,propia,sin historial,2560,coche,2600,24,no
+50,hombre,2050,8,familiar,bueno,350,negocio,19700,12,no
+51,hombre,2260,1,familiar,sin historial,3610,consumo,2700,48,sí
+25,hombre,2210,6,alquiler,regular,1340,estudios,3700,60,sí
+33,hombre,2080,6,alquiler,sin historial,1640,coche,9600,48,no
+27,hombre,1510,1,propia,regular,7030,negocio,5000,48,no
+41,hombre,3640,1,alquiler,bueno,840,reforma,2700,18,no
+35,mujer,1120,1,propia,sin historial,10110,coche,27600,72,sí
+45,hombre,2350,5,alquiler,sin historial,11310,reforma,3800,18,no
+46,hombre,1700,1,propia,regular,4930,consumo,6500,36,no
+19,hombre,3730,1,alquiler,bueno,620,reforma,6400,48,no
+19,hombre,1370,1,propia,bueno,140,consumo,11600,60,no
+40,hombre,1530,4,alquiler,sin historial,7290,estudios,9900,72,no
+58,mujer,1280,7,alquiler,malo,2280,estudios,4300,48,sí
+33,mujer,1870,1,propia,sin historial,820,coche,5900,48,no
+33,hombre,1460,15,propia,bueno,8170,estudios,6300,24,no
+55,mujer,1410,2,alquiler,regular,710,coche,11900,36,sí
+52,hombre,1010,8,alquiler,bueno,1200,reforma,3400,48,no
+28,hombre,2080,0,propia,bueno,3750,coche,27200,48,no
+50,hombre,1660,4,propia,regular,530,reforma,4500,48,no
+30,hombre,1120,2,propia,bueno,1750,estudios,7300,36,no
+33,mujer,2690,10,alquiler,sin historial,7380,coche,3400,18,no
+28,mujer,1210,10,alquiler,bueno,2570,coche,3200,12,no
+25,mujer,2370,7,propia,sin historial,8930,consumo,4200,24,no
+41,hombre,1960,23,alquiler,malo,7790,coche,3900,24,sí
+24,mujer,3030,1,alquiler,bueno,2020,reforma,5600,48,sí
+42,hombre,2660,6,alquiler,bueno,120,reforma,3900,72,no
+41,hombre,1360,3,propia,bueno,530,reforma,11500,48,sí
+38,hombre,1450,5,propia,regular,4990,negocio,4400,60,no
+34,mujer,2080,1,propia,bueno,310,coche,4100,48,no
+32,mujer,1680,9,propia,sin historial,1350,reforma,5700,72,sí
+27,hombre,1980,9,propia,regular,3000,negocio,14000,72,no
+63,hombre,3150,3,propia,bueno,11650,reforma,8400,18,no
+37,mujer,1250,1,propia,regular,1000,consumo,6900,48,sí
+37,mujer,1800,5,alquiler,bueno,920,consumo,2900,36,no
+29,hombre,2840,5,propia,sin historial,1880,coche,3500,72,no
+61,mujer,2360,6,alquiler,regular,3040,reforma,3200,48,no
+32,mujer,1650,5,propia,regular,1660,coche,17100,12,sí
+43,mujer,1490,1,alquiler,bueno,7040,coche,10400,18,no
+46,hombre,1090,5,propia,sin historial,770,reforma,4200,12,no
+41,mujer,1180,4,alquiler,regular,2310,estudios,5100,18,no
+24,hombre,2280,6,alquiler,bueno,3410,reforma,4300,12,no
+49,mujer,1550,0,propia,bueno,1240,coche,4100,60,no
+32,hombre,1980,1,alquiler,bueno,5470,coche,9900,36,no
+52,hombre,2910,4,propia,sin historial,2390,consumo,6100,48,no
+32,hombre,1320,5,alquiler,sin historial,5150,consumo,28400,72,sí
+39,hombre,1830,4,propia,sin historial,2520,coche,16500,48,no
+47,hombre,2200,7,propia,malo,3140,negocio,17200,36,sí
+59,hombre,1500,2,propia,bueno,940,reforma,11300,18,no
+49,hombre,3340,3,familiar,bueno,940,negocio,5600,60,sí
+47,hombre,2750,3,propia,malo,8680,estudios,10800,36,no
+50,mujer,1980,7,alquiler,bueno,4280,consumo,5800,60,no
+30,mujer,3500,12,propia,bueno,590,coche,21200,12,no
+52,mujer,1080,7,propia,bueno,2480,reforma,9500,18,sí
+36,hombre,1900,0,propia,bueno,120,consumo,8700,12,no
+37,hombre,2250,3,familiar,bueno,1000,coche,8000,48,no
+41,mujer,1260,5,alquiler,malo,6330,coche,22700,36,no
+35,hombre,2150,1,propia,regular,1720,negocio,2900,24,no
+28,hombre,1270,1,alquiler,bueno,2300,consumo,24200,24,no
+40,mujer,2240,5,propia,bueno,50,negocio,6500,48,no
+37,mujer,2530,4,propia,regular,1250,consumo,2900,72,no
+36,hombre,2350,11,alquiler,sin historial,3000,negocio,4500,72,no
+39,mujer,1010,9,propia,regular,3490,coche,2500,36,sí
+19,hombre,1340,1,propia,bueno,6340,estudios,11200,48,no
+36,mujer,2050,1,alquiler,regular,1550,consumo,3700,12,sí
+62,hombre,2140,10,propia,regular,1640,consumo,8200,72,no
+60,hombre,700,1,familiar,bueno,400,coche,15300,12,no
+40,mujer,2640,1,alquiler,bueno,1560,coche,4700,24,no
+40,hombre,2050,2,alquiler,regular,440,consumo,6200,60,no
+19,mujer,1220,1,alquiler,bueno,220,coche,3100,72,no
+33,hombre,2950,8,familiar,bueno,540,coche,5700,18,no
+50,mujer,1290,1,propia,bueno,12220,consumo,39100,48,sí
+35,mujer,1480,10,alquiler,bueno,1440,estudios,12200,18,no
+56,hombre,2220,2,alquiler,regular,2600,reforma,6200,12,no
+54,mujer,3440,10,familiar,sin historial,1080,coche,4900,24,no
+33,hombre,3610,4,propia,bueno,230,coche,7100,48,no
+41,hombre,2310,6,alquiler,malo,6140,consumo,8000,18,no
+63,hombre,2270,0,alquiler,sin historial,150,reforma,5600,72,no
+24,mujer,2340,6,propia,bueno,1030,coche,10300,48,no
+35,mujer,1080,3,familiar,bueno,1870,reforma,3900,36,no
+23,mujer,2110,1,propia,regular,2630,coche,3900,36,sí
+29,mujer,1280,2,propia,bueno,840,coche,9300,36,no
+70,mujer,1910,3,alquiler,regular,220,coche,3400,12,no
+35,hombre,1790,2,propia,bueno,760,estudios,11800,48,no
+19,mujer,2000,1,propia,bueno,810,coche,7300,60,no
+28,hombre,2210,10,propia,malo,790,reforma,2200,24,no
+22,hombre,680,4,propia,regular,6400,reforma,7900,24,sí
+42,hombre,2060,1,alquiler,bueno,470,reforma,2500,72,no
+46,hombre,2490,3,familiar,bueno,2870,coche,11500,48,no
+53,hombre,2300,2,alquiler,bueno,2420,coche,6200,24,no
+49,hombre,1850,1,propia,sin historial,6330,coche,24400,12,no
+24,hombre,3570,1,alquiler,malo,1700,reforma,14700,60,sí
+45,hombre,2210,3,alquiler,regular,5160,negocio,3700,48,sí
+38,mujer,2040,5,alquiler,bueno,1630,coche,2000,48,no
+55,mujer,2700,12,propia,bueno,3370,consumo,4500,18,no
+51,hombre,2180,0,propia,bueno,330,negocio,3300,18,sí
+73,hombre,1370,1,familiar,sin historial,80,coche,24000,36,sí
+29,hombre,800,2,alquiler,regular,3140,coche,7300,60,no
+27,hombre,1780,9,propia,bueno,3350,coche,13400,24,no
+34,mujer,2270,4,alquiler,bueno,3540,coche,6100,36,no
+38,hombre,1710,2,propia,bueno,1060,estudios,6500,72,no
+31,mujer,2280,3,propia,malo,11940,coche,7200,18,sí
+29,mujer,1840,5,alquiler,sin historial,1150,consumo,15100,18,sí
+44,hombre,3140,2,alquiler,bueno,3310,reforma,9000,18,sí
+34,mujer,1680,10,propia,bueno,4080,negocio,3700,72,no
+31,hombre,2470,9,familiar,sin historial,15720,negocio,21000,36,sí
+24,mujer,2070,4,alquiler,bueno,1370,estudios,6100,72,sí
+19,mujer,2910,1,propia,bueno,910,consumo,5500,72,sí
+61,mujer,850,0,alquiler,sin historial,330,consumo,1200,24,no
+60,mujer,1860,22,alquiler,sin historial,12870,reforma,11100,12,sí
+51,mujer,2830,26,alquiler,regular,3310,coche,7800,24,sí
+47,mujer,2960,1,familiar,bueno,3440,reforma,7800,36,no
+33,hombre,2130,2,alquiler,bueno,84120,coche,5600,24,no
+48,mujer,1530,3,propia,bueno,2950,estudios,5000,12,no
+27,mujer,2200,1,propia,regular,420,reforma,5800,72,no
+41,hombre,2780,6,alquiler,regular,1580,reforma,9900,24,no
+30,mujer,1450,1,familiar,regular,620,negocio,11100,48,sí
+48,hombre,2290,6,propia,bueno,1240,coche,6300,72,no
+65,hombre,3090,5,propia,bueno,1230,estudios,13600,36,sí
+28,hombre,3990,4,alquiler,bueno,990,reforma,7000,48,no
+33,hombre,2540,1,propia,bueno,380,consumo,5300,12,no
+41,mujer,1730,3,propia,bueno,13510,estudios,8300,48,no
+20,hombre,1910,2,familiar,sin historial,2860,coche,3000,60,no
+22,hombre,2440,4,alquiler,bueno,1520,negocio,8500,72,sí
+64,hombre,1840,1,familiar,bueno,4960,coche,2700,12,no
+44,hombre,2040,0,alquiler,sin historial,3520,negocio,3800,18,no
+32,mujer,1160,3,propia,bueno,2780,estudios,2000,12,no
+39,mujer,2700,1,familiar,regular,4550,reforma,6500,72,sí
+34,hombre,1470,11,propia,bueno,2350,negocio,20900,18,no
+41,hombre,1880,12,propia,regular,4470,consumo,6800,36,no
+34,hombre,2150,8,familiar,bueno,4930,consumo,11100,36,no
+38,mujer,3550,3,alquiler,regular,2430,estudios,33800,48,no
+50,hombre,1640,1,familiar,regular,1530,negocio,9500,72,no
+48,hombre,1480,0,propia,sin historial,12540,reforma,4500,24,no
+63,hombre,1700,7,familiar,malo,1130,consumo,4900,60,no
+45,mujer,3200,6,alquiler,sin historial,3200,consumo,7300,24,sí
+40,hombre,700,2,alquiler,bueno,3280,coche,4900,18,no
+66,hombre,1430,6,familiar,regular,960,coche,5100,12,sí
+37,mujer,4720,5,propia,bueno,760,coche,13900,24,no
+19,mujer,2070,1,alquiler,bueno,1310,coche,14300,36,sí
+52,hombre,1290,2,alquiler,bueno,1110,reforma,2500,60,no
+43,mujer,1760,7,alquiler,sin historial,350,coche,4300,60,sí
+40,mujer,1770,4,familiar,sin historial,910,estudios,5400,36,no
+52,hombre,2860,11,alquiler,sin historial,2750,coche,10800,24,no
+34,mujer,3350,3,propia,sin historial,9130,coche,15400,18,no
+19,hombre,2230,1,propia,bueno,3890,negocio,42500,72,no
+52,mujer,1550,10,familiar,bueno,90,reforma,5400,24,no
+32,hombre,2810,11,familiar,bueno,4310,reforma,5600,60,no
+28,mujer,1390,6,familiar,regular,1020,consumo,10700,48,no
+19,hombre,1310,1,propia,sin historial,3440,consumo,4700,72,no
+51,hombre,1020,2,propia,bueno,1960,estudios,6700,72,no
+19,mujer,920,1,alquiler,regular,1590,coche,5600,48,sí
+59,hombre,1400,2,alquiler,malo,1770,coche,1300,48,no
+35,mujer,1150,5,propia,bueno,1950,consumo,7900,12,sí
+52,mujer,2130,13,alquiler,sin historial,10030,negocio,6500,12,no
+46,mujer,1300,12,propia,regular,1950,negocio,16800,36,sí
+70,hombre,770,9,propia,regular,7350,negocio,7400,48,no
+45,mujer,1320,10,propia,bueno,6170,coche,3200,60,no
+58,hombre,1760,8,propia,bueno,4450,reforma,6200,18,no
+33,hombre,1710,9,propia,sin historial,230,consumo,1900,36,no
+22,mujer,3000,4,familiar,bueno,7630,consumo,3300,72,sí
+54,mujer,1490,9,alquiler,malo,1150,coche,11100,12,sí
+22,hombre,2740,4,familiar,bueno,4720,estudios,6200,24,no
+51,hombre,2170,13,propia,bueno,620,coche,13400,72,no
+27,mujer,1700,4,propia,bueno,480,consumo,2000,18,no
+44,mujer,1390,9,propia,regular,21410,coche,6300,24,sí
+71,hombre,1950,4,alquiler,bueno,630,negocio,5400,36,no
+49,mujer,1240,1,propia,regular,7910,coche,13600,48,no
+37,hombre,2450,19,alquiler,bueno,2300,estudios,11400,18,no
+46,hombre,1800,3,alquiler,bueno,1210,negocio,11100,60,no
+33,mujer,1190,2,familiar,bueno,1890,reforma,20000,18,no
+78,mujer,2400,1,propia,bueno,420,consumo,5800,24,no
+31,hombre,2320,4,alquiler,malo,1970,consumo,17500,48,sí
+38,hombre,1670,3,propia,bueno,540,consumo,3700,12,no
+48,hombre,2320,14,propia,bueno,1240,reforma,3600,60,no
+45,mujer,1760,8,alquiler,bueno,6070,negocio,12000,48,no
+47,hombre,1390,1,alquiler,bueno,2710,estudios,2800,60,no
+33,hombre,2020,3,alquiler,bueno,340,estudios,10600,18,no
+37,mujer,1400,5,propia,regular,5550,reforma,7800,24,no
+54,hombre,1680,16,familiar,bueno,1980,estudios,14700,72,no
+53,hombre,1030,0,familiar,bueno,1040,coche,7100,12,sí
+45,hombre,1720,3,propia,bueno,4900,reforma,7600,36,no
+61,mujer,2050,1,familiar,sin historial,1630,coche,10200,36,no
+54,hombre,1570,5,propia,bueno,490,coche,4800,36,no
+52,hombre,5040,4,alquiler,bueno,18350,coche,4600,36,no
+22,hombre,2750,4,familiar,bueno,1960,coche,10000,60,no
+45,mujer,2770,4,alquiler,regular,1810,consumo,7200,18,no
+42,mujer,2320,5,alquiler,regular,1230,estudios,5600,72,sí
+63,hombre,3950,5,propia,regular,8230,coche,6900,72,no
+19,hombre,1430,1,alquiler,bueno,1060,consumo,20700,18,sí
+38,mujer,660,2,alquiler,bueno,310,consumo,5500,72,no
+41,hombre,1650,2,propia,regular,880,consumo,5400,18,no
+27,hombre,2550,9,propia,bueno,9820,consumo,2400,12,no
+29,hombre,2040,1,alquiler,bueno,5420,consumo,7100,24,no
+63,hombre,2130,1,alquiler,bueno,1470,estudios,11200,60,no
+46,hombre,3140,0,alquiler,regular,10380,consumo,12600,60,no
+71,hombre,2290,4,familiar,bueno,4900,consumo,7900,48,no
+37,hombre,2750,8,alquiler,bueno,1450,reforma,13600,60,no
+24,hombre,1460,6,propia,sin historial,1640,consumo,11800,18,sí
+36,mujer,1190,5,propia,bueno,2970,consumo,15100,72,no
+34,hombre,3620,5,alquiler,bueno,740,consumo,13900,48,no
+50,hombre,2060,4,alquiler,bueno,2010,consumo,20300,12,no
+49,mujer,1380,4,alquiler,bueno,2890,reforma,6600,12,no
+47,hombre,1650,7,alquiler,regular,260,reforma,3100,18,no
+78,mujer,1890,28,alquiler,regular,1590,negocio,11300,12,no
+59,hombre,1760,14,alquiler,bueno,1390,negocio,12200,18,sí
+29,mujer,1220,10,alquiler,malo,6860,consumo,20300,72,sí
+55,hombre,1380,14,propia,bueno,220,consumo,16900,18,sí
+40,hombre,1790,1,alquiler,regular,1260,negocio,26000,48,no
+37,hombre,1740,10,alquiler,sin historial,1120,consumo,11000,72,sí
+62,hombre,3220,15,propia,bueno,6320,coche,8500,18,no
+29,hombre,2120,0,alquiler,bueno,1900,consumo,3000,48,sí
+54,mujer,1850,2,alquiler,sin historial,17250,coche,9000,36,sí
+51,mujer,1410,8,alquiler,bueno,4420,estudios,5100,18,no
+29,hombre,1860,2,alquiler,bueno,1220,coche,8400,72,sí
+22,mujer,1920,2,propia,bueno,2660,estudios,7600,48,no
+39,mujer,2340,9,propia,bueno,1310,reforma,10000,36,no
+19,mujer,1600,1,propia,sin historial,5600,coche,6900,60,sí
+57,mujer,2490,1,propia,malo,400,negocio,13500,72,sí
+45,mujer,1710,3,alquiler,bueno,740,negocio,1200,60,no
+63,hombre,2640,3,alquiler,malo,3450,coche,8300,72,no
+44,mujer,1380,1,alquiler,bueno,8700,negocio,16000,24,sí
+64,mujer,860,2,propia,sin historial,140,coche,24700,24,sí
+32,hombre,2100,0,propia,bueno,10400,coche,11800,18,no
+47,hombre,2550,2,propia,bueno,1690,coche,21900,48,no
+35,hombre,2450,4,alquiler,sin historial,210,estudios,8200,60,no
+38,mujer,1960,2,propia,regular,50,consumo,7300,48,no
+41,hombre,1860,9,alquiler,bueno,320,estudios,10300,48,no
+45,mujer,1400,9,alquiler,regular,1950,consumo,7300,60,sí
+31,mujer,2130,5,alquiler,bueno,1850,estudios,4400,18,no
+46,mujer,1970,2,propia,bueno,4270,consumo,5200,24,no
+40,hombre,1540,0,propia,bueno,1030,consumo,3600,48,sí
+24,mujer,2510,1,alquiler,malo,530,reforma,10300,12,sí
+20,mujer,1210,2,alquiler,bueno,1220,coche,7400,72,no
+57,hombre,1520,0,propia,sin historial,2080,coche,5800,18,sí
+19,mujer,3040,0,familiar,sin historial,2640,estudios,5100,60,no
+38,hombre,2710,3,alquiler,bueno,780,estudios,10200,48,no
+23,mujer,1540,5,propia,malo,5890,coche,12200,60,sí
+68,hombre,2270,7,propia,malo,950,consumo,3500,60,no
+48,hombre,2240,10,propia,regular,700,consumo,3200,36,no
+45,hombre,740,3,propia,malo,1040,coche,13600,60,sí
+30,hombre,1430,4,propia,regular,7260,coche,3000,24,no
+24,hombre,1930,3,alquiler,bueno,1700,coche,10500,48,no
+42,mujer,1580,7,propia,bueno,870,reforma,21000,72,no
+40,hombre,2150,3,familiar,sin historial,6070,consumo,21000,12,sí
+27,hombre,3100,8,familiar,bueno,26140,estudios,11800,24,no
+27,mujer,1510,3,propia,bueno,2570,coche,11600,12,no
+26,mujer,1140,2,propia,bueno,8780,reforma,31700,36,no
+26,hombre,2240,4,alquiler,malo,6930,coche,1600,60,no
+32,mujer,1470,1,familiar,malo,970,reforma,5400,12,sí
+45,hombre,2390,27,familiar,bueno,2060,reforma,12700,36,no
+47,mujer,1550,4,propia,regular,430,negocio,5900,24,no
+39,hombre,4570,5,propia,bueno,1560,estudios,16400,60,no
+42,mujer,810,5,propia,sin historial,940,consumo,7100,18,no
+48,mujer,1410,0,alquiler,bueno,1230,coche,8000,18,no
+19,mujer,1650,1,alquiler,bueno,810,consumo,6100,12,sí
+43,hombre,1590,8,alquiler,bueno,1420,coche,5200,24,no
+60,mujer,2390,4,alquiler,bueno,3780,reforma,5100,36,no
+19,hombre,2610,1,propia,sin historial,1730,consumo,8700,72,no
+37,mujer,1690,4,alquiler,bueno,210,negocio,4400,36,sí
+56,mujer,1670,9,propia,malo,820,coche,13600,18,sí
+38,mujer,1630,3,alquiler,sin historial,320,reforma,11200,48,sí
+49,hombre,1870,2,alquiler,bueno,2680,negocio,15000,12,sí
+44,hombre,1910,3,alquiler,bueno,3660,consumo,3500,24,sí
+26,mujer,1630,5,propia,bueno,2720,estudios,2400,48,no
+28,hombre,2180,4,alquiler,bueno,780,coche,7300,18,no
+64,hombre,2620,4,alquiler,sin historial,2690,reforma,48300,48,no
+52,hombre,1300,5,propia,bueno,1140,coche,16700,36,no
+38,mujer,1100,0,propia,bueno,510,coche,5100,72,no
+37,hombre,1400,19,alquiler,regular,4870,estudios,9700,24,no
+30,hombre,2730,4,propia,bueno,5330,consumo,11800,72,no
+45,hombre,2200,5,propia,bueno,6240,coche,3000,48,no
+31,mujer,2180,9,propia,bueno,960,consumo,17900,60,no
+35,mujer,1020,3,propia,bueno,8230,negocio,6600,18,no
+32,hombre,3880,6,propia,bueno,1110,negocio,6900,12,no
+51,hombre,1970,21,alquiler,sin historial,4380,coche,7400,60,sí
+38,hombre,2140,5,propia,bueno,1080,reforma,15400,36,no
+42,hombre,2850,10,alquiler,bueno,1530,coche,4500,24,no
+26,mujer,1280,7,propia,sin historial,110,coche,2400,72,no
+32,hombre,1630,4,propia,sin historial,1390,reforma,9000,24,no
+42,mujer,1840,4,propia,bueno,2230,reforma,1900,36,no
+22,hombre,5650,1,alquiler,bueno,1220,coche,6000,60,no
+37,mujer,1940,5,familiar,regular,16440,coche,15900,72,no
+40,hombre,3590,4,propia,malo,500,consumo,10700,72,sí
+25,mujer,2650,3,propia,malo,1020,consumo,14400,48,sí
+55,mujer,1900,1,propia,bueno,670,reforma,11000,12,no
+45,mujer,1210,4,propia,bueno,1020,consumo,35100,12,no
+38,hombre,3150,14,alquiler,bueno,6890,coche,5000,48,no
+31,hombre,1100,1,propia,bueno,11770,reforma,9500,36,no
+22,mujer,3090,4,familiar,bueno,860,consumo,5500,12,no
+54,mujer,1810,2,alquiler,bueno,840,reforma,13700,48,no
+34,hombre,740,2,alquiler,sin historial,500,coche,7000,72,no
+24,hombre,1670,0,alquiler,bueno,9580,reforma,22400,12,sí
+31,hombre,2700,12,propia,sin historial,7670,estudios,5200,60,no
+46,mujer,1520,1,alquiler,sin historial,1760,estudios,18300,24,sí
+43,mujer,2230,4,propia,malo,370,reforma,10800,24,sí
+27,mujer,1290,5,alquiler,sin historial,420,reforma,7200,60,no
+57,mujer,1130,6,alquiler,bueno,2450,coche,10400,18,sí
+24,hombre,1870,1,propia,malo,3860,estudios,8700,18,no
+61,hombre,2120,9,alquiler,bueno,170,coche,9200,72,no
+43,hombre,1730,3,propia,bueno,1360,consumo,6400,24,no
+35,mujer,2670,3,propia,regular,13930,negocio,4600,18,sí
+37,hombre,1400,1,alquiler,bueno,1540,reforma,5900,48,no
+41,hombre,2160,1,propia,bueno,11940,negocio,2500,18,no
+48,hombre,1950,0,familiar,regular,4350,coche,12700,60,no
+20,hombre,1050,0,alquiler,regular,540,reforma,3300,12,sí
+30,mujer,1250,12,alquiler,regular,1410,reforma,6400,36,sí
+41,hombre,1910,0,propia,malo,1710,reforma,11200,24,sí
+58,hombre,4120,4,propia,bueno,640,negocio,12700,72,no
+57,mujer,2350,14,familiar,regular,620,consumo,2300,36,no
+66,hombre,1070,4,propia,bueno,12190,reforma,6900,72,no
+56,hombre,600,1,alquiler,bueno,620,reforma,9900,18,sí
+30,hombre,2780,12,propia,regular,7290,estudios,7600,36,no
+40,mujer,1750,8,propia,regular,1180,coche,17600,60,no
+56,hombre,2930,0,alquiler,regular,1940,coche,4300,18,no
+55,mujer,1370,9,alquiler,bueno,3920,consumo,1900,72,no
+37,mujer,2020,7,alquiler,bueno,970,consumo,12400,60,no
+47,mujer,2500,11,familiar,bueno,3950,consumo,5200,48,no
+34,hombre,1740,6,propia,bueno,170,coche,2300,18,no
+23,mujer,1410,1,propia,regular,3390,coche,6600,60,no
+38,hombre,2050,6,propia,regular,100,reforma,16300,60,sí
+37,hombre,2510,8,alquiler,bueno,1520,consumo,3200,24,no
+33,hombre,2110,10,propia,bueno,5570,coche,33500,48,no
+48,hombre,2820,3,alquiler,bueno,4220,coche,4300,12,no
+37,hombre,1660,3,propia,sin historial,420,coche,7800,24,sí
+45,hombre,1260,5,alquiler,bueno,490,negocio,3300,18,no
+51,hombre,4120,4,alquiler,malo,870,consumo,7500,36,no
+78,hombre,1580,3,familiar,bueno,2500,negocio,6700,36,no
+38,hombre,1580,2,propia,malo,170,coche,2800,36,sí
+58,mujer,1620,1,familiar,bueno,1970,negocio,46000,48,sí
+43,hombre,2080,6,propia,regular,2900,reforma,5300,72,no
+44,mujer,1610,9,propia,bueno,1420,coche,5300,18,no
+39,hombre,1980,4,propia,regular,3750,coche,13800,18,no
+42,hombre,1960,4,propia,bueno,2610,estudios,23800,18,no
+37,hombre,2380,16,alquiler,regular,1040,reforma,15200,72,no
+55,hombre,930,7,propia,malo,200,consumo,3400,12,sí
+31,hombre,3970,4,propia,bueno,2350,reforma,8400,12,no
+23,hombre,1860,3,alquiler,sin historial,640,reforma,2200,18,sí
+33,hombre,2440,3,alquiler,bueno,1000,negocio,13200,60,no
+32,hombre,1240,5,alquiler,regular,3550,negocio,2500,48,sí
+33,hombre,1700,5,alquiler,bueno,10950,coche,4300,72,no
+38,hombre,1670,9,propia,bueno,1910,estudios,7300,18,no
+33,hombre,3340,1,alquiler,bueno,3880,coche,9800,24,no
+38,hombre,1740,10,propia,bueno,350,reforma,6200,36,no
+33,hombre,2690,7,propia,regular,2680,negocio,19700,12,no
+46,hombre,1550,3,propia,regular,1860,estudios,11700,72,no
+78,hombre,1640,2,alquiler,regular,8730,reforma,11100,60,no
+43,hombre,1890,7,propia,regular,1040,coche,3300,18,no
+34,mujer,2750,4,alquiler,malo,1500,estudios,22100,60,sí
+19,hombre,950,1,propia,bueno,7120,reforma,4400,36,no
+72,hombre,1240,4,propia,malo,1790,consumo,22700,24,sí
+43,hombre,1060,7,propia,sin historial,530,estudios,27300,72,no
+38,mujer,1240,7,propia,bueno,42700,consumo,10200,36,no
+19,mujer,1220,1,propia,regular,550,reforma,14300,18,sí
+38,mujer,1040,7,alquiler,bueno,1850,consumo,1000,60,no
+42,mujer,1370,6,alquiler,bueno,3030,coche,6500,60,no
+33,hombre,990,5,propia,bueno,2750,coche,15000,18,sí
+24,mujer,1150,2,alquiler,bueno,1590,coche,13400,48,sí
+24,hombre,3130,6,propia,malo,1600,coche,3300,48,sí
+72,mujer,1990,4,propia,bueno,1510,consumo,6100,18,no
+41,hombre,2240,9,propia,sin historial,520,negocio,1400,36,no
+33,hombre,1450,7,propia,bueno,26380,estudios,9600,60,no
+40,mujer,910,0,propia,bueno,1530,estudios,2200,18,no
+39,hombre,1320,4,alquiler,sin historial,4090,estudios,15300,60,sí
+23,mujer,1670,3,propia,bueno,1340,estudios,15800,60,no
+54,hombre,2690,2,alquiler,bueno,1310,consumo,5400,72,sí
+37,mujer,2410,5,propia,sin historial,1160,estudios,10300,24,no
+41,mujer,2120,2,alquiler,bueno,310,negocio,6400,18,sí
+63,hombre,1460,1,alquiler,bueno,1650,coche,8600,72,no
+25,mujer,1670,1,propia,regular,1230,consumo,3500,36,sí
+30,hombre,1700,1,propia,bueno,8150,coche,11000,36,no
+44,mujer,1620,5,alquiler,bueno,480,reforma,2500,36,no
+53,hombre,4470,16,familiar,malo,1000,consumo,2200,36,no
+32,hombre,1020,2,familiar,bueno,680,coche,6800,48,no
+33,mujer,1720,10,propia,sin historial,11280,coche,6400,24,no
+49,hombre,3030,1,alquiler,regular,700,reforma,8800,24,no
+78,hombre,1130,2,propia,bueno,3920,reforma,4800,24,no
+41,hombre,1710,10,propia,regular,6400,consumo,25000,48,no
+30,mujer,1490,7,alquiler,regular,1680,consumo,8100,60,sí
+27,hombre,1900,7,alquiler,malo,380,reforma,8500,36,sí
+38,mujer,1090,9,alquiler,malo,390,consumo,8300,48,sí
+52,mujer,2420,17,alquiler,bueno,5610,negocio,14100,24,no
+78,hombre,2580,6,propia,regular,440,consumo,10700,60,no
+36,hombre,2330,1,alquiler,bueno,3200,coche,9800,24,no
+41,mujer,1370,9,propia,bueno,2290,reforma,11800,24,no
+68,hombre,2140,8,propia,bueno,3140,coche,2200,12,no
+44,mujer,1380,10,propia,sin historial,3520,coche,2300,18,sí
+43,mujer,1480,2,familiar,sin historial,650,negocio,7000,60,sí
+63,mujer,3820,5,propia,sin historial,620,coche,6400,12,no
+41,hombre,1970,0,propia,sin historial,4710,estudios,10700,18,no
+28,mujer,1080,2,alquiler,bueno,940,negocio,7400,60,no
+59,mujer,1820,3,familiar,malo,70,coche,10700,72,sí
+22,hombre,1200,3,familiar,bueno,4350,reforma,3300,24,no
+55,hombre,1400,9,alquiler,regular,580,negocio,7300,24,sí
+40,mujer,1170,3,propia,regular,3500,consumo,3100,36,sí
+36,mujer,1780,18,alquiler,regular,10630,coche,9400,60,no
+36,hombre,2760,2,alquiler,bueno,2040,consumo,2200,36,no
+38,hombre,2460,4,familiar,regular,6600,consumo,9200,18,no
+34,hombre,2320,0,alquiler,regular,2400,negocio,2800,36,no
+46,hombre,1360,5,propia,regular,13430,reforma,5700,18,no
+35,hombre,1610,3,propia,malo,560,negocio,13100,48,sí
+19,mujer,1830,1,alquiler,bueno,1980,consumo,8500,12,no
+40,hombre,1590,4,propia,bueno,4480,reforma,2500,48,no
+54,mujer,1470,0,propia,malo,1590,consumo,4700,12,sí
+19,hombre,2270,1,propia,bueno,7960,consumo,2800,72,no
+40,hombre,1660,0,alquiler,regular,1190,reforma,2400,48,sí
+34,hombre,2120,2,alquiler,sin historial,23940,negocio,7900,12,no
+54,hombre,3530,2,alquiler,sin historial,25510,estudios,10600,72,no
+36,mujer,1930,18,alquiler,bueno,2800,negocio,9800,48,no
+51,mujer,2580,1,alquiler,sin historial,3880,consumo,10800,48,no
+49,mujer,2150,6,alquiler,malo,8350,coche,7300,12,sí
+50,hombre,1150,3,propia,sin historial,480,coche,6100,18,sí
+65,mujer,1210,6,alquiler,regular,410,reforma,3700,60,no
+37,hombre,1430,2,propia,bueno,9020,consumo,5500,36,no
+41,mujer,1180,0,propia,malo,2780,reforma,3100,48,sí
+46,hombre,1860,1,propia,bueno,1520,consumo,4200,72,no
+41,hombre,2440,2,alquiler,sin historial,2030,reforma,7800,24,no
+36,hombre,3350,13,alquiler,sin historial,110,coche,6800,24,no
+29,hombre,2290,7,familiar,bueno,1590,consumo,53700,60,sí
+40,hombre,1630,1,familiar,malo,810,estudios,3100,12,sí
+23,mujer,810,3,familiar,malo,6010,reforma,6800,36,sí
+19,mujer,1700,1,propia,bueno,6590,coche,2900,60,no
+27,mujer,1650,0,familiar,bueno,3990,coche,5700,18,no
+50,hombre,2060,1,alquiler,sin historial,3210,coche,5900,24,no
+43,mujer,3790,7,familiar,bueno,330,reforma,12700,36,sí
+50,hombre,3160,5,propia,bueno,4060,estudios,5500,12,no
+31,hombre,2630,3,propia,bueno,4250,reforma,6500,12,no
+56,hombre,1450,6,familiar,bueno,8900,coche,5500,18,no
+24,hombre,1700,6,propia,malo,25380,coche,2900,72,no
+27,hombre,2030,9,propia,sin historial,260,reforma,4800,18,no
+55,hombre,1440,1,propia,bueno,1250,consumo,5700,60,no
+42,hombre,2610,14,propia,bueno,820,reforma,7700,24,no
+50,mujer,1890,1,propia,sin historial,2460,coche,10500,60,no
+43,hombre,1430,8,familiar,sin historial,2030,estudios,6300,24,no
+33,mujer,2600,1,familiar,bueno,1510,consumo,6200,72,no
+26,hombre,2000,1,familiar,sin historial,6860,consumo,2400,24,no
+20,mujer,890,2,propia,regular,530,consumo,10400,60,sí
+70,mujer,1650,2,propia,regular,570,consumo,4700,60,no
+22,mujer,1860,2,propia,malo,580,estudios,11900,36,sí
+62,mujer,2700,15,propia,bueno,1300,consumo,17300,48,no
+41,mujer,1460,1,propia,bueno,460,coche,6500,12,no
+44,mujer,2350,5,alquiler,sin historial,1890,consumo,3800,36,sí
+43,hombre,2260,10,familiar,bueno,1640,consumo,7300,24,no
+48,hombre,1260,5,alquiler,malo,780,consumo,9200,72,sí
+30,mujer,1020,3,propia,malo,5700,reforma,6000,72,no
+19,hombre,2910,0,propia,bueno,1860,consumo,5100,60,no
+32,hombre,3150,7,propia,bueno,7150,coche,10600,72,no
+46,hombre,2300,7,propia,bueno,1580,estudios,10100,72,no
+27,hombre,3470,5,alquiler,bueno,1940,reforma,5900,60,no
+56,hombre,2950,5,propia,malo,1020,estudios,2500,48,sí
+38,mujer,2270,7,alquiler,bueno,1980,negocio,9900,18,sí
+26,mujer,1180,1,alquiler,bueno,4700,reforma,4500,60,no
+42,mujer,3220,3,propia,bueno,1220,coche,8400,18,no
+46,hombre,2620,13,propia,sin historial,3720,reforma,8100,18,no
+47,hombre,1640,0,propia,bueno,750,negocio,2100,72,no
+19,hombre,1500,1,propia,regular,4970,negocio,7700,12,sí
+19,hombre,2120,1,alquiler,sin historial,1000,negocio,10200,12,sí
+55,mujer,910,2,alquiler,bueno,5550,coche,11100,36,no
+23,hombre,2570,4,familiar,bueno,2150,consumo,7900,48,no
+55,mujer,1290,7,alquiler,sin historial,12400,negocio,2000,12,no
+57,hombre,2190,0,propia,sin historial,500,coche,16800,24,no
+26,mujer,1430,4,propia,bueno,340,reforma,9600,18,no
+28,mujer,1610,6,propia,sin historial,950,reforma,3400,24,no
+51,hombre,1650,10,propia,bueno,380,reforma,4400,18,no
+35,mujer,1780,11,familiar,regular,380,coche,8500,48,no
+60,hombre,4270,17,propia,regular,4210,coche,11400,36,no
+66,mujer,2850,4,propia,malo,1990,coche,5300,72,sí
+26,mujer,2050,8,propia,bueno,1120,coche,12500,12,no
+30,hombre,1930,2,propia,regular,1260,coche,2300,60,no
+41,hombre,2730,5,familiar,bueno,980,consumo,3700,72,no
+19,mujer,2530,1,propia,bueno,14480,estudios,1900,36,no
+20,hombre,1430,2,propia,bueno,830,reforma,4100,48,no
+29,mujer,1700,5,propia,bueno,410,negocio,19500,36,sí
+74,mujer,1130,14,alquiler,regular,5190,estudios,27900,48,sí
+43,mujer,2640,6,alquiler,bueno,1540,coche,8500,72,sí
+32,hombre,4250,4,alquiler,bueno,23080,coche,4800,36,no
+28,mujer,1910,10,propia,malo,1060,coche,6300,48,no
+26,mujer,900,8,propia,sin historial,5510,estudios,10000,72,no
+32,hombre,2510,5,alquiler,malo,7320,reforma,2700,36,no
+32,hombre,1440,4,propia,regular,1070,reforma,5100,18,no
+37,hombre,1700,10,propia,regular,820,estudios,18600,48,no
+47,hombre,2760,16,alquiler,regular,4860,consumo,3700,48,no
+39,mujer,1870,3,propia,bueno,3980,reforma,4500,18,no
+52,hombre,1670,4,propia,bueno,370,estudios,7400,60,no
+36,hombre,1700,10,alquiler,regular,520,reforma,8800,12,sí
+68,hombre,2080,4,propia,regular,100,negocio,4900,24,sí
+51,hombre,1710,4,propia,bueno,4080,negocio,7700,60,no
+43,hombre,1380,6,propia,bueno,1460,negocio,10900,48,no
+47,mujer,1460,1,alquiler,bueno,1640,coche,26200,48,sí
+33,mujer,1970,5,propia,bueno,260,reforma,6800,48,no
+37,hombre,1800,1,propia,bueno,540,consumo,7100,18,no

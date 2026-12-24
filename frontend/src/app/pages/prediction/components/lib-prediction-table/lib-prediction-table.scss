@@ -149,3 +149,21 @@ tr.is-uncertain {
   color: $warning-text;
   font-size: $fs-caption;
 }
+
+.row-spinner {
+  display: inline-block;
+  margin-left: $spacing-s;
+  vertical-align: middle;
+}
+
+.more-rows {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-s;
+  margin: 0;
+  padding: $spacing-px-12;
+  color: $text-color-muted;
+  font-size: $fs-small;
+}

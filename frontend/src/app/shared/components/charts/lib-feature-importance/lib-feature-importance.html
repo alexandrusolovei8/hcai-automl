@@ -1,4 +1,4 @@
-<div class="chart-container" style="position: relative; height: 400px; width: 100%">
+<div class="chart-container" [style.height.px]="height">
   @if (chartData) {
     <canvas
       baseChart
@@ -10,6 +10,11 @@
     >
     </canvas>
   } @else {
-    <p>Procesando importancia de variables...</p>
+    <p>Preparando la importancia de las variables…</p>
   }
 </div>
+@if (hiddenFeatures > 0) {
+  <p class="chart-note">
+    Se muestran las 30 variables más importantes; hay {{ hiddenFeatures }} más con menos peso.
+  </p>
+}

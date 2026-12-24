@@ -34,7 +34,7 @@ describe('LibDatasetColumnsStep', () => {
     expect(component.openMLHintTitle).toBe(
       'Hemos rellenado 2 de 3 descripciones con datos de OpenML',
     );
-    expect(component.openMLHintMessage).toContain('Revíselas');
+    expect(component.openMLHintMessage).toContain('Revísalas');
   });
 
   it('asks the user to write the descriptions when OpenML has none', () => {

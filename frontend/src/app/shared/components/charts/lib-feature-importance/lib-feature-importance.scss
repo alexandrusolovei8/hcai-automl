@@ -1,0 +1,11 @@
+@use '../../../../../variables' as *;
+
+.chart-container {
+  position: relative;
+  width: 100%;
+}
+
+.chart-note {
+  color: $text-color-muted;
+  font-size: $fs-small;
+}

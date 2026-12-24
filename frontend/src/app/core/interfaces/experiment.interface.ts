@@ -114,6 +114,7 @@ export interface ProjectOverviewDTO {
   criticality: string | null;
   openml_task_id: number | null;
   active_experiment_id: number | null;
+  has_test_file?: boolean;
   experiments: number;
   ready_experiments: number;
 }
@@ -126,8 +127,23 @@ export interface ProjectOverview {
   criticality: string | null;
   openmlTaskId: number | null;
   activeExperimentId: number | null;
+  hasTestFile?: boolean;
   experiments: number;
   readyExperiments: number;
+}
+
+/** A training of the user that is queued or running now. */
+export interface ActiveTrainingDTO {
+  project_id: number;
+  project_name: string;
+  experiment_id: number;
+  status: ExperimentStatus;
+}
+
+export interface ActiveTraining {
+  projectId: number;
+  projectName: string;
+  experimentId: number;
 }
 
 export interface ExperimentSummary {

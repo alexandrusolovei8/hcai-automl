@@ -1,10 +1,23 @@
 @use '../../../variables' as *;
+@use '../../../styles/auth-page' as *;
 
-.full-width {
-  width: 100%;
+@include auth-page(680px);
+
+.auth-content {
+  padding: 0;
 }
 
-// Sección del Quiz de IA
+.user-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: $spacing-xs $spacing-m;
+}
+
+.quiz-title {
+  margin: 0 0 $spacing-s;
+  color: $text-color-title;
+  font-size: $fs-subtitle;
+}
 
 .quiz-container {
   margin-top: $spacing-l;
@@ -31,7 +44,6 @@
 .options-group {
   display: flex;
   flex-direction: column;
-  margin-left: $spacing-m;
 }
 
 .option-radio {

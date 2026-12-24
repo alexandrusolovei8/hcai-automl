@@ -1,10 +1,15 @@
 @use '../../../../../variables' as *;
 
-.results-tables-section {
-  margin: $spacing-l $spacing-l $spacing-xl;
+:host {
   display: flex;
   flex-direction: column;
-  gap: $spacing-xl;
+  gap: $spacing-l;
+}
+
+.results-tables-section {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-l;
 }
 
 .section-subtitle {

@@ -1,6 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { of } from 'rxjs';
 import { ExperimentDetail } from '../../../core/interfaces/experiment.interface';
 import { DEFAULT_TRAINING_CONFIG } from '../../../core/services/experiments/experiment.mapper';
+import { ExperimentsService } from '../../../core/services/experiments/experiments.service';
 import { LibModelCard } from './lib-model-card';
 
 const detail = (changes: Partial<ExperimentDetail> = {}): ExperimentDetail => ({
@@ -24,6 +26,7 @@ const detail = (changes: Partial<ExperimentDetail> = {}): ExperimentDetail => ({
 
 describe('LibModelCard', () => {
   let fixture: ComponentFixture<LibModelCard>;
+  const groups = vi.fn();
 
   const render = (inputs: Record<string, unknown>) => {
     fixture = TestBed.createComponent(LibModelCard);
@@ -33,7 +36,10 @@ describe('LibModelCard', () => {
   };
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({ imports: [LibModelCard] }).compileComponents();
+    await TestBed.configureTestingModule({
+      imports: [LibModelCard],
+      providers: [{ provide: ExperimentsService, useValue: { groups } }],
+    }).compileComponents();
   });
 
   it('describes the model in plain words for every user, marked as AI output', () => {
@@ -60,5 +66,50 @@ describe('LibModelCard', () => {
 
   it('keeps the raw model name away from basic users', () => {
     expect(render({ experiment: detail() }).querySelector('code')).toBeNull();
+  });
+
+  it('exports the card as Markdown with the analysis of the sensitive columns', async () => {
+    const saved: Blob[] = [];
+    vi.spyOn(URL, 'createObjectURL').mockImplementation((blob) => {
+      saved.push(blob as Blob);
+      return 'blob:card';
+    });
+    vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => undefined);
+    const click = vi
+      .spyOn(HTMLAnchorElement.prototype, 'click')
+      .mockImplementation(() => undefined);
+    groups.mockImplementation((_project: number, _experiment: number, column?: string) =>
+      of({
+        available: ['sexo'],
+        suggested: ['sexo'],
+        highCriticality: false,
+        report: column
+          ? {
+              column,
+              metric: 'accuracy',
+              higherIsBetter: true,
+              positiveClass: null,
+              groups: [],
+              demographicParityDifference: null,
+              equalOpportunityDifference: null,
+            }
+          : null,
+      }),
+    );
+
+    render({ experiment: detail(), projectName: 'Churn' })
+      .querySelector<HTMLButtonElement>('.export')!
+      .click();
+
+    expect(groups).toHaveBeenCalledWith(5, 7, 'sexo');
+    expect(click).toHaveBeenCalledTimes(1);
+    const text = await new Promise<string>((resolve) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result as string);
+      reader.readAsText(saved[0]);
+    });
+    expect(text).toContain('# Ficha del modelo: Churn');
+    expect(text).toContain('### Por «sexo»');
+    vi.restoreAllMocks();
   });
 });

@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { FormGroupDirective, ReactiveFormsModule } from '@angular/forms';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -6,11 +6,12 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatRadioModule } from '@angular/material/radio';
 import { RegisterUserForm } from './register-user.directive';
-import { ExperienceLevel, RegisterRequestDTO } from '../../core/interfaces/auth.interface';
+import { RegisterRequestDTO } from '../../core/interfaces/auth.interface';
 import { MatIconModule } from '@angular/material/icon';
 import { NotificationService } from '../../core/services/notification.service';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../core/services/auth/auth.service';
+import { apiErrorMessage } from '../../core/utils/api-error';
 import { APP_ROUTES } from '../../app.routes';
 
 @Component({
@@ -23,6 +24,7 @@ import { APP_ROUTES } from '../../app.routes';
     MatCardModule,
     MatRadioModule,
     MatIconModule,
+    RouterLink,
   ],
   templateUrl: './register-user.html',
   styleUrl: './register-user.scss',
@@ -34,9 +36,10 @@ export class RegisterUser extends RegisterUserForm {
 
   userRegistered = false;
   hidePassword = true;
+  readonly isSubmitting = signal(false);
 
   onSubmit(formDirective: FormGroupDirective) {
-    if (this.registerForm.valid) {
+    if (this.registerForm.valid && !this.isSubmitting()) {
       const experienceLevel = this._checkExpertise();
       const formValue = this.userForm.getRawValue();
 
@@ -49,31 +52,27 @@ export class RegisterUser extends RegisterUserForm {
         experience_level: experienceLevel,
       };
 
+      this.isSubmitting.set(true);
       this._authService.registerUser(userData).subscribe({
         next: (response) => {
           this._notificationService.showNotification(
-            'Usuario registrado con éxito',
+            `Cuenta creada. Tu nivel es ${response.experienceLevel}; puedes cambiarlo en el menú de tu cuenta.`,
             'Cerrar',
-            3000,
+            6000,
           );
 
-          localStorage.setItem('userName', response.username);
-          localStorage.setItem('experienceLevel', response.experienceLevel);
           this.userRegistered = true;
           formDirective.resetForm();
           this.registerForm.reset();
-          if (response.experienceLevel === ExperienceLevel.HIGH) {
-            this._router.navigate(['/' + APP_ROUTES.TRAINING]);
-          } else {
-            this._router.navigate(['/' + APP_ROUTES.PREDICTION]);
-          }
+          // A new account has no models yet: the dashboard offers the first steps.
+          this._router.navigate(['/' + APP_ROUTES.DASHBOARD]);
         },
         error: (error) => {
-          console.error('Error al registrar usuario: ', error);
+          this.isSubmitting.set(false);
           this._notificationService.showNotification(
-            'Error al registrar usuario: ' + error.error.detail,
+            apiErrorMessage(error, 'No se pudo crear la cuenta. Inténtalo de nuevo.'),
             'Cerrar',
-            3000,
+            4000,
           );
         },
       });

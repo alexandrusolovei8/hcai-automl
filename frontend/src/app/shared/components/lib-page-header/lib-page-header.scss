@@ -5,13 +5,12 @@
   flex-direction: column;
   text-align: start;
   margin-bottom: $spacing-l;
-  padding: $spacing-l;
   box-sizing: border-box;
-  overflow: hidden;
 }
 
 .page-header-top {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: $spacing-m;
@@ -19,14 +18,16 @@
 
 .page-title {
   font-size: $fs-title;
-  margin-bottom: $spacing-s;
-  color: $primary-color;
+  margin: 0;
+  color: $text-color-title;
 }
 
 .page-subtitle {
-  color: $text-color-dark;
-  font-weight: $fw-semi-bold;
-  font-size: $fs-subtitle;
+  max-width: 75ch;
+  margin: $spacing-s 0 0;
+  color: $text-color-muted;
+  font-size: $fs-normal;
+  line-height: 1.5;
 }
 
 .page-header-actions {

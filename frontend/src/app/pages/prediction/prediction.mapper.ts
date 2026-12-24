@@ -15,6 +15,8 @@ import {
   ShapDataDTO,
   ShapExplanation,
   ShapExplanationDTO,
+  SinglePrediction,
+  SinglePredictionDTO,
   BestModelResponse,
   BestModelResponseDTO,
 } from '../../core/interfaces/prediction.interface';
@@ -57,6 +59,13 @@ export class PredictionMapper {
     };
   }
 
+  static toSinglePredictionDomain(dto: SinglePredictionDTO): SinglePrediction {
+    return {
+      ...this.toBatchPredictionRowDomain(dto),
+      probabilities: dto.probabilities ?? null,
+    };
+  }
+
   static toBatchPredictionResponseDomain(dto: BatchPredictionResponseDTO): BatchPredictionResponse {
     return {
       projectId: dto.project_id,
@@ -86,6 +95,8 @@ export class PredictionMapper {
       columnName: item.column_name,
       description: item.user_description,
       isTarget: item.is_target,
+      isTimeColumn: item.is_time_column ?? false,
+      isIdColumn: item.is_id_column ?? false,
     }));
   }
 

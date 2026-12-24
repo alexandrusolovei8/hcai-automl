@@ -51,8 +51,12 @@ def upload_extension(filename: str | None) -> str:
     return extension
 
 
-async def save_upload(file: UploadFile, dest_dir: Path) -> Path:
-    """Stream ``file`` into ``dest_dir`` under a random name; 400/413 on bad input."""
+def save_upload(file: UploadFile, dest_dir: Path) -> Path:
+    """Stream ``file`` into ``dest_dir`` under a random name; 400/413 on bad input.
+
+    Synchronous on purpose: call it from plain ``def`` endpoints, which FastAPI
+    runs in its thread pool, so a large upload never blocks the event loop.
+    """
     extension = upload_extension(file.filename)
     dest_dir.mkdir(parents=True, exist_ok=True)
     path = dest_dir / f"{uuid.uuid4().hex}{extension}"
@@ -61,7 +65,7 @@ async def save_upload(file: UploadFile, dest_dir: Path) -> Path:
 
     try:
         with open(path, "wb") as out:
-            while chunk := await file.read(_CHUNK_SIZE):
+            while chunk := file.file.read(_CHUNK_SIZE):
                 written += len(chunk)
                 if written > limit:
                     raise HTTPException(

@@ -1,3 +1,4 @@
+import { barChartHeight } from '../../../../core/utils/bar-chart';
 import { featureImportanceDescription } from '../../../../core/utils/chart-descriptions';
 import { CommonModule } from '@angular/common';
 import { Component, inject, Input, OnChanges, SimpleChanges } from '@angular/core';
@@ -6,6 +7,9 @@ import { BaseChartDirective } from 'ng2-charts';
 import { themeColor, withAlpha } from '../../../../core/theme/theme-colors';
 import { ThemeService } from '../../../../core/theme/theme.service';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+
+/** Bars drawn at most: beyond this the rest barely matter. */
+export const MAX_FEATURES = 30;
 
 @Component({
   // eslint-disable-next-line @angular-eslint/component-selector
@@ -18,12 +22,17 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 export class LibFeatureImportance implements OnChanges {
   @Input() featureData!: Record<string, number>;
 
+  height = barChartHeight(0);
+  hiddenFeatures = 0;
+
   public chartData: ChartConfiguration<'bar'>['data'] | undefined;
 
   public chartOptions: ChartOptions<'bar'> = {
     responsive: true,
     maintainAspectRatio: false,
     indexAxis: 'y',
+    // Every bar keeps its name, however many there are.
+    scales: { y: { ticks: { autoSkip: false } } },
     plugins: {
       legend: { display: false },
       title: {
@@ -48,8 +57,12 @@ export class LibFeatureImportance implements OnChanges {
   }
 
   private _buildChart(): void {
-    const labels = Object.keys(this.featureData);
-    const dataValues = Object.values(this.featureData);
+    const ranked = Object.entries(this.featureData).sort((a, b) => b[1] - a[1]);
+    const shown = ranked.slice(0, MAX_FEATURES);
+    const labels = shown.map(([name]) => name);
+    const dataValues = shown.map(([, value]) => value);
+    this.height = barChartHeight(shown.length);
+    this.hiddenFeatures = ranked.length - shown.length;
 
     this.chartData = {
       labels: labels,

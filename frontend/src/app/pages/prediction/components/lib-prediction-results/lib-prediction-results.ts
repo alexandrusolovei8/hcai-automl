@@ -36,9 +36,11 @@ export class LibPredictionResults {
   @Input() isOpenML = false;
   @Input() openmlTaskId: number | null = null;
 
+  @Input() explainingRowId: number | null = null;
+
   @Output() explainRow = new EventEmitter<number>();
 
-  isTableExpanded = false;
+  isTableExpanded = true;
 
   /** One line about predictions to double-check, or null when there are none. */
   get uncertaintySummary(): string | null {

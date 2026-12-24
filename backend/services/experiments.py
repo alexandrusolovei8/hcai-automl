@@ -26,10 +26,17 @@ from services.automl import (
 )
 from services.fairness import group_report, load_groups
 from services.model_cache import forget_predictor
+from services.shap_service import forget_explanations
 
 RUNNING = (ExperimentStatus.PENDING.value, ExperimentStatus.TRAINING.value)
 
 EXPERIMENT_NOT_FOUND = "Experimento no encontrado"
+
+
+def forget_model(model_path: str) -> None:
+    """Drop everything kept in memory about a model that is being deleted."""
+    forget_predictor(model_path)
+    forget_explanations(model_path)
 
 
 def main_metric_of(problem_type: str | None, metrics: dict) -> dict | None:
@@ -70,6 +77,26 @@ def list_experiments(db: Session, project_id: int) -> list[Experiment]:
         .order_by(Experiment.id.desc())
         .all()
     )
+
+
+def running_trainings(db: Session, user_id: int) -> list[dict]:
+    """The user's queued or running trainings, in every project."""
+    rows = (
+        db.query(Experiment, ProjectContext.name)
+        .join(ProjectContext, ProjectContext.id == Experiment.project_id)
+        .filter(ProjectContext.user_id == user_id, Experiment.status.in_(RUNNING))
+        .order_by(Experiment.id.desc())
+        .all()
+    )
+    return [
+        {
+            "project_id": experiment.project_id,
+            "project_name": name or f"Proyecto {experiment.project_id}",
+            "experiment_id": experiment.id,
+            "status": experiment.status,
+        }
+        for experiment, name in rows
+    ]
 
 
 def get_project_experiment(
@@ -237,7 +264,7 @@ def delete_experiment(
             ),
         )
     if experiment.model_path:
-        forget_predictor(experiment.model_path)
+        forget_model(experiment.model_path)
         shutil.rmtree(experiment.model_path, ignore_errors=True)
     db.delete(experiment)
     db.commit()
@@ -369,6 +396,7 @@ def project_overview(db: Session, project: ProjectContext) -> dict:
         "criticality": project.criticality,
         "openml_task_id": project.openml_task_id,
         "active_experiment_id": project.active_experiment_id,
+        "has_test_file": bool(project.test_file_path),
         "experiments": len(experiments),
         "ready_experiments": sum(
             1 for e in experiments if e.status == ExperimentStatus.READY.value

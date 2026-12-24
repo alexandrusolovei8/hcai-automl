@@ -2,45 +2,13 @@
 
 <div class="results-tables-section">
   <section class="results-section">
-    @if (isOpenML) {
-      <p class="section-subtitle">
-        A continuación tienes la descripción global del dataset de OpenML.
-        <lib-source-badge kind="openml" [openmlTaskId]="openmlTaskId"></lib-source-badge>
-      </p>
-      <lib-dataset-summary-card
-        [datasetDescription]="datasetDescription"
-        [datasetAttributes]="datasetAttributes"
-        [taskId]="openmlTaskId"
-      ></lib-dataset-summary-card>
-    }
-
-    @if (hasDataDictionaryContent) {
-      <p class="section-subtitle">
-        A continuación, encontrarás un diccionario de datos con la descripción de cada columna de tu
-        dataset para ayudarte a interpretar los resultados.
-        <lib-source-badge
-          [kind]="isOpenML ? 'openml' : 'user'"
-          [openmlTaskId]="openmlTaskId"
-        ></lib-source-badge>
-      </p>
-      <lib-data-dictionary [dictionaryData]="dataDictionary"></lib-data-dictionary>
-    }
-  </section>
-
-  <section class="results-section">
     <p class="section-subtitle">
-      Pulsando el siguiente botón podrás descargar un CSV con los resultados de tus predicciones
-      para analizarlos con más detalle.
-    </p>
-    <lib-prediction-csv-export
-      [results]="predictionResults"
-      [projectId]="projectId"
-    ></lib-prediction-csv-export>
-  </section>
-
-  <section class="results-section">
-    <p class="section-subtitle">
-      Despliega para ver los resultados de tus predicciones en formato tabla.
+      {{
+        predictionResults.length === 1
+          ? 'Una predicción'
+          : predictionResults.length + ' predicciones'
+      }}
+      del modelo.
       <lib-source-badge kind="ai"></lib-source-badge>
     </p>
     @if (uncertaintySummary) {
@@ -55,7 +23,7 @@
         class="prediction-table-toggle"
         (click)="togglePredictionTable()"
         [attr.aria-expanded]="isTableExpanded"
-        aria-label="Mostrar u ocultar resultados de prediccion"
+        aria-label="Mostrar u ocultar resultados de predicción"
       >
         <span>Resultados de predicción</span>
         <span class="toggle-indicator" [class.open]="isTableExpanded">
@@ -68,10 +36,47 @@
           <lib-prediction-table
             [results]="predictionResults"
             [showExplain]="!isTimeSeriesProblem"
+            [explainingRowId]="explainingRowId"
             (explainRow)="explainRow.emit($event)"
           ></lib-prediction-table>
         </div>
       }
     </div>
   </section>
+
+  <section class="results-section">
+    <p class="section-subtitle">Llévate los resultados para analizarlos con más detalle.</p>
+    <lib-prediction-csv-export
+      [results]="predictionResults"
+      [projectId]="projectId"
+    ></lib-prediction-csv-export>
+  </section>
+
+  @if (isOpenML || hasDataDictionaryContent) {
+    <section class="results-section">
+      @if (isOpenML) {
+        <p class="section-subtitle">
+          A continuación tienes la descripción global del dataset de OpenML.
+          <lib-source-badge kind="openml" [openmlTaskId]="openmlTaskId"></lib-source-badge>
+        </p>
+        <lib-dataset-summary-card
+          [datasetDescription]="datasetDescription"
+          [datasetAttributes]="datasetAttributes"
+          [taskId]="openmlTaskId"
+        ></lib-dataset-summary-card>
+      }
+
+      @if (hasDataDictionaryContent) {
+        <p class="section-subtitle">
+          A continuación, encontrarás un diccionario de datos con la descripción de cada columna de
+          tu dataset para ayudarte a interpretar los resultados.
+          <lib-source-badge
+            [kind]="isOpenML ? 'openml' : 'user'"
+            [openmlTaskId]="openmlTaskId"
+          ></lib-source-badge>
+        </p>
+        <lib-data-dictionary [dictionaryData]="dataDictionary"></lib-data-dictionary>
+      }
+    </section>
+  }
 </div>

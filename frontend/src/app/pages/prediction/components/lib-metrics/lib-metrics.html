@@ -5,13 +5,13 @@
         <div class="kpi-header">
           <div class="icon-wrapper bg-green"><mat-icon>check_circle</mat-icon></div>
           <span class="kpi-title"
-            ><lib-term label="Exactitud (Accuracy)" key="exactitud"></lib-term
+            ><lib-term label="Exactitud (accuracy)" key="exactitud"></lib-term
           ></span>
         </div>
         <div class="kpi-body">
-          <span class="kpi-value">{{ (metricsData.accuracy ?? 0) * 100 | number: '1.1-2' }}%</span>
+          <span class="kpi-value">{{ (metricsData.accuracy ?? 0) * 100 | number: '1.1-2' }} %</span>
         </div>
-        <div class="kpi-footer"><span>Porcentaje total de aciertos del modelo.</span></div>
+        <div class="kpi-footer"><span>Porcentaje de aciertos del modelo.</span></div>
       </div>
 
       <div class="kpi-card">
@@ -31,13 +31,13 @@
         <div class="kpi-header">
           <div class="icon-wrapper bg-green"><mat-icon>check_circle</mat-icon></div>
           <span class="kpi-title"
-            ><lib-term label="Exactitud (Accuracy)" key="exactitud"></lib-term
+            ><lib-term label="Exactitud (accuracy)" key="exactitud"></lib-term
           ></span>
         </div>
         <div class="kpi-body">
-          <span class="kpi-value">{{ (metricsData.accuracy ?? 0) * 100 | number: '1.1-2' }}%</span>
+          <span class="kpi-value">{{ (metricsData.accuracy ?? 0) * 100 | number: '1.1-2' }} %</span>
         </div>
-        <div class="kpi-footer"><span>Porcentaje total de aciertos del modelo.</span></div>
+        <div class="kpi-footer"><span>Porcentaje de aciertos del modelo.</span></div>
       </div>
     }
 
@@ -46,26 +46,30 @@
         <div class="kpi-header">
           <div class="icon-wrapper bg-blue"><mat-icon>insights</mat-icon></div>
           <span class="kpi-title"
-            ><lib-term label="R² (Coef. Determinación)" key="r2"></lib-term
+            ><lib-term label="R² (coef. de determinación)" key="r2"></lib-term
           ></span>
         </div>
         <div class="kpi-body">
           <span class="kpi-value">{{ metricsData.r2 | number: '1.2-4' }}</span>
         </div>
-        <div class="kpi-footer"><span>Explicabilidad del modelo. (Ideal: 1.0)</span></div>
+        <div class="kpi-footer">
+          <span>Parte de la variación que explica el modelo (ideal: 1).</span>
+        </div>
       </div>
 
       <div class="kpi-card">
         <div class="kpi-header">
           <div class="icon-wrapper bg-red"><mat-icon>error_outline</mat-icon></div>
           <span class="kpi-title"
-            ><lib-term label="RMSE (Error Cuadrático)" key="rmse"></lib-term
+            ><lib-term label="RMSE (error cuadrático medio)" key="rmse"></lib-term
           ></span>
         </div>
         <div class="kpi-body">
           <span class="kpi-value">{{ metricsData.rmse | number: '1.0-2' }}</span>
         </div>
-        <div class="kpi-footer"><span>Margen de error promedio de las predicciones.</span></div>
+        <div class="kpi-footer">
+          <span>Error típico de las predicciones, en las unidades del dato.</span>
+        </div>
       </div>
     }
 
@@ -74,7 +78,7 @@
         <div class="kpi-header">
           <div class="icon-wrapper bg-orange"><mat-icon>straighten</mat-icon></div>
           <span class="kpi-title"
-            ><lib-term label="MAE (Error Absoluto Medio)" key="mae"></lib-term
+            ><lib-term label="MAE (error absoluto medio)" key="mae"></lib-term
           ></span>
         </div>
         <div class="kpi-body">
@@ -87,11 +91,11 @@
         <div class="kpi-header">
           <div class="icon-wrapper bg-teal"><mat-icon>percent</mat-icon></div>
           <span class="kpi-title"
-            ><lib-term label="MAPE (Error Porcentual)" key="mape"></lib-term
+            ><lib-term label="MAPE (error porcentual medio)" key="mape"></lib-term
           ></span>
         </div>
         <div class="kpi-body">
-          <span class="kpi-value">{{ (metricsData.mape ?? 0) * 100 | number: '1.1-2' }}%</span>
+          <span class="kpi-value">{{ (metricsData.mape ?? 0) * 100 | number: '1.1-2' }} %</span>
         </div>
         <div class="kpi-footer"><span>Error promedio en formato porcentaje.</span></div>
       </div>

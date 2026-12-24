@@ -1,7 +1,7 @@
 {
-  "label": "M2: experimentos, configuración y progreso (configuración por defecto)",
-  "date": "2026-12-02 04:13 UTC",
-  "machine": "Linux x86_64, Python 3.12.3",
+  "label": "Partición estratificada y tipo de problema explícito",
+  "date": "2026-12-24 08:43 UTC",
+  "machine": "Windows AMD64, Python 3.10.11",
   "config": {
     "presets": "medium_quality",
     "time_limit": null,
@@ -19,10 +19,10 @@
       "train_rows": 455,
       "test_rows": 114,
       "metric": "roc_auc",
-      "value": 0.99737962659679,
-      "seconds": 11.0,
+      "value": 0.9940476190476191,
+      "seconds": 16.5,
       "best_model": "WeightedEnsemble_L2",
-      "models": 11
+      "models": 12
     },
     {
       "task": "wine",
@@ -31,9 +31,9 @@
       "test_rows": 36,
       "metric": "accuracy",
       "value": 1.0,
-      "seconds": 4.6,
+      "seconds": 12.2,
       "best_model": "WeightedEnsemble_L2",
-      "models": 11
+      "models": 12
     },
     {
       "task": "diabetes",
@@ -41,10 +41,10 @@
       "train_rows": 353,
       "test_rows": 89,
       "metric": "rmse",
-      "value": 53.4143343254202,
-      "seconds": 3.5,
+      "value": 53.41408412868015,
+      "seconds": 8.7,
       "best_model": "WeightedEnsemble_L2",
-      "models": 9
+      "models": 10
     },
     {
       "task": "synthetic_series",
@@ -52,10 +52,10 @@
       "train_rows": 600,
       "test_rows": 72,
       "metric": "rmse",
-      "value": 1.7309325386229955,
-      "seconds": 84.7,
+      "value": 1.7309325386225525,
+      "seconds": 122.7,
       "best_model": "WeightedEnsemble",
-      "models": 7
+      "models": 8
     }
   ]
 }

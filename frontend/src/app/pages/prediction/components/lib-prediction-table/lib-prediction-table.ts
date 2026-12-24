@@ -3,19 +3,46 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { BatchPredictionRow } from '../../../../core/interfaces/prediction.interface';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+
+/** Rows drawn at a time: thousands of them would freeze the page. */
+export const TABLE_PAGE = 100;
 
 @Component({
   // eslint-disable-next-line @angular-eslint/component-selector
   selector: 'lib-prediction-table',
   standalone: true,
-  imports: [MatIconModule, MatButtonModule, LibTerm],
+  imports: [MatIconModule, MatButtonModule, MatProgressSpinnerModule, LibTerm],
   templateUrl: './lib-prediction-table.html',
   styleUrl: './lib-prediction-table.scss',
 })
 export class LibPredictionTable {
-  @Input() results: BatchPredictionRow[] = [];
+  @Input() set results(value: BatchPredictionRow[]) {
+    this._results = value;
+    this.shown = TABLE_PAGE;
+  }
+  get results(): BatchPredictionRow[] {
+    return this._results;
+  }
+  private _results: BatchPredictionRow[] = [];
   @Input() showExplain = true;
+  /** Row whose explanation is on its way. */
+  @Input() explainingRowId: number | null = null;
   @Output() explainRow = new EventEmitter<number>();
+
+  shown = TABLE_PAGE;
+
+  get visibleRows(): BatchPredictionRow[] {
+    return this._results.slice(0, this.shown);
+  }
+
+  get remaining(): number {
+    return Math.max(0, this._results.length - this.shown);
+  }
+
+  showMore(): void {
+    this.shown += TABLE_PAGE;
+  }
 
   get hasConfidence(): boolean {
     return this.results.some((r) => r.confidence !== null);

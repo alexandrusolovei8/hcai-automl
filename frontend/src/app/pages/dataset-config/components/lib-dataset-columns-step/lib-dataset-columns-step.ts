@@ -37,13 +37,13 @@ export class LibDatasetColumnsStep {
 
   get openMLHintMessage(): string {
     const help = this.datasetDescription
-      ? ' Puede apoyarse en la descripción general del dataset que aparece debajo.'
+      ? ' Puedes apoyarte en la descripción general del dataset que aparece debajo.'
       : '';
     if (this.describedColumns === 0) {
-      return `Escriba usted lo que significa cada columna.${help}`;
+      return `Escribe tú lo que significa cada columna.${help}`;
     }
     return (
-      'Revíselas antes de continuar: las escribe el autor del dataset en texto libre y pueden ' +
+      'Revísalas antes de continuar: las escribe el autor del dataset en texto libre y pueden ' +
       `estar incompletas o ser poco claras.${help}`
     );
   }

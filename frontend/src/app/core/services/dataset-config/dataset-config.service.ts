@@ -20,6 +20,11 @@ import {
 } from '../../interfaces/dataset-config.interface';
 import { Observable } from 'rxjs';
 import { TrainingConfig } from '../../interfaces/experiment.interface';
+import {
+  LoadedSample,
+  LoadedSampleDTO,
+  SampleDataset,
+} from '../../interfaces/sample-dataset.interface';
 import { ExperimentMapper } from '../experiments/experiment.mapper';
 
 @Injectable({
@@ -43,6 +48,17 @@ export class DatasetConfigService {
         params: { task_id: taskId },
       })
       .pipe(map((dto) => OpenMLColumnsMapper.mapToDomain(dto)));
+  }
+
+  getSamples(): Observable<SampleDataset[]> {
+    return this._http.get<SampleDataset[]>(`${this._baseUrl}/dataset/samples`);
+  }
+
+  /** Copies a bundled example to the user's files; returns the form filled in. */
+  loadSample(key: string): Observable<LoadedSample> {
+    return this._http
+      .post<LoadedSampleDTO>(`${this._baseUrl}/dataset/samples/${key}/load`, {})
+      .pipe(map((dto) => ProjectMapper.toLoadedSample(dto)));
   }
 
   saveDatasetConfiguration(configData: ProjectConfiguration): Observable<SaveConfigResult> {

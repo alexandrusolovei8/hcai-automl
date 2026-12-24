@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { signal } from '@angular/core';
 import { of, throwError } from 'rxjs';
 import { AuthService } from '../../core/services/auth/auth.service';
 import { GlossaryService } from '../../core/services/glossary/glossary.service';
@@ -13,6 +14,8 @@ describe('glossary helpers', () => {
     ]);
     expect(merged).toHaveLength(BUILT_IN_GLOSSARY.length + 1);
     expect(merged.some((e) => e.term === 'Hiperparámetro')).toBe(true);
+    // Written for the level of the user, so it wins over the general one.
+    expect(merged.find((e) => e.term === 'RMSE')?.definition).toBe('duplicado');
   });
 
   it('searches names, aliases and definitions without accents', () => {
@@ -29,14 +32,16 @@ describe('glossary helpers', () => {
 describe('Help', () => {
   let fixture: ComponentFixture<Help>;
   const getGlossary = vi.fn();
+  const level = signal('Bajo');
 
   beforeEach(async () => {
     getGlossary.mockReset();
+    level.set('Bajo');
     await TestBed.configureTestingModule({
       imports: [Help],
       providers: [
         { provide: GlossaryService, useValue: { getGlossary } },
-        { provide: AuthService, useValue: { getUserExpLevel: () => 'Bajo' } },
+        { provide: AuthService, useValue: { getUserExpLevel: () => level() } },
       ],
     }).compileComponents();
   });
@@ -56,6 +61,17 @@ describe('Help', () => {
     fixture.componentInstance.query.set('zzz');
     fixture.detectChanges();
     expect(host.querySelector('.empty')?.textContent).toContain('zzz');
+  });
+
+  it('loads the definitions of the new level when the user switches', () => {
+    getGlossary.mockImplementation((l: string) => of([{ term: 'RMSE', definition: `Para ${l}` }]));
+    fixture = TestBed.createComponent(Help);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.textContent).toContain('Para Bajo');
+    level.set('Alto');
+    fixture.detectChanges();
+    expect(fixture.nativeElement.textContent).toContain('Para Alto');
+    expect(fixture.nativeElement.textContent).not.toContain('Para Bajo');
   });
 
   it('keeps the built-in terms when the stored glossary fails', () => {

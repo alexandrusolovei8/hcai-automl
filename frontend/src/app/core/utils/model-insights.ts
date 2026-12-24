@@ -279,6 +279,10 @@ export function comparabilityWarning(experiments: ComparableExperiment[]): strin
     if (splits.size > 1) {
       return 'La semilla o el % de test cambian entre estos experimentos: cada uno se evaluó con filas distintas y la comparación es orientativa. Para comparar de forma justa, usa la misma semilla y el mismo % de test.';
     }
+    // Same seed, but older versions of the app split the rows in another way.
+    if (new Set(experiments.map((e) => e.evaluation?.stratified ?? false)).size > 1) {
+      return 'Estos experimentos se entrenaron con versiones distintas de la aplicación, que separan el conjunto de test de otra forma: la comparación es orientativa. Entrena otra vez el más antiguo para compararlos de forma justa.';
+    }
   }
   if (source === 'last_steps') {
     const horizons = new Set(experiments.map((e) => e.evaluation?.predictionLength ?? null));

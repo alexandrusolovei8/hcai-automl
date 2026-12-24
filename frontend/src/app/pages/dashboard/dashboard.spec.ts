@@ -1,8 +1,10 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { MatDialog } from '@angular/material/dialog';
 import { provideRouter } from '@angular/router';
 import { of, throwError } from 'rxjs';
 import { ExperimentSummary, ProjectOverview } from '../../core/interfaces/experiment.interface';
 import { ExperimentsService } from '../../core/services/experiments/experiments.service';
+import { NotificationService } from '../../core/services/notification.service';
 import { ApiTokensService } from '../../core/services/api-tokens/api-tokens.service';
 import { Dashboard, DASHBOARD_PROJECTS, latestExperiment, metricText } from './dashboard';
 
@@ -50,18 +52,55 @@ describe('Dashboard', () => {
   let fixture: ComponentFixture<Dashboard>;
   const listProjects = vi.fn();
   const list = vi.fn();
+  const deleteProject = vi.fn();
+  const answer = vi.fn();
 
   beforeEach(async () => {
     listProjects.mockReset();
     list.mockReset();
+    deleteProject.mockReset();
+    answer.mockReset();
+    localStorage.clear();
     await TestBed.configureTestingModule({
       imports: [Dashboard],
       providers: [
         provideRouter([]),
-        { provide: ExperimentsService, useValue: { listProjects, list } },
+        { provide: ExperimentsService, useValue: { listProjects, list, deleteProject } },
+        { provide: NotificationService, useValue: { showNotification: vi.fn() } },
         { provide: ApiTokensService, useValue: { list: () => of([]) } },
       ],
-    }).compileComponents();
+    })
+      .overrideProvider(MatDialog, {
+        useValue: { open: () => ({ afterClosed: () => of(answer()) }) },
+      })
+      .compileComponents();
+  });
+
+  const clickDelete = () => {
+    listProjects.mockReturnValue(of([project(4)]));
+    list.mockReturnValue(of([experiment(1, 1)]));
+    fixture = TestBed.createComponent(Dashboard);
+    fixture.detectChanges();
+    (fixture.nativeElement as HTMLElement)
+      .querySelector<HTMLButtonElement>('[aria-label="Borrar Proyecto 4"]')!
+      .click();
+    fixture.detectChanges();
+  };
+
+  it('deletes a project after asking, and forgets it as the selected one', () => {
+    localStorage.setItem('selectedProjectId', '4');
+    answer.mockReturnValue(true);
+    deleteProject.mockReturnValue(of(undefined));
+    clickDelete();
+    expect(deleteProject).toHaveBeenCalledWith(4);
+    expect(localStorage.getItem('selectedProjectId')).toBeNull();
+    expect(listProjects).toHaveBeenCalledTimes(2);
+  });
+
+  it('deletes nothing when the user says no', () => {
+    answer.mockReturnValue(false);
+    clickDelete();
+    expect(deleteProject).not.toHaveBeenCalled();
   });
 
   it('shows the newest projects first, each with its last training', () => {
@@ -85,7 +124,11 @@ describe('Dashboard', () => {
     listProjects.mockReturnValue(of([]));
     fixture = TestBed.createComponent(Dashboard);
     fixture.detectChanges();
-    expect((fixture.nativeElement as HTMLElement).querySelector('.empty-state')).not.toBeNull();
+    const empty = (fixture.nativeElement as HTMLElement).querySelector('.empty-state')!;
+    const example = Array.from(empty.querySelectorAll('a')).find((a) =>
+      a.textContent?.includes('Probar con un ejemplo'),
+    );
+    expect(example?.getAttribute('href')).toBe('/entrenamiento?ejemplo=riesgo_crediticio');
   });
 
   it('shows an error when the projects cannot be loaded', () => {

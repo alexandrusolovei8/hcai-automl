@@ -13,7 +13,7 @@ export const AI_QUESTIONS: QuizQuestion[] = [
   },
   {
     id: '2',
-    text: 'A partir de este conjunto de características, usted quiere predecir el precio del coche: color, km, altura, peso, año, marca, longitud, caja de cambios y tamaño de las ruedas. ¿Cuáles de estas características utilizaría para predecir el precio de un automóvil?',
+    text: 'A partir de este conjunto de características, quieres predecir el precio del coche: color, km, altura, peso, año, marca, longitud, caja de cambios y tamaño de las ruedas. ¿Cuáles de estas características utilizarías para predecirlo?',
     options: [
       { value: 'a', label: 'Color, altura y marca' },
       { value: 'b', label: 'Marca, año y km' },
@@ -24,7 +24,7 @@ export const AI_QUESTIONS: QuizQuestion[] = [
   },
   {
     id: '3',
-    text: 'Supongamos que tiene un conjunto de datos de uso de energía para casas con las siguientes columnas: metros cuadrados, ubicación, año de construcción y kilovatios-hora usados por año. ¿Qué tipo de aprendizaje automático utilizaría en este caso?',
+    text: 'Supongamos que tienes un conjunto de datos de uso de energía para casas con las siguientes columnas: metros cuadrados, ubicación, año de construcción y kilovatios-hora usados por año. ¿Qué tipo de aprendizaje automático utilizarías en este caso?',
     options: [
       { value: 'a', label: 'Aprendizaje no supervisado' },
       { value: 'b', label: 'Aprendizaje supervisado' },
@@ -33,7 +33,7 @@ export const AI_QUESTIONS: QuizQuestion[] = [
   },
   {
     id: '4',
-    text: 'Supongamos que tiene un conjunto de datos de vuelos con las siguientes columnas: origen, destino, fecha, aerolínea, hora, precio combustible y precio del billete. Selecciona la opción más adecuada para predecir el precio de un billete de avión:',
+    text: 'Supongamos que tienes un conjunto de datos de vuelos con las siguientes columnas: origen, destino, fecha, aerolínea, hora, precio combustible y precio del billete. Selecciona la opción más adecuada para predecir el precio de un billete de avión:',
     options: [
       { value: 'a', label: 'Regresión' },
       { value: 'b', label: 'Clasificación' },

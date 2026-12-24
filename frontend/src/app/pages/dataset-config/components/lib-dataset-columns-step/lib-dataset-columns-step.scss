@@ -1,16 +1,22 @@
 @use '../../../../../variables' as *;
 
 .step-title {
-  margin: $spacing-l $spacing-l $spacing-m;
+  margin: $spacing-px-24 0 $spacing-xs;
+  font-size: $fs-subtitle;
   color: $text-color-dark;
   font-weight: $fw-semi-bold;
+}
+
+.step-intro {
+  margin: 0 0 $spacing-m;
+  color: $text-color-muted;
 }
 
 .openml-hint {
   display: flex;
   flex-direction: column;
   gap: $spacing-m;
-  margin: 0 $spacing-l $spacing-m;
+  margin: 0 0 $spacing-m;
 }
 
 .openml-description-text {

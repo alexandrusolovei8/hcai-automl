@@ -1,15 +1,19 @@
 <div class="page-container">
   <lib-page-header
-    [title]="'Bienvenido/a ' + (userName ?? '')"
-    subtitle="Entrenamiento automatizado de modelos predictivos. En esta pantalla podrá configurar su dataset para utilizarlo posteriormente"
-    [showHelp]="!isExpertUser"
-  >
-    <button header-actions mat-button mat-raised-button (click)="logout()">Cerrar sesión</button>
-  </lib-page-header>
+    [title]="currentStep === 4 && datasetName ? datasetName : 'Nuevo entrenamiento'"
+    subtitle="Prepara tus datos paso a paso y entrena con ellos un modelo que después podrás usar para predecir."
+    [showHelp]="!isExpertUser && currentStep <= 3"
+  ></lib-page-header>
 
   <lib-step-indicator [steps]="trainingSteps" [current]="currentStep"></lib-step-indicator>
 
   @if (currentStep === 1) {
+    <lib-sample-datasets
+      [samples]="samples"
+      [loadingKey]="loadingSampleKey"
+      (chosen)="loadSample($event)"
+    ></lib-sample-datasets>
+
     <lib-dataset-source-card
       [datasetSource]="datasetSource"
       [isOpenML]="isOpenML"
@@ -90,6 +94,7 @@
       [testFile]="testFile"
       [openmlTaskId]="openmlTaskId"
       [canProceedFromStep2]="canProceedFromStep2"
+      [datasetName]="datasetName"
       [datasetScope]="datasetScope"
       [datasetCriticality]="datasetCriticality"
       [isSaving]="isSaving"
@@ -204,7 +209,7 @@
         <div class="retrain-actions">
           <button mat-button type="button" (click)="closeRetrainForm()">Cancelar</button>
           <button
-            mat-raised-button
+            mat-flat-button
             color="primary"
             type="button"
             [disabled]="isStartingRetrain"
@@ -225,6 +230,12 @@
         ></lib-experiments-list>
       }
 
+      @if (trainingStatus === 'ready') {
+        <a card-actions mat-flat-button color="primary" routerLink="/prediccion">
+          <mat-icon>insights</mat-icon>
+          Usar el modelo para predecir
+        </a>
+      }
       @if (!isRetrainFormOpen && trainingProjectId) {
         <button
           card-actions
@@ -239,13 +250,13 @@
       }
       <button
         card-actions
-        mat-raised-button
+        mat-stroked-button
         color="primary"
         type="button"
         (click)="resetForNewDataset()"
       >
         <mat-icon>upload_file</mat-icon>
-        Volver a subir dataset
+        Entrenar con otros datos
       </button>
     </lib-page-card>
   }

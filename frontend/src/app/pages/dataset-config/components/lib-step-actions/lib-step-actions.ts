@@ -19,6 +19,7 @@ export class LibStepActions {
   @Input() testFile: File | null = null;
   @Input() openmlTaskId = '';
   @Input() canProceedFromStep2 = false;
+  @Input() datasetName = '';
   @Input() datasetScope = '';
   @Input() datasetCriticality = '';
   @Input() isSaving = false;
@@ -30,4 +31,30 @@ export class LibStepActions {
   @Output() nextFromOpenML = new EventEmitter<void>();
   @Output() nextFromColumns = new EventEmitter<void>();
   @Output() finalize = new EventEmitter<void>();
+
+  get canLoadColumns(): boolean {
+    if (this.isLoadingColumns) return false;
+    if (this.datasetSource === 'openml') return !!this.openmlTaskId;
+    return !!this.userFile && (this.datasetSource !== 'two_files' || !!this.testFile);
+  }
+
+  get loadingLabel(): string {
+    return this.datasetSource === 'openml' ? 'Leyendo OpenML…' : 'Subiendo y leyendo…';
+  }
+
+  /** What step 3 still needs, in words, or null when training can start. */
+  get missingFields(): string | null {
+    const missing = [
+      this.datasetName.trim() ? null : 'el nombre',
+      this.datasetScope.trim() ? null : 'el ámbito',
+      this.datasetCriticality ? null : 'la criticidad',
+    ].filter((field) => field !== null);
+    if (!missing.length) return null;
+    const last = missing.pop();
+    return missing.length ? `${missing.join(', ')} y ${last}` : `${last}`;
+  }
+
+  loadColumns(): void {
+    (this.datasetSource === 'openml' ? this.nextFromOpenML : this.nextFromFile).emit();
+  }
 }

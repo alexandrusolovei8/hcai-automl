@@ -27,38 +27,22 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
   styleUrl: './lib-table.scss',
 })
 export class LibTable extends LibTableDirective {
-  selectedTarget: ColumnDefinition | null = null;
-  selectedTimeColumn: ColumnDefinition | null = null;
-  selectedIdColumns: ColumnDefinition[] = [];
+  // The roles live in the columns themselves: they may come already marked
+  // (OpenML's label, a bundled example, going back a step).
 
   setTarget(element: ColumnDefinition) {
-    if (this.selectedTarget) this.selectedTarget.isTarget = false;
-
-    element.isTarget = true;
-    this.selectedTarget = element;
+    for (const column of this.columns) column.isTarget = column === element;
     this.targetChanged.emit(element);
   }
 
   setTimeColumn(element: ColumnDefinition) {
-    if (this.selectedTimeColumn) this.selectedTimeColumn.isTimeColumn = false;
-    element.isTimeColumn = true;
-    this.selectedTimeColumn = element;
+    for (const column of this.columns) column.isTimeColumn = column === element;
     this.timeColumnChanged.emit(element);
   }
 
   setIdColumn(element: ColumnDefinition, checked: boolean) {
-    if (checked) {
-      element.isIdColumn = true;
-      // add if not present
-      if (!this.selectedIdColumns.find((c) => c.columnName === element.columnName)) {
-        this.selectedIdColumns.push(element);
-      }
-    } else {
-      element.isIdColumn = false;
-      this.selectedIdColumns = this.selectedIdColumns.filter(
-        (c) => c.columnName !== element.columnName,
-      );
-    }
-    this.idColumnChanged.emit(this.selectedIdColumns.length ? this.selectedIdColumns : null);
+    element.isIdColumn = checked;
+    const selected = this.columns.filter((column) => column.isIdColumn);
+    this.idColumnChanged.emit(selected.length ? selected : null);
   }
 }

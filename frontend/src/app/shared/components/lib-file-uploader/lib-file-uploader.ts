@@ -1,7 +1,8 @@
 /* eslint-disable @angular-eslint/component-selector */
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, inject, Input, Output } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
+import { NotificationService } from '../../../core/services/notification.service';
 
 @Component({
   selector: 'lib-file-uploader',
@@ -12,9 +13,10 @@ import { MatIconModule } from '@angular/material/icon';
 })
 export class LibFileUploader {
   private static _nextId = 0;
+  private readonly _notifications = inject(NotificationService);
   inputId = `file-input-${LibFileUploader._nextId++}`;
 
-  @Input() label = 'Seleccionar Archivo';
+  @Input() label = 'Seleccionar archivo';
   @Input() accept = '.csv';
   @Input() disabled = false;
   @Input() currentFile: File | null = null;
@@ -47,10 +49,11 @@ export class LibFileUploader {
       });
 
     if (!isAccepted) {
-      // Mostrar alerta simple al usuario indicando formato no válido
-      // Mensaje en español según petición del proyecto
-      // No emitimos el archivo ni lo guardamos
-      alert('Formato no válido. Por favor suba el archivo otra vez con un formato permitido.');
+      this._notifications.showNotification(
+        `Formato no válido. Sube un archivo ${acceptList.join(', ')}.`,
+        'Cerrar',
+        5000,
+      );
       event.target.value = '';
       return;
     }
