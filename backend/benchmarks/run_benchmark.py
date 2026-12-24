@@ -146,7 +146,11 @@ def _run_time_series(task: str, df: pd.DataFrame, config, workdir) -> dict:
 
 def run_suite(config: TrainingConfig, openml_tasks: list[int]) -> list[dict]:
     results = []
-    with tempfile.TemporaryDirectory(prefix="benchmark_") as tmp:
+    # Windows cannot delete the log file AutoGluon still holds open; the system
+    # clears its temporary folder later.
+    with tempfile.TemporaryDirectory(
+        prefix="benchmark_", ignore_cleanup_errors=True
+    ) as tmp:
         workdir = Path(tmp)
         for task, loader in [
             ("breast_cancer", datasets.load_breast_cancer),
