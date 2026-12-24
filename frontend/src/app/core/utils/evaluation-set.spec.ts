@@ -8,6 +8,7 @@ const base: EvaluationSet = {
   testFraction: 0.2,
   predictionLength: null,
   fromTestFile: false,
+  stratified: true,
 };
 
 describe('describeEvaluationSet', () => {

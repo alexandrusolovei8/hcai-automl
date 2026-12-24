@@ -1,33 +1,35 @@
-<lib-page-card title="Para finalizar rellene los siguientes campos">
+<lib-page-card title="Describe tu proyecto">
   <div class="form-section-group">
-    <mat-form-field appearance="fill" class="input">
-      <mat-label>De un nombre para su dataset</mat-label>
+    <mat-form-field appearance="outline" class="input">
+      <mat-label>Nombre del proyecto</mat-label>
       <input
         matInput
         type="text"
+        required
+        maxlength="120"
         [(ngModel)]="datasetName"
         (ngModelChange)="datasetNameChange.emit($event)"
       />
     </mat-form-field>
-    <mat-form-field appearance="fill" class="input">
-      <mat-label>Indique a continuación el ámbito de su dataset</mat-label>
+    <mat-form-field appearance="outline" class="input">
+      <mat-label>Ámbito</mat-label>
       <input
         matInput
         type="text"
         [(ngModel)]="datasetScope"
         (ngModelChange)="datasetScopeChange.emit($event)"
-        placeholder="Ej: medicina, economía..."
+        placeholder="Ej.: medicina, economía…"
       />
     </mat-form-field>
-    <mat-form-field appearance="fill" class="input">
-      <mat-label>Indique a continuación el nivel de criticidad de su dataset</mat-label>
+    <mat-form-field appearance="outline" class="input">
+      <mat-label>Criticidad: ¿qué pasa si el modelo se equivoca?</mat-label>
       <mat-select
         [(ngModel)]="datasetCriticality"
         (ngModelChange)="datasetCriticalityChange.emit($event)"
       >
-        <mat-option value="low">Baja (Sin impacto en personas o recursos)</mat-option>
-        <mat-option value="medium">Media (Impacto económico o funcional)</mat-option>
-        <mat-option value="high">Alta (Impacto en salud, seguridad o legalidad)</mat-option>
+        <mat-option value="low">Baja (sin impacto en personas o recursos)</mat-option>
+        <mat-option value="medium">Media (impacto económico o funcional)</mat-option>
+        <mat-option value="high">Alta (impacto en salud, seguridad o legalidad)</mat-option>
       </mat-select>
     </mat-form-field>
   </div>

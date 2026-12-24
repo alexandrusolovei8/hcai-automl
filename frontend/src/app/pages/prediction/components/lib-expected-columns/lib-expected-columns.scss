@@ -8,12 +8,6 @@
   display: flex;
   align-items: center;
   margin-bottom: 0;
-
-  button {
-    min-height: $spacing-px-40;
-    border-radius: $border-radius-md;
-    box-shadow: 0 $spacing-px-2 $spacing-px-6 $shadow-card-hover;
-  }
 }
 
 .dictionary-content {
@@ -24,7 +18,6 @@
   background-color: $background-info-soft;
   border-left: $spacing-px-4 solid $primary-color;
   border-radius: $border-radius-sm;
-  // Animación suave de entrada
   animation: fadeIn 0.3s ease-in-out;
 
   .instruction-text {

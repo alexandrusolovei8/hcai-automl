@@ -17,8 +17,21 @@
 } @else if (!rows().length) {
   <div class="empty-state">
     <mat-icon aria-hidden="true">rocket_launch</mat-icon>
-    <p>Todavía no tienes proyectos. Sube un CSV y entrena tu primer modelo.</p>
-    <a mat-stroked-button routerLink="/entrenamiento">Empezar</a>
+    <h2>Entrena tu primer modelo</h2>
+    <p>
+      Sube un CSV con tus datos, o prueba con un ejemplo: solicitudes de crédito, con su análisis
+      por grupos y la explicación de cada predicción.
+    </p>
+    <div class="empty-actions">
+      <a
+        mat-flat-button
+        color="primary"
+        routerLink="/entrenamiento"
+        [queryParams]="{ ejemplo: 'riesgo_crediticio' }"
+        >Probar con un ejemplo</a
+      >
+      <a mat-stroked-button color="primary" routerLink="/entrenamiento">Usar mis datos</a>
+    </div>
   </div>
 } @else {
   <ul class="project-grid" aria-label="Proyectos recientes">
@@ -43,12 +56,32 @@
         }
 
         <div class="actions">
+          @if (row.latest) {
+            <a
+              mat-button
+              routerLink="/entrenamiento"
+              [queryParams]="{ proyecto: row.project.id }"
+              >{{ row.latest.status === 'ready' ? 'Ver resultados' : 'Abrir' }}</a
+            >
+          }
           @if (row.project.experiments > 1) {
             <a mat-button routerLink="/experimentos">Comparar</a>
           }
           @if (row.project.activeExperimentId !== null) {
-            <a mat-button routerLink="/prediccion">Predecir</a>
+            <a mat-button routerLink="/prediccion" (click)="rememberProject(row.project.id)"
+              >Predecir</a
+            >
           }
+          <button
+            mat-icon-button
+            type="button"
+            class="delete"
+            [disabled]="deletingId() !== null"
+            [attr.aria-label]="'Borrar ' + row.project.name"
+            (click)="deleteProject(row.project)"
+          >
+            <mat-icon>delete_outline</mat-icon>
+          </button>
         </div>
       </li>
     }

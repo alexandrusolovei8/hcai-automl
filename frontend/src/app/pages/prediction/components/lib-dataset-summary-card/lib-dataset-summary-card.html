@@ -3,9 +3,9 @@
     <div class="summary-header">
       <mat-icon class="summary-icon">description</mat-icon>
       <div>
-        <p class="summary-title">Descripcion del dataset</p>
+        <p class="summary-title">Descripción del dataset</p>
         @if (taskId) {
-          <p class="summary-subtitle">OpenML task id: {{ taskId }}</p>
+          <p class="summary-subtitle">Tarea de OpenML: {{ taskId }}</p>
         }
       </div>
     </div>
@@ -30,7 +30,7 @@
           </p>
         }
       } @else {
-        <p class="summary-placeholder">Este dataset no incluye una descripcion global en OpenML.</p>
+        <p class="summary-placeholder">Este dataset no incluye una descripción global en OpenML.</p>
       }
     </div>
   </div>

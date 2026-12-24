@@ -14,78 +14,60 @@
   }
 
   @if (currentStep === 1) {
-    @if (datasetSource === 'file') {
-      <button
-        class="nav-button nav-button--next"
-        mat-raised-button
-        color="primary"
-        [disabled]="!userFile || isLoadingColumns"
-        (click)="nextFromFile.emit()"
-        type="button"
-      >
-        @if (isLoadingColumns) {
-          Subiendo y leyendo… <mat-icon class="spin">autorenew</mat-icon>
-        } @else {
-          Siguiente <mat-icon>arrow_forward</mat-icon>
-        }
-      </button>
-    }
-    @if (datasetSource === 'two_files') {
-      <button
-        class="nav-button nav-button--next"
-        mat-raised-button
-        color="primary"
-        [disabled]="!userFile || !testFile || isLoadingColumns"
-        (click)="nextFromFile.emit()"
-        type="button"
-      >
-        @if (isLoadingColumns) {
-          Subiendo y leyendo… <mat-icon class="spin">autorenew</mat-icon>
-        } @else {
-          Siguiente <mat-icon>arrow_forward</mat-icon>
-        }
-      </button>
-    }
-    @if (datasetSource === 'openml') {
-      <button
-        class="nav-button nav-button--next"
-        mat-raised-button
-        color="primary"
-        [disabled]="!openmlTaskId"
-        (click)="nextFromOpenML.emit()"
-        type="button"
-      >
-        Siguiente <mat-icon>arrow_forward</mat-icon>
-      </button>
-    }
+    <button
+      class="nav-button nav-button--next"
+      mat-flat-button
+      color="primary"
+      [disabled]="!canLoadColumns"
+      (click)="loadColumns()"
+      type="button"
+    >
+      {{ isLoadingColumns ? loadingLabel : 'Siguiente' }}
+      <mat-icon iconPositionEnd [class.spin]="isLoadingColumns">{{
+        isLoadingColumns ? 'autorenew' : 'arrow_forward'
+      }}</mat-icon>
+    </button>
   }
   @if (isLoadingColumns) {
     <p class="visually-hidden" role="status">
-      Subiendo y leyendo los archivos. Con archivos grandes puede tardar un poco.
+      {{
+        datasetSource === 'openml'
+          ? 'Leyendo la tarea de OpenML. La primera vez puede tardar un poco.'
+          : 'Subiendo y leyendo los archivos. Con archivos grandes puede tardar un poco.'
+      }}
     </p>
   }
   @if (currentStep === 2) {
     <button
       class="nav-button nav-button--next"
-      mat-raised-button
+      mat-flat-button
       color="primary"
       [disabled]="!canProceedFromStep2"
       (click)="nextFromColumns.emit()"
       type="button"
     >
-      Siguiente <mat-icon>arrow_forward</mat-icon>
+      Siguiente <mat-icon iconPositionEnd>arrow_forward</mat-icon>
     </button>
   }
   @if (currentStep === 3) {
-    <button
-      class="nav-button nav-button--next"
-      mat-raised-button
-      color="primary"
-      [disabled]="!datasetScope || !datasetCriticality || isSaving"
-      (click)="finalize.emit()"
-      type="button"
-    >
-      Finalizar configuración <mat-icon>check</mat-icon>
-    </button>
+    <div class="finalize">
+      @if (missingFields; as missing) {
+        <p class="missing" id="missing-fields">Para empezar, completa: {{ missing }}.</p>
+      }
+      <button
+        class="nav-button nav-button--next"
+        mat-flat-button
+        color="primary"
+        [disabled]="!!missingFields || isSaving"
+        [attr.aria-describedby]="missingFields ? 'missing-fields' : null"
+        (click)="finalize.emit()"
+        type="button"
+      >
+        {{ isSaving ? 'Iniciando…' : 'Iniciar entrenamiento' }}
+        <mat-icon iconPositionEnd [class.spin]="isSaving">{{
+          isSaving ? 'autorenew' : 'play_arrow'
+        }}</mat-icon>
+      </button>
+    </div>
   }
 </div>

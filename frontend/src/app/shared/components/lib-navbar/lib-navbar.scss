@@ -2,7 +2,7 @@
 
 .shell {
   display: grid;
-  grid-template-columns: 220px minmax(0, 1fr);
+  grid-template-columns: 248px minmax(0, 1fr);
   min-height: 100vh;
 }
 
@@ -10,10 +10,15 @@
   position: sticky;
   top: 0;
   align-self: start;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-px-20;
+  box-sizing: border-box;
   height: 100vh;
-  padding: $spacing-m $spacing-s;
+  padding: $spacing-px-20 $spacing-px-12 $spacing-px-12;
   border-right: $border-width-thin solid $border-color;
   background: $background-light;
+  overflow-y: auto;
 
   ul {
     display: flex;
@@ -25,23 +30,48 @@
   }
 }
 
+.brand {
+  display: flex;
+  align-items: center;
+  gap: $spacing-px-10;
+  padding: 0 $spacing-s;
+  color: $text-color-title;
+  font-family: $font-family-heading;
+  font-weight: $fw-bold;
+  text-decoration: none;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: $border-radius-md;
+  background: $primary-color;
+  color: $text-color-inverse;
+
+  mat-icon {
+    width: 20px;
+    height: 20px;
+    font-size: 20px;
+  }
+}
+
 .nav-link {
   display: flex;
   align-items: center;
-  gap: $spacing-s;
-  padding: $spacing-s $spacing-m;
+  gap: $spacing-px-12;
+  box-sizing: border-box;
+  padding: $spacing-px-10 $spacing-px-12;
   border-radius: $border-radius-md;
-  color: $text-color-dark;
-  text-decoration: none;
+  color: $text-color-label;
+  font-size: $fs-small;
   font-weight: $fw-semi-bold;
+  text-decoration: none;
 
   &:hover {
     background: $surface-table-hover;
-  }
-
-  &:focus-visible {
-    outline: 2px solid $primary-color;
-    outline-offset: 2px;
+    color: $text-color-dark;
   }
 
   &.is-active {
@@ -50,39 +80,154 @@
   }
 }
 
-.theme-toggle {
+.nav-footer {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+  margin-top: auto;
+}
+
+.theme-toggle,
+.user-button {
   width: 100%;
-  margin-top: $spacing-m;
   border: none;
   background: none;
-  font: inherit;
+  font-family: inherit;
+  text-align: start;
   cursor: pointer;
 }
 
-.side-nav {
+.training-indicator {
   display: flex;
+  align-items: center;
+  gap: $spacing-px-10;
+  margin-bottom: $spacing-xs;
+  padding: $spacing-px-10 $spacing-px-12;
+  border: $border-width-thin solid $border-info;
+  border-radius: $border-radius-md;
+  background: $background-soft;
+  color: $text-color-dark;
+  font-size: $fs-caption;
+  text-decoration: none;
+
+  &:hover {
+    border-color: $color-info-accent;
+  }
+}
+
+.pulse {
+  flex-shrink: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: $color-info-accent;
+  animation: pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.3;
+    transform: scale(0.75);
+  }
+}
+
+.training-text,
+.user-text {
+  display: flex;
+  flex: 1;
   flex-direction: column;
+  min-width: 0;
+}
+
+.training-name,
+.user-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.avatar {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: $surface-accent-soft;
+  color: $primary-color;
+  font-weight: $fw-bold;
+}
+
+.user-level {
+  color: $text-color-muted;
+  font-size: $fs-caption;
+  font-weight: $fw-normal;
+}
+
+.user-caret {
+  flex-shrink: 0;
+  color: $text-color-muted;
+}
+
+// The menu opens in an overlay, but its content belongs to this component.
+.menu-title {
+  margin: 0;
+  padding: $spacing-px-12 $spacing-m $spacing-xs;
+  color: $text-color-muted;
+  font-size: $fs-caption;
+  font-weight: $fw-semi-bold;
+}
+
+.level-name,
+.level-hint {
+  display: block;
+  line-height: 1.35;
+}
+
+.level-name {
+  font-weight: $fw-semi-bold;
+}
+
+.level-hint {
+  color: $text-color-muted;
+  font-size: $fs-caption;
+}
+
+.level-option {
+  padding-block: $spacing-s;
 }
 
 .content {
+  box-sizing: border-box;
+  width: 100%;
   min-width: 0;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: $spacing-px-28 $spacing-px-32 $spacing-xl;
   outline: none;
-  padding: $spacing-px-24;
 }
 
-@media (max-width: 800px) {
+@media (max-width: 860px) {
   .shell {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
   }
 
   .side-nav {
-    position: static;
+    z-index: 10;
+    flex-direction: row;
+    align-items: center;
+    gap: $spacing-s;
     height: auto;
+    padding: $spacing-s $spacing-px-12;
     border-right: none;
     border-bottom: $border-width-thin solid $border-color;
+    overflow: visible;
 
     ul {
+      flex: 1;
       flex-direction: row;
+      min-width: 0;
       overflow-x: auto;
     }
   }
@@ -91,13 +236,39 @@
     white-space: nowrap;
   }
 
-  .side-nav {
+  .nav-footer {
     flex-direction: row;
     align-items: center;
+    margin: 0;
   }
 
-  .theme-toggle {
+  .theme-toggle,
+  .user-button {
     width: auto;
-    margin-top: 0;
+    padding: $spacing-s;
+  }
+
+  .training-indicator {
+    margin: 0;
+  }
+
+  // Icons only: the names stay available to screen readers.
+  .brand-name,
+  .training-text,
+  .theme-toggle span,
+  .user-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .user-caret {
+    display: none;
+  }
+
+  .content {
+    padding: $spacing-px-20 $spacing-m $spacing-l;
   }
 }

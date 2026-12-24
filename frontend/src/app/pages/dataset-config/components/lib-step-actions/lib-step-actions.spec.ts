@@ -40,4 +40,29 @@ describe('LibStepActions', () => {
     expect(button?.textContent).toContain('Subiendo y leyendo');
     expect(element.querySelector('[role="status"]')?.textContent).toContain('puede tardar');
   });
+
+  it('shows that OpenML is being read and sends one request at a time', () => {
+    const ready = render({ datasetSource: 'openml', openmlTaskId: '31' });
+    const openml = vi.fn();
+    fixture.componentInstance.nextFromOpenML.subscribe(openml);
+    ready.querySelector<HTMLButtonElement>('.nav-button--next')?.click();
+    expect(openml).toHaveBeenCalledTimes(1);
+
+    const loading = render({ datasetSource: 'openml', openmlTaskId: '31', isLoadingColumns: true });
+    const button = loading.querySelector<HTMLButtonElement>('.nav-button--next');
+    expect(button?.disabled).toBe(true);
+    expect(button?.textContent).toContain('Leyendo OpenML');
+  });
+
+  it('starts the training only with a name, a scope and a criticality', () => {
+    const inputs = { currentStep: 3, datasetScope: 'Banca', datasetCriticality: 'high' };
+    const blank = render({ ...inputs, datasetName: '   ' });
+    expect(blank.querySelector<HTMLButtonElement>('.nav-button--next')?.disabled).toBe(true);
+    expect(blank.textContent).toContain('completa: el nombre.');
+
+    const complete = render({ ...inputs, datasetName: 'Crédito' });
+    const button = complete.querySelector<HTMLButtonElement>('.nav-button--next');
+    expect(button?.disabled).toBe(false);
+    expect(button?.textContent).toContain('Iniciar entrenamiento');
+  });
 });

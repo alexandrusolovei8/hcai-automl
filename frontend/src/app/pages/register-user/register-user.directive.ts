@@ -24,7 +24,7 @@ export class RegisterUserForm {
     quizForm: this.quizForm,
   });
 
-  // Construir el formulario a partir de las preguntas
+  // One required answer per question.
   private _buildQuizForm(): FormGroup {
     const controls: Record<string, FormControl> = {};
 
@@ -35,7 +35,7 @@ export class RegisterUserForm {
     return new FormGroup(controls);
   }
 
-  // Método para comprobar si el usuario es experto
+  /** Experience level from the number of right answers. */
   protected _checkExpertise(): ExperienceLevel {
     let correctAnswers = 0;
     const userAnswers = this.quizForm.value;
@@ -45,12 +45,9 @@ export class RegisterUserForm {
       }
     });
 
-    let expLevel: ExperienceLevel = ExperienceLevel.LOW;
-    if (correctAnswers >= EXPERTISE_THRESHOLD_MEDIUM) {
-      expLevel = ExperienceLevel.MEDIUM;
-    } else if (correctAnswers >= EXPERTISE_THRESHOLD_HIGH) {
-      expLevel = ExperienceLevel.HIGH;
-    }
-    return expLevel;
+    // From the highest threshold down: the first match wins.
+    if (correctAnswers >= EXPERTISE_THRESHOLD_HIGH) return ExperienceLevel.HIGH;
+    if (correctAnswers >= EXPERTISE_THRESHOLD_MEDIUM) return ExperienceLevel.MEDIUM;
+    return ExperienceLevel.LOW;
   }
 }

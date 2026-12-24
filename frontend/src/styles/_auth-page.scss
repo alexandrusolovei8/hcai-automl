@@ -1,0 +1,82 @@
+@use '../variables' as *;
+
+// Shared layout of the login and registration pages: one centred card.
+@mixin auth-page($width) {
+  :host {
+    display: block;
+  }
+
+  .auth-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: $spacing-px-20;
+    box-sizing: border-box;
+    min-height: 100vh;
+    padding: $spacing-px-32 $spacing-m;
+    background:
+      radial-gradient(60rem 30rem at 50% -10rem, $surface-accent-soft, transparent), $bg-page;
+  }
+
+  .auth-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: $spacing-s;
+    color: $text-color-title;
+    font-family: $font-family-heading;
+    font-size: $fs-subtitle;
+    font-weight: $fw-bold;
+    text-decoration: none;
+
+    mat-icon {
+      color: $primary-color;
+    }
+  }
+
+  .auth-card {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: $width;
+    padding: $spacing-px-32;
+  }
+
+  .auth-title {
+    margin: 0;
+    color: $text-color-title;
+    font-size: 1.6rem;
+  }
+
+  .auth-subtitle {
+    margin: $spacing-s 0 $spacing-px-24;
+    color: $text-color-muted;
+    line-height: 1.5;
+  }
+
+  .auth-submit {
+    width: 100%;
+    min-height: 46px;
+    margin-top: $spacing-s;
+  }
+
+  .auth-switch {
+    margin: 0;
+    color: $text-color-muted;
+    font-size: $fs-small;
+
+    a {
+      color: $primary-color;
+      font-weight: $fw-semi-bold;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .auth-page {
+      justify-content: flex-start;
+    }
+
+    .auth-card {
+      padding: $spacing-px-20;
+    }
+  }
+}

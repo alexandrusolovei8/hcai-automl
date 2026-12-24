@@ -1,44 +1,54 @@
 <main class="home-page">
+  <header class="topbar">
+    <span class="brand"><mat-icon aria-hidden="true">hub</mat-icon> HCAI AutoML</span>
+    <a routerLink="/login" class="topbar-link">Iniciar sesión</a>
+  </header>
+
   <section class="hero">
     <div class="hero-content">
-      <h1>Entrena modelos predictivos con tus propios datos</h1>
+      <h1>Modelos de IA con tus datos, y con explicaciones que se entienden</h1>
 
       <p class="hero-copy">
-        Carga tu dataset, configura las columnas importantes y consulta predicciones, métricas e
-        interpretabilidad desde una experiencia guiada.
+        Sube una tabla o prueba con un ejemplo. Entrenamos los modelos, comprobamos si tratan igual
+        a todos los grupos y te contamos el porqué de cada predicción, a tu nivel.
       </p>
 
       <div class="actions" aria-label="Acciones principales">
-        <button routerLink="/registro" class="button button-primary">
-          <mat-icon>rocket_launch</mat-icon>
-          <span>Comenzar registro</span>
-        </button>
+        <a routerLink="/registro" class="button button-primary">
+          <mat-icon aria-hidden="true">rocket_launch</mat-icon>
+          <span>Crear cuenta</span>
+        </a>
 
-        <button routerLink="/login" class="button button-secondary">
-          <mat-icon>login</mat-icon>
+        <a routerLink="/login" class="button button-secondary">
+          <mat-icon aria-hidden="true">login</mat-icon>
           <span>Iniciar sesión</span>
-        </button>
+        </a>
       </div>
     </div>
   </section>
 
   <section class="feature-strip" aria-label="Capacidades principales">
     <article>
-      <mat-icon>upload_file</mat-icon>
-      <h2>Sube datos</h2>
-      <p>Trabaja con ficheros tabulares y prepara las columnas necesarias para entrenar.</p>
+      <mat-icon aria-hidden="true">tune</mat-icon>
+      <h2>Se adapta a ti</h2>
+      <p>
+        Tres niveles de detalle, de «es mi primera vez» a «enséñame la curva ROC». Cambia de nivel
+        cuando quieras.
+      </p>
     </article>
 
     <article>
-      <mat-icon>model_training</mat-icon>
-      <h2>Entrena modelos</h2>
-      <p>Automatiza la selección de modelos y conserva métricas para comparar resultados.</p>
+      <mat-icon aria-hidden="true">balance</mat-icon>
+      <h2>Comprueba la equidad</h2>
+      <p>
+        Compara los resultados por edad, sexo o cualquier otro grupo antes de confiar en el modelo.
+      </p>
     </article>
 
     <article>
-      <mat-icon>insights</mat-icon>
-      <h2>Predice y explica</h2>
-      <p>Consulta resultados, importancia de variables y explicaciones para cada predicción.</p>
+      <mat-icon aria-hidden="true">psychology_alt</mat-icon>
+      <h2>Pregunta «¿y si…?»</h2>
+      <p>Cambia un valor, predice al momento y mira qué dato ha pesado más en la respuesta.</p>
     </article>
   </section>
 </main>

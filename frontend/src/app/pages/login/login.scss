@@ -1,0 +1,10 @@
+@use '../../../variables' as *;
+@use '../../../styles/auth-page' as *;
+
+@include auth-page(420px);
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+}

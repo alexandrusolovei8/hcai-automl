@@ -1,0 +1,50 @@
+@use '../../../../../variables' as *;
+
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-px-20;
+}
+
+.intro,
+.openml p {
+  margin: 0;
+  color: $text-color-muted;
+  line-height: 1.5;
+}
+
+.openml {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-px-12;
+  padding: $spacing-m;
+  border: $border-width-thin solid $border-info;
+  border-radius: $border-radius-md;
+  background: $background-info-soft;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: $spacing-m;
+}
+
+.progress {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-px-12;
+  color: $text-color-muted;
+}
+
+.failure {
+  margin: 0;
+  padding: $spacing-px-12 $spacing-m;
+  border: $border-width-thin solid $alert-border;
+  border-radius: $border-radius-md;
+  background: $alert-bg;
+  color: $alert-text;
+}

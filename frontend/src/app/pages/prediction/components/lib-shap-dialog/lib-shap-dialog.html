@@ -1,10 +1,14 @@
-<h2 mat-dialog-title class="shap-title">Explicación de la Predicción (SHAP)</h2>
+<h2 mat-dialog-title class="shap-title">¿Por qué esta predicción?</h2>
 
 <mat-dialog-content>
   <p class="shap-intro">
-    Este gráfico muestra cómo cada característica del registro ha empujado el resultado final desde
-    la media global (Valor Base).
+    Cada barra es una variable: cuánto ha movido el resultado de esta fila desde el valor medio del
+    modelo (SHAP).
+    <lib-source-badge kind="ai"></lib-source-badge>
   </p>
+  @if (sentence) {
+    <p class="shap-sentence">{{ sentence }}</p>
+  }
 
   <div class="shap-summary">
     @if (data.explainedClass) {
@@ -14,30 +18,18 @@
       </div>
     }
     <div class="summary-box">
-      <span class="box-title">Valor Base (Media)</span>
-      <span class="box-value">{{ data.baseValue | number: '1.2-4' }}</span>
+      <span class="box-title">Valor medio</span>
+      <span class="box-value">{{ formatValue(data.baseValue, 3) }}</span>
     </div>
     <div class="summary-box highlight">
-      <span class="box-title">Predicción Final</span>
-      <span class="box-value">{{ finalPrediction | number: '1.2-4' }}</span>
+      <span class="box-title">Esta fila</span>
+      <span class="box-value">{{ formatValue(finalPrediction, 3) }}</span>
     </div>
   </div>
 
-  <div style="height: 350px; width: 100%; margin-top: 20px">
-    @if (chartData) {
-      <canvas
-        baseChart
-        [data]="chartData"
-        [options]="chartOptions"
-        [type]="'bar'"
-        role="img"
-        [attr.aria-label]="description"
-      >
-      </canvas>
-    }
-  </div>
+  <lib-shap-chart [shap]="data"></lib-shap-chart>
 </mat-dialog-content>
 
 <mat-dialog-actions align="end">
-  <button mat-button (click)="cerrar()">Cerrar</button>
+  <button mat-button mat-dialog-close type="button">Cerrar</button>
 </mat-dialog-actions>

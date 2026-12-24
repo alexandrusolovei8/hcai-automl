@@ -1,46 +1,85 @@
 @use '../../../variables' as *;
 
+.page-container {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-l;
+}
+
+.model-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $spacing-px-12;
+  margin: 0;
+}
+
+.tab-content {
+  padding-top: $spacing-px-20;
+}
+
+.loading {
+  display: flex;
+  align-items: center;
+  gap: $spacing-px-12;
+  margin: 0;
+  color: $text-color-muted;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $spacing-px-12;
+  padding: $spacing-xl $spacing-l;
+  border: $border-width-thin dashed $border-muted;
+  border-radius: $border-radius-card;
+  background: $bg-white;
+  text-align: center;
+
+  > mat-icon {
+    width: 48px;
+    height: 48px;
+    color: $primary-color;
+    font-size: 48px;
+  }
+
+  h2,
+  p {
+    max-width: 56ch;
+    margin: 0;
+  }
+
+  h2 {
+    color: $text-color-title;
+    font-size: $fs-subtitle;
+  }
+
+  p {
+    color: $text-color-muted;
+    line-height: 1.5;
+  }
+}
+
+.empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: $spacing-px-12;
+  margin-top: $spacing-s;
+}
+
 .model-name {
   font-weight: $fw-semi-bold;
 }
 
 .type-badge {
-  margin-left: $spacing-px-6;
   padding: $spacing-px-2 $spacing-px-8;
   border-radius: $border-radius-md;
   background: $surface-accent-soft;
   color: $color-type-badge-text;
   font-weight: $fw-semi-bold;
   font-size: $fs-caption;
-}
-
-.prediction-actions {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: $spacing-m;
-  margin: 0 $spacing-l $spacing-l;
-  padding: $spacing-m 0 0;
-  border-top: $border-width-thin solid $border-soft;
-}
-
-.nav-placeholder,
-.nav-button {
-  min-width: $spacing-px-110;
-}
-
-.nav-button {
-  min-height: $spacing-px-40;
-  border-radius: $border-radius-md;
-  font-weight: $fw-semi-bold;
-}
-
-.nav-button--next {
-  box-shadow: 0 $spacing-px-2 $spacing-px-6 $shadow-card-hover;
-}
-
-.model-metrics-panel {
-  margin: 0 $spacing-l $spacing-l;
 }
 
 .model-metrics-toggle {
@@ -83,22 +122,20 @@
 }
 
 .model-metrics-content {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-m;
   margin-top: $spacing-m;
 }
 
-.model-metrics-message,
 .model-metrics-error {
   margin: 0 0 $spacing-s;
+  color: $alert-text;
+  font-weight: $fw-semi-bold;
   font-size: $fs-normal;
 }
 
-.model-metrics-error {
-  color: $alert-text;
-  font-weight: $fw-semi-bold;
-}
-
 .model-experiments-panel {
-  margin-top: $spacing-l;
   padding: $spacing-m $spacing-l $spacing-l;
   border: 1px solid $border-card;
   border-radius: $border-radius-md;

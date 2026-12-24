@@ -2,6 +2,17 @@
   <header class="model-card-header">
     <h3 id="model-card-title">Ficha del modelo</h3>
     <lib-source-badge kind="ai"></lib-source-badge>
+    <button
+      mat-stroked-button
+      color="primary"
+      type="button"
+      class="export"
+      [disabled]="isExporting()"
+      (click)="exportMarkdown()"
+    >
+      <mat-icon>download</mat-icon>
+      {{ isExporting() ? 'Preparando la ficha…' : 'Exportar Model Card (Markdown)' }}
+    </button>
   </header>
 
   <dl class="model-card-facts">

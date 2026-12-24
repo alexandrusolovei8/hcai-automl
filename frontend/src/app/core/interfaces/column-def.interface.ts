@@ -20,10 +20,14 @@ export interface DataColumnDefinitionDTO {
   column_name: string;
   user_description: string;
   is_target: boolean;
+  is_time_column?: boolean;
+  is_id_column?: boolean;
 }
 
 export interface DataColumnDefinition {
   columnName: string;
   description: string;
   isTarget: boolean;
+  isTimeColumn?: boolean;
+  isIdColumn?: boolean;
 }

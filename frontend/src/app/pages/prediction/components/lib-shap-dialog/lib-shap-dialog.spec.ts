@@ -15,8 +15,8 @@ describe('LibShapDialog', () => {
         {
           provide: MAT_DIALOG_DATA,
           useValue: {
-            baseValue: 0,
-            explanations: [],
+            baseValue: 100,
+            explanations: [{ feature: 'superficie', originalValue: 90, contribution: 25 }],
           },
         },
       ],
@@ -27,7 +27,10 @@ describe('LibShapDialog', () => {
     await fixture.whenStable();
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+  it('sums the contributions and says the reason in words', () => {
+    expect(component.finalPrediction).toBe(125);
+    const text = (fixture.nativeElement as HTMLElement).textContent;
+    expect(text).toContain('superficie (90) sube el resultado');
+    expect(text).toContain('125');
   });
 });

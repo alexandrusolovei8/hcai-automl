@@ -1,3 +1,4 @@
+import { HistogramBin, histogramBins } from '../../../../core/utils/bar-chart';
 import { errorHistogramDescription } from '../../../../core/utils/chart-descriptions';
 import { CommonModule } from '@angular/common';
 import { Component, inject, Input, OnChanges } from '@angular/core';
@@ -23,8 +24,8 @@ export class LibErrorHistogram implements OnChanges {
     responsive: true,
     maintainAspectRatio: false,
     scales: {
-      x: { title: { display: true, text: 'Rango de Error' } },
-      y: { title: { display: true, text: 'Frecuencia (Nº de filas)' } },
+      x: { title: { display: true, text: 'Error (real menos predicho)' } },
+      y: { title: { display: true, text: 'Número de filas' } },
     },
     plugins: { legend: { display: false } },
   };
@@ -43,46 +44,31 @@ export class LibErrorHistogram implements OnChanges {
   }
 
   private _buildHistogram(): void {
-    const numberOfBins = 15;
-    const minError = Math.min(...this.errors);
-    const maxError = Math.max(...this.errors);
-    const binWidth = (maxError - minError) / numberOfBins;
-
-    const binsCounts = new Array(numberOfBins).fill(0);
-    const binLabels = new Array(numberOfBins);
-
-    for (let i = 0; i < numberOfBins; i++) {
-      const start = minError + i * binWidth;
-      const end = start + binWidth;
-      binLabels[i] = `${Math.round(start)} a ${Math.round(end)}`;
-    }
-
-    this.errors.forEach((error) => {
-      let binIndex = Math.floor((error - minError) / binWidth);
-
-      if (binIndex >= numberOfBins) binIndex = numberOfBins - 1;
-      binsCounts[binIndex]++;
-    });
-
+    const bins = histogramBins(this.errors);
     this.chartData = {
-      labels: binLabels,
+      labels: bins.map((bin) => bin.label),
       datasets: [
         {
-          data: binsCounts,
-          label: 'Frecuencia de Error',
-          backgroundColor: binsCounts.map((_, index) => {
-            const start = minError + index * binWidth;
-            const end = start + binWidth;
-            if (start <= 0 && end >= 0) return themeColor('color-success');
-            return withAlpha(themeColor('chart-1'), 0.7);
-          }),
+          data: bins.map((bin) => bin.count),
+          label: 'Número de filas',
+          backgroundColor: bins.map((bin) =>
+            this._holdsZero(bin)
+              ? themeColor('color-success')
+              : withAlpha(themeColor('chart-1'), 0.7),
+          ),
           borderColor: themeColor('chart-1'),
           borderWidth: 1,
           barPercentage: 1,
           categoryPercentage: 1,
+          maxBarThickness: 80,
         },
       ],
     };
+  }
+
+  /** The bin of the (almost) exact predictions, drawn in green. */
+  private _holdsZero(bin: HistogramBin): boolean {
+    return bin.start === bin.end ? bin.start === 0 : bin.start <= 0 && bin.end > 0;
   }
 
   /** Text alternative read by screen readers instead of the canvas. */

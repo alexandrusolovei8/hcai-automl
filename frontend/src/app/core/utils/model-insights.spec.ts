@@ -20,6 +20,7 @@ const holdout = {
   testFraction: 0.2,
   predictionLength: null,
   fromTestFile: false,
+  stratified: true,
 };
 
 function exp(
@@ -175,6 +176,13 @@ describe('comparabilityWarning', () => {
       config: { ...DEFAULT_TRAINING_CONFIG, seed: 7 },
     });
     expect(comparabilityWarning([exp(1, 'accuracy', 0.9, null), other])).toContain('misma semilla');
+  });
+
+  it('warns when only one of the splits keeps the share of each class', () => {
+    const older = exp(2, 'accuracy', 0.8, null, { evaluation: { ...holdout, stratified: false } });
+    expect(comparabilityWarning([exp(1, 'accuracy', 0.9, null), older])).toContain(
+      'versiones distintas',
+    );
   });
 
   it('warns when the test sets come from different places', () => {

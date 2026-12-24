@@ -1,0 +1,16 @@
+<ul class="legend" aria-hidden="true">
+  <li><span class="swatch swatch--up"></span>{{ upLabel }}</li>
+  <li><span class="swatch swatch--down"></span>{{ downLabel }}</li>
+</ul>
+<div class="chart" [style.height.px]="height">
+  @if (chartData) {
+    <canvas
+      baseChart
+      [data]="chartData"
+      [options]="chartOptions"
+      [type]="'bar'"
+      role="img"
+      [attr.aria-label]="description"
+    ></canvas>
+  }
+</div>

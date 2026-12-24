@@ -1,15 +1,6 @@
 import { Routes } from '@angular/router';
-import { RegisterUser } from './pages/register-user/register-user';
-import { PageNotFound } from './pages/page-not-found/page-not-found';
 import { Home } from './pages/home/home';
-import { Login } from './pages/login/login';
 import { authGuard } from './core/guards/auth.guard';
-import { DatasetConfig } from './pages/dataset-config/dataset-config';
-import { Prediction } from './pages/prediction/prediction';
-import { LibNavbar } from './shared/components/lib-navbar/lib-navbar';
-import { Experiments } from './pages/experiments/experiments';
-import { Dashboard } from './pages/dashboard/dashboard';
-import { Help } from './pages/help/help';
 
 export const APP_ROUTES = {
   HOME: '',
@@ -23,6 +14,7 @@ export const APP_ROUTES = {
   PAGE_NOT_FOUND: '**',
 };
 
+// Only the landing page is in the first download; each screen loads when it is opened.
 export const routes: Routes = [
   {
     path: APP_ROUTES.HOME,
@@ -32,30 +24,53 @@ export const routes: Routes = [
   },
   {
     path: APP_ROUTES.REGISTER_USER,
-    component: RegisterUser,
+    loadComponent: () => import('./pages/register-user/register-user').then((m) => m.RegisterUser),
     title: 'Crear cuenta',
   },
   {
     path: APP_ROUTES.LOGIN,
-    component: Login,
+    loadComponent: () => import('./pages/login/login').then((m) => m.Login),
     title: 'Iniciar sesión',
   },
   {
     path: '',
-    component: LibNavbar,
+    loadComponent: () =>
+      import('./shared/components/lib-navbar/lib-navbar').then((m) => m.LibNavbar),
     canActivate: [authGuard],
     children: [
-      { path: APP_ROUTES.TRAINING, component: DatasetConfig, title: 'Nuevo entrenamiento' },
-      { path: APP_ROUTES.PREDICTION, component: Prediction, title: 'Predecir' },
-      { path: APP_ROUTES.EXPERIMENTS, component: Experiments, title: 'Mis experimentos' },
-      { path: APP_ROUTES.DASHBOARD, component: Dashboard, title: 'Inicio' },
-      { path: APP_ROUTES.HELP, component: Help, title: 'Glosario y ayuda' },
+      {
+        path: APP_ROUTES.TRAINING,
+        loadComponent: () =>
+          import('./pages/dataset-config/dataset-config').then((m) => m.DatasetConfig),
+        title: 'Nuevo entrenamiento',
+      },
+      {
+        path: APP_ROUTES.PREDICTION,
+        loadComponent: () => import('./pages/prediction/prediction').then((m) => m.Prediction),
+        title: 'Predecir',
+      },
+      {
+        path: APP_ROUTES.EXPERIMENTS,
+        loadComponent: () => import('./pages/experiments/experiments').then((m) => m.Experiments),
+        title: 'Mis experimentos',
+      },
+      {
+        path: APP_ROUTES.DASHBOARD,
+        loadComponent: () => import('./pages/dashboard/dashboard').then((m) => m.Dashboard),
+        title: 'Inicio',
+      },
+      {
+        path: APP_ROUTES.HELP,
+        loadComponent: () => import('./pages/help/help').then((m) => m.Help),
+        title: 'Glosario y ayuda',
+      },
       { path: '', redirectTo: APP_ROUTES.DASHBOARD, pathMatch: 'full' },
     ],
   },
   {
     path: APP_ROUTES.PAGE_NOT_FOUND,
-    component: PageNotFound,
+    loadComponent: () =>
+      import('./pages/page-not-found/page-not-found').then((m) => m.PageNotFound),
     title: 'Página no encontrada',
   },
 ];

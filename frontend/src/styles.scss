@@ -1,23 +1,90 @@
 @use './variables' as *;
 @use '@angular/material' as mat;
 
-// Angular Material theme: the same indigo/pink as the old prebuilt theme in
-// light mode, plus a dark variant that only swaps colours.
+// Angular Material theme built on the app palette: indigo for actions, teal as
+// accent. Material needs literal colours to compute its states, so the two ramps
+// live here; everything else uses the tokens of styles/_colors.scss.
+$hc-indigo: (
+  50: #eef2ff,
+  100: #e0e7ff,
+  200: #c7d2fe,
+  300: #a5b4fc,
+  400: #818cf8,
+  500: #4338ca,
+  600: #3f35bf,
+  700: #3730a3,
+  800: #312e81,
+  900: #1e1b4b,
+  A100: #e0e7ff,
+  A200: #a5b4fc,
+  A400: #6366f1,
+  A700: #4f46e5,
+  contrast: (
+    50: #0f172a,
+    100: #0f172a,
+    200: #0f172a,
+    300: #0f172a,
+    400: #0f172a,
+    500: #ffffff,
+    600: #ffffff,
+    700: #ffffff,
+    800: #ffffff,
+    900: #ffffff,
+    A100: #0f172a,
+    A200: #0f172a,
+    A400: #ffffff,
+    A700: #ffffff,
+  ),
+);
+$hc-teal: (
+  50: #f0fdfa,
+  100: #ccfbf1,
+  200: #99f6e4,
+  300: #5eead4,
+  400: #2dd4bf,
+  500: #0f766e,
+  600: #0d6b64,
+  700: #115e59,
+  800: #134e4a,
+  900: #042f2e,
+  A100: #99f6e4,
+  A200: #5eead4,
+  A400: #2dd4bf,
+  A700: #14b8a6,
+  contrast: (
+    50: #0f172a,
+    100: #0f172a,
+    200: #0f172a,
+    300: #0f172a,
+    400: #0f172a,
+    500: #ffffff,
+    600: #ffffff,
+    700: #ffffff,
+    800: #ffffff,
+    900: #ffffff,
+    A100: #0f172a,
+    A200: #0f172a,
+    A400: #0f172a,
+    A700: #0f172a,
+  ),
+);
 $hc-light-theme: mat.m2-define-light-theme(
   (
     color: (
-      primary: mat.m2-define-palette(mat.$m2-indigo-palette),
-      accent: mat.m2-define-palette(mat.$m2-pink-palette, A200, A100, A400),
+      primary: mat.m2-define-palette($hc-indigo),
+      accent: mat.m2-define-palette($hc-teal),
     ),
-    typography: mat.m2-define-typography-config(),
+    typography: mat.m2-define-typography-config(
+        $font-family: $font-family-base,
+      ),
     density: 0,
   )
 );
 $hc-dark-theme: mat.m2-define-dark-theme(
   (
     color: (
-      primary: mat.m2-define-palette(mat.$m2-indigo-palette, 200, 100, 300),
-      accent: mat.m2-define-palette(mat.$m2-pink-palette, A100, A100, A200),
+      primary: mat.m2-define-palette($hc-indigo, 300, 200, 400),
+      accent: mat.m2-define-palette($hc-teal, 300, 200, 400),
     ),
   )
 );
@@ -49,8 +116,16 @@ body {
 }
 
 body {
-  background: $bg-white;
+  background: $bg-page;
   color: $text-color-main;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: $font-family-heading;
+  letter-spacing: -0.01em;
 }
 
 // Visible keyboard focus everywhere (WCAG 2.4.7), without a ring on mouse clicks.
@@ -93,13 +168,25 @@ body {
   color: $text-color-main;
 }
 
+// One card look for the whole app: Material cards and .app-card.
+.mat-mdc-card {
+  --mat-card-elevated-container-shape: #{$border-radius-card};
+  --mat-card-elevated-container-elevation: 0 1px 2px #{$shadow-card};
+  --mat-card-outlined-container-shape: #{$border-radius-card};
+  border: $border-width-thin solid $border-card;
+}
+
 .app-card {
-  margin: $spacing-l;
-  padding: $spacing-l;
-  border-radius: $spacing-px-12;
-  background: $bg-white;
-  border: $border-width-thin solid $border-color;
-  box-shadow: 0 $spacing-px-4 $spacing-px-12 $shadow-card;
+  margin: 0 0 $spacing-px-20;
+  padding: $spacing-px-24;
+}
+
+// Buttons share the cards' geometry.
+html {
+  --mat-button-filled-container-shape: #{$border-radius-md};
+  --mat-button-outlined-container-shape: #{$border-radius-md};
+  --mat-button-protected-container-shape: #{$border-radius-md};
+  --mat-button-text-container-shape: #{$border-radius-md};
 }
 
 .app-card-header {
@@ -109,7 +196,7 @@ body {
 .app-card-title {
   font-size: $fs-subtitle;
   font-weight: $fw-semi-bold;
-  color: $primary-color;
+  color: $text-color-title;
 }
 
 .page-subtitle {
@@ -119,7 +206,6 @@ body {
 }
 
 .card-container {
-  margin: $spacing-l;
   padding: $spacing-l;
 }
 
@@ -127,7 +213,7 @@ body {
   margin-bottom: $spacing-m;
   font-size: $fs-subtitle;
   font-weight: $fw-semi-bold;
-  color: $primary-color;
+  color: $text-color-title;
 }
 
 .form-section-group {
@@ -153,4 +239,13 @@ html.dark-theme .mat-mdc-card {
 // its own scrollbar (a scroll area without focusable content traps keyboard users).
 .charts-tabs .mat-mdc-tab-body-content {
   overflow: hidden;
+}
+
+// Spinners slow down instead of stopping, so "working" still reads as working.
+@media (prefers-reduced-motion: reduce) {
+  *:not([role='progressbar'], [role='progressbar'] *) {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

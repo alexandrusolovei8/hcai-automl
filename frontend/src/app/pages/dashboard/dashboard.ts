@@ -2,13 +2,16 @@ import { DatePipe } from '@angular/common';
 import { Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatButtonModule } from '@angular/material/button';
+import { MatDialog } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
 import { RouterLink } from '@angular/router';
-import { catchError, forkJoin, map, Observable, of, switchMap } from 'rxjs';
+import { catchError, filter, forkJoin, map, Observable, of, switchMap } from 'rxjs';
 import { ExperimentSummary, ProjectOverview } from '../../core/interfaces/experiment.interface';
 import { ExperimentsService } from '../../core/services/experiments/experiments.service';
+import { NotificationService } from '../../core/services/notification.service';
 import { apiErrorMessage } from '../../core/utils/api-error';
 import { metricLabel, STATUS_LABELS } from '../../core/utils/training-config';
+import { confirmAction } from '../../shared/components/lib-confirm-dialog/lib-confirm-dialog';
 import { LibPageHeader } from '../../shared/components/lib-page-header/lib-page-header';
 import { LibApiTokens } from '../../shared/components/lib-api-tokens/lib-api-tokens';
 
@@ -64,13 +67,62 @@ export function metricText(experiment: ExperimentSummary | null): string {
 export class Dashboard implements OnInit {
   private readonly _experiments = inject(ExperimentsService);
   private readonly _destroyRef = inject(DestroyRef);
+  private readonly _dialog = inject(MatDialog);
+  private readonly _notifications = inject(NotificationService);
 
   readonly rows = signal<DashboardRow[]>([]);
   readonly isLoading = signal(true);
   readonly loadError = signal<string | null>(null);
+  readonly deletingId = signal<number | null>(null);
   readonly metricText = metricText;
 
   ngOnInit(): void {
+    this._load();
+  }
+
+  deleteProject(project: ProjectOverview): void {
+    confirmAction(this._dialog, {
+      title: `¿Borrar «${project.name}»?`,
+      message:
+        'Se borrarán el proyecto, sus experimentos, sus modelos y los archivos que subiste. No se puede deshacer.',
+      confirmLabel: 'Borrar proyecto',
+      destructive: true,
+    })
+      .pipe(
+        filter((confirmed) => confirmed === true),
+        switchMap(() => {
+          this.deletingId.set(project.id);
+          return this._experiments.deleteProject(project.id);
+        }),
+        takeUntilDestroyed(this._destroyRef),
+      )
+      .subscribe({
+        next: () => {
+          this.deletingId.set(null);
+          if (localStorage.getItem('selectedProjectId') === String(project.id)) {
+            localStorage.removeItem('selectedProjectId');
+          }
+          this._notifications.showNotification(`«${project.name}» borrado.`, 'Cerrar', 3000);
+          // Load again: an older project may take the free place.
+          this._load();
+        },
+        error: (error) => {
+          this.deletingId.set(null);
+          this._notifications.showNotification(
+            apiErrorMessage(error, 'No se pudo borrar el proyecto.'),
+            'Cerrar',
+            5000,
+          );
+        },
+      });
+  }
+
+  /** "Predecir" opens the prediction page with this project. */
+  rememberProject(projectId: number): void {
+    localStorage.setItem('selectedProjectId', String(projectId));
+  }
+
+  private _load(): void {
     this._experiments
       .listProjects()
       .pipe(

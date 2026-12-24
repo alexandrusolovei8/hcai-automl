@@ -65,6 +65,34 @@ export interface BatchPredictionRow {
   outOfRange: string[];
 }
 
+export type InputFieldKind = 'numeric' | 'boolean' | 'categorical' | 'text';
+
+/** One input of the model, ready to draw as a form field. Same shape in the API. */
+export interface InputField {
+  name: string;
+  kind: InputFieldKind;
+  description: string | null;
+  default: string | number | boolean | null;
+  min: number | null;
+  max: number | null;
+  integer: boolean;
+  options: string[];
+}
+
+export interface InputSchemaDTO {
+  project_id: number;
+  fields: InputField[];
+}
+
+export interface SinglePredictionDTO extends BatchPredictionRowDTO {
+  probabilities?: Record<string, number> | null;
+}
+
+export interface SinglePrediction extends BatchPredictionRow {
+  /** Classification: probability of each class. */
+  probabilities: Record<string, number> | null;
+}
+
 export interface ShapCostDTO {
   estimated_seconds: number | null;
   slow: boolean;
@@ -124,6 +152,8 @@ export interface EvaluationSetDTO {
   test_fraction?: number | null;
   prediction_length?: number;
   test_file?: boolean;
+  /** The split keeps the share of each class (absent in older models). */
+  stratified?: boolean;
 }
 
 export interface EvaluationSet {
@@ -133,6 +163,7 @@ export interface EvaluationSet {
   testFraction: number | null;
   predictionLength: number | null;
   fromTestFile: boolean;
+  stratified: boolean;
 }
 
 export interface MetricsResponseDTO {

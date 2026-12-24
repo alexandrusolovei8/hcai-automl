@@ -1,38 +1,53 @@
-<main>
-  <mat-card class="card-container">
-    <mat-card-header>
-      <h1 class="title mat-headline-small">Iniciar sesión</h1>
-    </mat-card-header>
+<main class="auth-page">
+  <a class="auth-brand" routerLink="/">
+    <mat-icon aria-hidden="true">hub</mat-icon>
+    HCAI AutoML
+  </a>
 
-    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
-      <div class="form-section-group">
-        <mat-form-field appearance="fill">
-          <mat-label>Email</mat-label>
-          <input matInput formControlName="email" />
-        </mat-form-field>
-      </div>
-      <div class="form-section-group">
-        <mat-form-field appearance="fill">
-          <mat-label>Contraseña</mat-label>
-          <input matInput [type]="hidePassword ? 'password' : 'text'" formControlName="password" />
+  <mat-card class="auth-card">
+    <h1 class="auth-title">Iniciar sesión</h1>
+    <p class="auth-subtitle">Entra para seguir con tus proyectos y predicciones.</p>
 
-          <button
-            mat-icon-button
-            matSuffix
-            (click)="hidePassword = !hidePassword"
-            type="button"
-            [attr.aria-label]="hidePassword ? 'Mostrar contraseña' : 'Ocultar contraseña'"
-            [attr.aria-pressed]="!hidePassword"
-          >
-            <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
-          </button>
-        </mat-form-field>
-      </div>
+    <form class="login-form" [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      <mat-form-field appearance="outline">
+        <mat-label>Email</mat-label>
+        <input matInput type="email" formControlName="email" autocomplete="email" />
+      </mat-form-field>
 
-      <button mat-raised-button color="primary" type="submit" [disabled]="loginForm.invalid">
-        <mat-icon>person_add</mat-icon>
-        Iniciar Sesión
+      <mat-form-field appearance="outline">
+        <mat-label>Contraseña</mat-label>
+        <input
+          matInput
+          [type]="hidePassword ? 'password' : 'text'"
+          formControlName="password"
+          autocomplete="current-password"
+        />
+        <button
+          mat-icon-button
+          matSuffix
+          (click)="hidePassword = !hidePassword"
+          type="button"
+          [attr.aria-label]="hidePassword ? 'Mostrar contraseña' : 'Ocultar contraseña'"
+          [attr.aria-pressed]="!hidePassword"
+        >
+          <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+        </button>
+      </mat-form-field>
+
+      <button
+        mat-flat-button
+        color="primary"
+        class="auth-submit"
+        type="submit"
+        [disabled]="loginForm.invalid || isSubmitting()"
+      >
+        <mat-icon>login</mat-icon>
+        {{ isSubmitting() ? 'Entrando…' : 'Iniciar sesión' }}
       </button>
     </form>
   </mat-card>
+
+  <p class="auth-switch">
+    ¿Todavía no tienes cuenta? <a routerLink="/registro">Crea una gratis</a>
+  </p>
 </main>

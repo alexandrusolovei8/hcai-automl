@@ -15,7 +15,7 @@
       </tr>
     </thead>
     <tbody>
-      @for (fila of results; track fila.rowId) {
+      @for (fila of visibleRows; track fila.rowId) {
         <tr [class.is-uncertain]="fila.lowConfidence || fila.outOfRange.length > 0">
           <td class="col-id">
             <span class="row-badge">{{ fila.rowId }}</span>
@@ -63,11 +63,20 @@
                 class="explain-button"
                 mat-stroked-button
                 color="primary"
+                [disabled]="explainingRowId !== null"
                 (click)="onExplainClick(fila.rowId)"
               >
                 <mat-icon>analytics</mat-icon>
-                Ver por qué
+                {{ explainingRowId === fila.rowId ? 'Calculando…' : 'Ver por qué' }}
               </button>
+              @if (explainingRowId === fila.rowId) {
+                <mat-progress-spinner
+                  class="row-spinner"
+                  mode="indeterminate"
+                  diameter="20"
+                  aria-label="Calculando la explicación"
+                ></mat-progress-spinner>
+              }
             </td>
           }
         </tr>
@@ -79,3 +88,10 @@
     </tbody>
   </table>
 </div>
+
+@if (remaining > 0) {
+  <p class="more-rows">
+    Se muestran {{ visibleRows.length }} de {{ results.length }} filas. El CSV las incluye todas.
+    <button mat-button color="primary" type="button" (click)="showMore()">Mostrar más</button>
+  </p>
+}

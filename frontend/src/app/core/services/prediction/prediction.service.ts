@@ -7,12 +7,16 @@ import {
   BestModelResponseDTO,
   BatchPredictionResponse,
   BatchPredictionResponseDTO,
+  InputField,
+  InputSchemaDTO,
   PredictionModel,
   PredictionModelDTO,
   ShapCost,
   ShapCostDTO,
   ShapData,
   ShapDataDTO,
+  SinglePrediction,
+  SinglePredictionDTO,
 } from '../../interfaces/prediction.interface';
 import { PredictionMapper } from '../../../pages/prediction/prediction.mapper';
 import {
@@ -43,6 +47,19 @@ export class PredictionService {
         formData,
       )
       .pipe(map((dto) => PredictionMapper.toBatchPredictionResponseDomain(dto)));
+  }
+
+  /** The inputs of the active model, for the "¿Y si…?" form. */
+  getInputSchema(projectId: number): Observable<InputField[]> {
+    return this._http
+      .get<InputSchemaDTO>(`${this._baseUrl}/datasets/${projectId}/input-schema`)
+      .pipe(map((dto) => dto.fields));
+  }
+
+  predictOne(projectId: number, values: Record<string, unknown>): Observable<SinglePrediction> {
+    return this._http
+      .post<SinglePredictionDTO>(`${this._baseUrl}/datasets/${projectId}/predict-one`, values)
+      .pipe(map((dto) => PredictionMapper.toSinglePredictionDomain(dto)));
   }
 
   getShapExplanation(projectId: number, rowData: Record<string, unknown>): Observable<ShapData> {

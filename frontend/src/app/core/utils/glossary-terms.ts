@@ -1,7 +1,7 @@
 /**
  * Definitions of the technical terms the screens use, for tooltips and the help
  * page. They ship with the app so every term shown has an explanation; the
- * glossary stored in the database (per experience level) is added on top.
+ * glossary stored in the database (per experience level) goes on top on that page.
  */
 export interface GlossaryEntry {
   term: string;

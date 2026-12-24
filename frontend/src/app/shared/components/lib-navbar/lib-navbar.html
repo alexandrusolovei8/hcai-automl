@@ -3,6 +3,11 @@
 >
 <div class="shell">
   <nav class="side-nav" aria-label="Navegación principal">
+    <a class="brand" routerLink="/inicio" aria-label="HCAI AutoML, ir a Inicio">
+      <span class="brand-mark" aria-hidden="true"><mat-icon>hub</mat-icon></span>
+      <span class="brand-name">HCAI AutoML</span>
+    </a>
+
     <ul>
       @for (link of links; track link.path) {
         <li>
@@ -19,15 +24,71 @@
       }
     </ul>
 
-    <button
-      type="button"
-      class="nav-link theme-toggle"
-      [attr.aria-pressed]="isDark()"
-      (click)="toggleTheme()"
-    >
-      <mat-icon aria-hidden="true">{{ isDark() ? 'light_mode' : 'dark_mode' }}</mat-icon>
-      <span>Modo oscuro</span>
-    </button>
+    <div class="nav-footer">
+      <div role="status">
+        @if (running()[0]; as training) {
+          <a
+            class="training-indicator"
+            routerLink="/entrenamiento"
+            [queryParams]="{ proyecto: training.projectId }"
+          >
+            <span class="pulse" aria-hidden="true"></span>
+            <span class="training-text">
+              <strong>
+                {{ running().length > 1 ? running().length + ' entrenamientos' : 'Entrenando' }}
+              </strong>
+              <span class="training-name">{{ training.projectName }}</span>
+            </span>
+          </a>
+        }
+      </div>
+
+      <button
+        type="button"
+        class="nav-link theme-toggle"
+        [attr.aria-pressed]="isDark()"
+        (click)="toggleTheme()"
+      >
+        <mat-icon aria-hidden="true">{{ isDark() ? 'light_mode' : 'dark_mode' }}</mat-icon>
+        <span>Modo oscuro</span>
+      </button>
+
+      <button type="button" class="nav-link user-button" [matMenuTriggerFor]="userMenu">
+        <span class="avatar" aria-hidden="true">{{ initial() }}</span>
+        <span class="user-text">
+          <span class="user-name">{{ userName() || 'Tu cuenta' }}</span>
+          <span class="user-level">Nivel {{ level() || 'sin definir' }}</span>
+        </span>
+        <mat-icon class="user-caret" aria-hidden="true">unfold_more</mat-icon>
+      </button>
+    </div>
+
+    <mat-menu #userMenu="matMenu" class="user-menu">
+      <p class="menu-title" id="level-title">Nivel de la interfaz</p>
+      <div role="group" aria-labelledby="level-title">
+        @for (option of levelOptions; track option.level) {
+          <button
+            mat-menu-item
+            role="menuitemradio"
+            class="level-option"
+            [attr.aria-checked]="option.level === level()"
+            [disabled]="isSavingLevel()"
+            (click)="setLevel(option.level)"
+          >
+            <mat-icon aria-hidden="true">{{
+              option.level === level() ? 'radio_button_checked' : 'radio_button_unchecked'
+            }}</mat-icon>
+            <span class="level-name">{{ option.level }}</span>
+            <span class="level-hint">{{ option.hint }}</span>
+          </button>
+        }
+      </div>
+      <mat-divider></mat-divider>
+      <button mat-menu-item class="logout" (click)="logout()">
+        <mat-icon aria-hidden="true">logout</mat-icon>
+        <span>Cerrar sesión</span>
+      </button>
+    </mat-menu>
   </nav>
 
   <main class="content" id="main-content" tabindex="-1" #main>

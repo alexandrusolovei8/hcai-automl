@@ -1,3 +1,5 @@
+import { extent } from './bar-chart';
+
 /**
  * Text alternatives for the charts (WCAG 1.1.1). Screen readers get the same
  * conclusion the picture shows, not a list of every point.
@@ -33,10 +35,11 @@ export function featureImportanceDescription(
 
 export function errorHistogramDescription(errors: number[]): string {
   if (!errors.length) return 'Distribución del error: sin datos.';
+  const [min, max] = extent(errors);
   return (
     `Histograma del error de ${errors.length.toLocaleString('es-ES')} predicciones. ` +
-    `Error medio ${fmt(mean(errors))} (lo ideal es 0). Va de ${fmt(Math.min(...errors))} ` +
-    `a ${fmt(Math.max(...errors))}; el error absoluto medio es ${fmt(mean(errors.map(Math.abs)))}.`
+    `Error medio ${fmt(mean(errors))} (lo ideal es 0). Va de ${fmt(min)} ` +
+    `a ${fmt(max)}; el error absoluto medio es ${fmt(mean(errors.map(Math.abs)))}.`
   );
 }
 

@@ -3,6 +3,8 @@ import { inject, Injectable } from '@angular/core';
 import { map, Observable, of, switchMap } from 'rxjs';
 import { environment } from '../../../../environments/environment';
 import {
+  ActiveTraining,
+  ActiveTrainingDTO,
   ExperimentDetail,
   ExperimentDetailDTO,
   ExperimentSummary,
@@ -33,6 +35,24 @@ export class ExperimentsService {
     return this._http
       .get<ProjectOverviewDTO[]>(`${this._baseUrl}/projects`)
       .pipe(map((dtos) => dtos.map((dto) => ExperimentMapper.toProjectOverview(dto))));
+  }
+
+  /** Trainings queued or running now, in any project of the user. */
+  activeTrainings(): Observable<ActiveTraining[]> {
+    return this._http.get<ActiveTrainingDTO[]>(`${this._baseUrl}/active-trainings`).pipe(
+      map((dtos) =>
+        dtos.map((dto) => ({
+          projectId: dto.project_id,
+          projectName: dto.project_name,
+          experimentId: dto.experiment_id,
+        })),
+      ),
+    );
+  }
+
+  /** Delete a project with its experiments, models and uploaded files. */
+  deleteProject(projectId: number): Observable<void> {
+    return this._http.delete<void>(`${this._baseUrl}/${projectId}`);
   }
 
   /** Detail of the experiment that currently answers predictions, or null. */

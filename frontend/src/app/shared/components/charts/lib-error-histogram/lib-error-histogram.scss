@@ -1,8 +1,13 @@
 @use '../../../../../variables' as *;
 
+.chart-container {
+  position: relative;
+  width: 100%;
+  height: 350px;
+}
+
 .chart-help {
-  margin-top: -10px;
-  margin-bottom: 15px;
+  margin: 0 0 $spacing-m;
   color: $text-color-label;
-  font-size: 0.8rem;
+  font-size: $fs-small;
 }

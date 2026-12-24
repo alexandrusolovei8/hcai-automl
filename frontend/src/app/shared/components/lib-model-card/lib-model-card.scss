@@ -12,6 +12,7 @@
 
 .model-card-header {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: $spacing-s;
 
@@ -21,6 +22,10 @@
     font-weight: $fw-semi-bold;
     color: $text-color-title;
   }
+}
+
+.export {
+  margin-left: auto;
 }
 
 .model-card-facts {

@@ -1,0 +1,34 @@
+@if (samples.length) {
+  <section class="samples" aria-labelledby="samples-title">
+    <h2 id="samples-title">Probar con un ejemplo</h2>
+    <p class="samples-intro">
+      ¿No tienes un archivo a mano? Elige uno y te dejamos todo configurado. Los datos son
+      ficticios.
+    </p>
+
+    <ul>
+      @for (sample of samples; track sample.key) {
+        <li>
+          <button
+            type="button"
+            class="sample"
+            [disabled]="loadingKey !== null"
+            [attr.aria-busy]="loadingKey === sample.key"
+            (click)="chosen.emit(sample.key)"
+          >
+            <span class="sample-icon" aria-hidden="true">
+              @if (loadingKey === sample.key) {
+                <mat-progress-spinner mode="indeterminate" diameter="24"></mat-progress-spinner>
+              } @else {
+                <mat-icon>{{ sample.icon }}</mat-icon>
+              }
+            </span>
+            <span class="sample-title">{{ sample.title }}</span>
+            <span class="sample-summary">{{ sample.summary }}</span>
+            <span class="sample-highlight">{{ sample.highlight }}</span>
+          </button>
+        </li>
+      }
+    </ul>
+  </section>
+}
